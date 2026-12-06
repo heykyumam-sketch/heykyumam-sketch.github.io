@@ -111,10 +111,12 @@ def blocks_text(blocks):
 # --------------------------------------------------------------------------- #
 def render_blocks(blocks):
     parts = []
+    h2_count = 0
     for block in blocks:
         kind = block.get("type")
         if kind == "h2":
-            parts.append("<h2>%s</h2>" % inline(block["text"]))
+            h2_count += 1
+            parts.append('<h2 id="s%d">%s</h2>' % (h2_count - 1, inline(block["text"])))
         elif kind == "h3":
             parts.append("<h3>%s</h3>" % inline(block["text"]))
         elif kind == "p":
@@ -399,9 +401,6 @@ def build_post(post, posts):
 
     inner = f"""<article class="post">
   <div class="wrap post-wrap">
-    <nav class="breadcrumb" aria-label="위치">
-      <a href="/index.html">홈</a><span>›</span><a href="/category/{post['category']}.html">{cat['name']}</a>
-    </nav>
     <header class="post-head">
       <p class="post-kicker">{cat['name']}</p>
       <h1>{html.escape(post['title'])}</h1>
