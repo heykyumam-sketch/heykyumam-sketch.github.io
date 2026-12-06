@@ -143,8 +143,18 @@ def render_blocks(blocks, toc):
             parts.append("<ol>%s</ol>" % items)
         elif kind == "table":
             head = "".join("<th>%s</th>" % inline(str(c)) for c in block["head"])
+            head_cells = block["head"]
+
+            def _td(cell, i):
+                label = head_cells[i] if i < len(head_cells) else ""
+                return '<td data-label="%s">%s</td>' % (
+                    html.escape(str(label), quote=True),
+                    inline(str(cell)),
+                )
+
             rows = "".join(
-                "<tr>%s</tr>" % "".join("<td>%s</td>" % inline(str(c)) for c in row)
+                "<tr>%s</tr>"
+                % "".join(_td(c, i) for i, c in enumerate(row))
                 for row in block["rows"]
             )
             cap = block.get("caption")

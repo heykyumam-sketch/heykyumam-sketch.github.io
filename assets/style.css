@@ -358,6 +358,27 @@ blockquote p { margin: 0; }
   .site-nav a { padding: 6px 9px; font-size: 14px; }
 }
 
+@media (max-width: 560px) {
+  .table-wrap { border: 0; background: transparent; overflow: visible; }
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { display: none; }
+  table { font-size: 15px; }
+  caption { padding: 0 2px 10px; }
+  tbody tr {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 8px 0; margin-bottom: 10px;
+  }
+  tbody tr:nth-child(even) { background: var(--panel); }
+  td {
+    display: flex; gap: 10px; padding: 5px 15px; border: 0;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  td::before {
+    content: attr(data-label); flex: 0 0 76px;
+    color: var(--muted); font-size: 12.5px; padding-top: 2px;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #101316; --bg-soft: #181c21; --panel: #161a1f;
