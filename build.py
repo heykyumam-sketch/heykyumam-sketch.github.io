@@ -218,6 +218,7 @@ def shell(title, description, inner, canonical, active="", extra_head="", body_c
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="ip-CpsrQwvfGQnY3Zb2mhHhca0gN0wm1s6WBwv_kbqA" />
 <title>{html.escape(full_title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonical}">
