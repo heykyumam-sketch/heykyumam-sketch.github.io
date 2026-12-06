@@ -289,7 +289,7 @@ def build_index(posts):
   <div class="wrap">
     <p class="eyebrow">매일 아침, 돈이 되는 것만</p>
     <h1>놓치면 아까운 돈,<br>오늘 챙길 것만 골랐습니다</h1>
-    <p class="lead">{SITE_DESC} 마감이 임박한 것부터 짧게 읽고 바로 움직일 수 있게 정리했습니다.</p>
+    <p class="lead">오늘 바로 챙길 것만 골라 담았습니다. 마감이 임박한 것부터 짧게 읽고 움직이세요.</p>
     <p class="meta-line">{human_date(today)} 기준 · 글 {len(posts)}편</p>
   </div>
 </section>"""
