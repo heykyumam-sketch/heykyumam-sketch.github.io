@@ -50,7 +50,7 @@ a:hover { text-decoration: underline; }
   display: flex; align-items: center; justify-content: space-between;
   gap: 18px; min-height: 66px;
 }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); flex: 0 0 auto; }
 .brand:hover { text-decoration: none; }
 .brand-mark {
   width: 34px; height: 34px; flex: none;
@@ -59,10 +59,10 @@ a:hover { text-decoration: underline; }
   font-weight: 800; font-size: 19px; letter-spacing: -.5px;
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-.brand-text strong { font-size: 16.5px; letter-spacing: -.3px; }
+.brand-text strong { font-size: 16.5px; letter-spacing: -.3px; white-space: nowrap; }
 .brand-text em {
   font-style: normal; font-size: 10.5px; letter-spacing: 2.2px;
-  text-transform: uppercase; color: var(--muted);
+  text-transform: uppercase; color: var(--muted); white-space: nowrap;
 }
 .site-nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .site-nav::-webkit-scrollbar { display: none; }
@@ -352,8 +352,10 @@ blockquote p { margin: 0; }
   .post-body h2 { margin-top: 40px; font-size: 21px; }
   table { font-size: 13.5px; }
   th, td { padding: 9px 11px; }
-  .header-inner { min-height: 58px; gap: 10px; }
-  .brand-text strong { font-size: 15px; }
+  .header-inner { min-height: 0; gap: 4px; padding-top: 10px; padding-bottom: 6px; flex-direction: column; align-items: stretch; }
+  .brand-text strong { font-size: 15.5px; }
+  .site-nav { gap: 2px; padding-bottom: 2px; }
+  .site-nav a { padding: 6px 9px; font-size: 14px; }
 }
 
 @media (prefers-color-scheme: dark) {
