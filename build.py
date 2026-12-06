@@ -21,6 +21,7 @@ posts/*.json 을 읽어 아래 파일을 생성합니다.
 커밋·푸시하면 됩니다. 기존 글을 고칠 때도 같은 방식으로 다시 빌드하면 됩니다.
 """
 
+import hashlib
 import html
 import json
 import re
@@ -54,6 +55,13 @@ CATEGORIES = {
     },
 }
 CAT_ORDER = ["ipo", "money", "deal"]
+
+
+def _asset_version(name):
+    path = ROOT / "assets" / name
+    if not path.exists():
+        return "1"
+    return hashlib.md5(path.read_bytes()).hexdigest()[:8]
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
@@ -241,7 +249,7 @@ def page(title, description, body, canonical, active="", extra_head="", body_cla
 <meta name="twitter:description" content="{html.escape(description)}">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={_asset_version('style.css')}">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="/rss.xml">
 {extra_head}</head>
 <body class="{body_class}">
@@ -253,7 +261,7 @@ def page(title, description, body, canonical, active="", extra_head="", body_cla
 def close_page(indent=""):
     return f"""</main>
 {footer()}
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v={_asset_version('app.js')}" defer></script>
 </body>
 </html>"""
 
