@@ -127,22 +127,26 @@ def render_blocks(blocks):
             parts.append("<ol>%s</ol>" % "".join("<li>%s</li>" % inline(x) for x in block["items"]))
         elif kind == "table":
             heads = block["head"]
-            head_html = "".join("<th>%s</th>" % inline(str(c)) for c in heads)
+            head_html = "".join(
+                '<th scope="col">%s</th>' % inline(str(c)) for c in heads
+            )
             trs = []
             for row in block["rows"]:
                 tds = []
                 for i, cell in enumerate(row):
                     label = heads[i] if i < len(heads) else ""
                     tds.append(
-                        '<td data-label="%s">%s</td>'
+                        '<td role="cell" data-label="%s">%s</td>'
                         % (html.escape(str(label), quote=True), inline(str(cell)))
                     )
-                trs.append("<tr>%s</tr>" % "".join(tds))
+                trs.append('<tr role="row">%s</tr>' % "".join(tds))
             cap = block.get("caption")
             cap_html = "<caption>%s</caption>" % inline(cap) if cap else ""
             parts.append(
-                '<div class="table-wrap"><table>%s<thead><tr>%s</tr></thead>'
-                "<tbody>%s</tbody></table></div>" % (cap_html, head_html, "".join(trs))
+                '<div class="table-wrap"><table role="table">%s'
+                '<thead role="rowgroup"><tr role="row">%s</tr></thead>'
+                '<tbody role="rowgroup">%s</tbody></table></div>'
+                % (cap_html, head_html, "".join(trs))
             )
         elif kind == "note":
             parts.append(
