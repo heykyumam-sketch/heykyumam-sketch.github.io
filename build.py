@@ -164,9 +164,18 @@ def render_blocks(blocks):
                 for k, v in block["items"]
             )
             parts.append('<dl class="dl">%s</dl>' % rows)
+        elif kind == "figure":
+            caption = block.get("caption")
+            parts.append(
+                '<figure class="post-figure">\n  <img src="%s" alt="%s" loading="lazy" decoding="async" width="1000" height="1000">%s\n</figure>'
+                % (
+                    html.escape(block["src"], quote=True),
+                    html.escape(block.get("alt", ""), quote=True),
+                    '<figcaption>%s</figcaption>' % inline(caption) if caption else "",
+                )
+            )
         elif kind == "cta":
-            text_html = (
-                '<p class="cta-text">%s</p>' % inline(block["text"]) if block.get("text") else ""
+            text_html = (                '<p class="cta-text">%s</p>' % inline(block["text"]) if block.get("text") else ""
             )
             note_html = (
                 '<p class="cta-note">%s</p>' % inline(block["note"]) if block.get("note") else ""
