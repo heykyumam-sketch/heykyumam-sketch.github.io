@@ -103,6 +103,9 @@ def blocks_text(blocks):
         elif t == "dl":
             for k, v in b.get("items", []):
                 chunks.append(plain(k) + " " + plain(v))
+        elif t == "cta":
+            chunks.append(plain(b.get("text", "")))
+            chunks.append(plain(b.get("note", "")))
     return " ".join(chunks)
 
 
@@ -161,6 +164,18 @@ def render_blocks(blocks):
                 for k, v in block["items"]
             )
             parts.append('<dl class="dl">%s</dl>' % rows)
+        elif kind == "cta":
+            text_html = (
+                '<p class="cta-text">%s</p>' % inline(block["text"]) if block.get("text") else ""
+            )
+            note_html = (
+                '<p class="cta-note">%s</p>' % inline(block["note"]) if block.get("note") else ""
+            )
+            parts.append(
+                '<div class="cta">\n  %s\n  <a class="cta-btn" href="%s" target="_blank" '
+                'rel="noopener noreferrer nofollow sponsored">%s</a>\n  %s\n</div>'
+                % (text_html, html.escape(block["url"], quote=True), inline(block.get("label", "상품 보기")), note_html)
+            )
     return "\n".join(parts)
 
 
