@@ -375,7 +375,7 @@ blockquote p { margin: 0; }
     font-size: 15px; line-height: 1.68;
   }
   td::before {
-    content: attr(data-label); flex: 0 0 76px;
-    color: var(--faint); font-size: 12.5px; line-height: 1.7;
+    content: attr(data-label); flex: 0 0 92px;
+    color: var(--faint); font-size: 12px; line-height: 1.62; padding-top: 3px;
   }
 }
