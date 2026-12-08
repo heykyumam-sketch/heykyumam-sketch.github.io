@@ -154,7 +154,9 @@ def human_date(iso):
     return "%d년 %d월 %d일" % (d.year, d.month, d.day)
 
 
-def blocks_text(blocks):
+def blocks_text(blocks, prose_only=False):
+    """본문 글자를 이어 붙입니다. prose_only면 표·구매 버튼처럼 훑어보는 요소는 빼고
+    실제로 읽는 문장만 세어 읽는 시간 계산에 씁니다."""
     chunks = []
     for b in blocks:
         t = b.get("type")
@@ -162,7 +164,7 @@ def blocks_text(blocks):
             chunks.append(plain(b.get("text", "")))
         elif t in ("ul", "ol"):
             chunks.extend(plain(x) for x in b.get("items", []))
-        elif t == "table":
+        elif t == "table" and not prose_only:
             chunks.extend(plain(str(c)) for c in b.get("head", []))
             for row in b.get("rows", []):
                 chunks.extend(plain(str(c)) for c in row)
@@ -171,7 +173,8 @@ def blocks_text(blocks):
                 chunks.append(plain(k) + " " + plain(v))
         elif t == "cta":
             chunks.append(plain(b.get("text", "")))
-            chunks.append(plain(b.get("note", "")))
+            if not prose_only:
+                chunks.append(plain(b.get("note", "")))
     return " ".join(chunks)
 
 
@@ -385,12 +388,13 @@ def build_index(posts):
     counts = {k: sum(1 for p in posts if p["category"] == k) for k in CAT_ORDER}
     intro = f"""<section class="intro">
   <div class="wrap">
-    <p class="eyebrow">매일 아침, 돈이 되는 것만</p>
-    <h1>놓치면 아까운 돈,<br>오늘 챙길 것만 골랐습니다</h1>
-    <p class="lead">오늘 바로 챙길 것만 골라 담았습니다. 마감이 임박한 것부터 짧게 읽고 움직이세요.</p>
+    <p class="eyebrow">매일 아침, 돈 되는 정보만</p>
+    <h1>놓치면 아까운 돈,<br>오늘 챙길 것부터</h1>
+    <p class="lead">신청하고 응모해야 들어오는 돈만 모았습니다. 마감이 가까운 것부터 짧게 읽고 바로 움직이면 됩니다.</p>
     <p class="meta-line">{human_date(today)} 기준 · 글 {len(posts)}편</p>
   </div>
 </section>"""
+
     listing = f"""<section class="listing">
   <div class="wrap">
     {toolbar({k: v for k, v in counts.items() if v})}
@@ -657,7 +661,7 @@ def load_posts():
     posts = []
     for path in sorted(POSTS_DIR.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["reading"] = max(2, round(len(blocks_text(data["blocks"])) / 480))
+        data["reading"] = max(2, round(len(blocks_text(data["blocks"], prose_only=True)) / 550))
         posts.append(data)
     posts.sort(key=lambda d: (d["date"], d.get("updated", d["date"]), d["slug"]), reverse=True)
     return posts
