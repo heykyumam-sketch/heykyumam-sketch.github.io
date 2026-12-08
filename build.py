@@ -57,11 +57,11 @@ BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 #   출처: portals.aliexpress.com > Ad Center > Campaign Banner > Get Link
 #   캠페인이 바뀌면 아래 값을 새 캠페인의 배너·링크로 교체하고
 #   assets/banners/ 에 이미지를 함께 내려받으면 됩니다.
-#   until(마지막 판매일, KST)이 지나면 자동으로 배너를 내립니다.
+#   until(종료 시각, KST)이 지나면 자동으로 배너를 내립니다.
 # --------------------------------------------------------------------------- #
 PROMO = {
     "campaign": "1207-1213 Winter thanks special (for KR)",
-    "until": "2026-12-13",
+    "until": "2026-12-14 17:00",  # KST. 12/13 23:59 PT(미국 태평양시각) 종료 시점
     "label": "AD · 알리익스프레스 이번 주 특가",
     "alt": "알리익스프레스 윈터 땡스 스페셜, 최대 60% 할인 배너",
     "wide": {
@@ -103,8 +103,8 @@ def promo_anchor(item, variant):
 
 def promo_banner():
     """진행 중인 알리 캠페인 배너. 판매 기간이 끝나면 빈 문자열을 돌려줍니다."""
-    today = datetime.now(KST).strftime("%Y-%m-%d")
-    if today > PROMO["until"]:
+    now = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    if now > PROMO["until"]:
         return ""
     return """<aside class="promo" aria-label="알리익스프레스 프로모션 배너">
   <p class="promo-label">%s</p>
