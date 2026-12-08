@@ -13,6 +13,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://heykyumam-sketch.github.io/category/stock.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://heykyumam-sketch.github.io/category/ipo.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
@@ -29,6 +35,12 @@
     <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://heykyumam-sketch.github.io/posts/samsung-hynix-fomc-3-things.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://heykyumam-sketch.github.io/posts/car-tax-december-2nd.html</loc>

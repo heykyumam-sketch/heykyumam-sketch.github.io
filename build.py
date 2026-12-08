@@ -34,7 +34,7 @@ POSTS_DIR = ROOT / "posts"
 SITE_URL = "https://heykyumam-sketch.github.io"
 SITE_NAME = "오늘의 돈되는 정보"
 SITE_EN = "MoneyNote"
-SITE_DESC = "지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다."
+SITE_DESC = "증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다."
 KST = timezone(timedelta(hours=9))
 
 PRETENDARD = (
@@ -43,11 +43,12 @@ PRETENDARD = (
 )
 
 CATEGORIES = {
+    "stock": {"name": "증시", "desc": "삼성전자·SK하이닉스와 오늘 시장에서 볼 것만 골라 짧게 정리합니다.", "color": "#1e40af"},
     "ipo": {"name": "공모주", "desc": "청약 일정과 공모가, 주간사를 한 번에 확인합니다.", "color": "#4338ca"},
     "money": {"name": "지원금·환급", "desc": "받을 수 있는데 몰라서 놓치는 돈을 찾습니다.", "color": "#0b7a6b"},
     "deal": {"name": "할인·이벤트", "desc": "마감 전에 챙겨야 할 무료 응모와 할인 소식을 모읍니다.", "color": "#b45309"},
 }
-CAT_ORDER = ["ipo", "money", "deal"]
+CAT_ORDER = ["stock", "ipo", "money", "deal"]
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
@@ -236,10 +237,12 @@ def render_blocks(blocks):
         elif kind == "figure":
             caption = block.get("caption")
             parts.append(
-                '<figure class="post-figure">\n  <img src="%s" alt="%s" loading="lazy" decoding="async" width="1000" height="1000">%s\n</figure>'
+                '<figure class="post-figure">\n  <img src="%s" alt="%s" loading="lazy" decoding="async" width="%d" height="%d">%s\n</figure>'
                 % (
                     html.escape(block["src"], quote=True),
                     html.escape(block.get("alt", ""), quote=True),
+                    int(block.get("width", 1000)),
+                    int(block.get("height", 1000)),
                     '<figcaption>%s</figcaption>' % inline(caption) if caption else "",
                 )
             )
@@ -263,6 +266,7 @@ def render_blocks(blocks):
 def nav(active=""):
     links = [
         ("", "전체"),
+        ("category/stock.html", "증시"),
         ("category/ipo.html", "공모주"),
         ("category/money.html", "지원금·환급"),
         ("category/deal.html", "할인·이벤트"),
@@ -292,6 +296,7 @@ def footer():
   <div class="wrap">
     <nav class="footer-nav" aria-label="바닥글 메뉴">
       <a href="/index.html">전체 글</a>
+      <a href="/category/stock.html">증시</a>
       <a href="/category/ipo.html">공모주</a>
       <a href="/category/money.html">지원금·환급</a>
       <a href="/category/deal.html">할인·이벤트</a>
