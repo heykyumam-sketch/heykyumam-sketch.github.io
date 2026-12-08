@@ -285,6 +285,26 @@ blockquote p { margin: 0; }
 }
 .btn:hover { background: #000; }
 
+/* ── 알리 프로모션 배너 ────────────────────────────── */
+.promo {
+  margin: 42px 0 0; padding-top: 26px;
+  border-top: 1px solid var(--line); text-align: center;
+}
+.promo-label {
+  margin: 0 0 14px; font-size: 11.5px; font-weight: 600;
+  letter-spacing: .06em; color: var(--faint);
+}
+.promo-link { display: inline-block; max-width: 100%; line-height: 0; }
+.promo-link img {
+  display: block; width: 100%; height: auto;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--soft);
+}
+.promo-square { display: none; }
+.promo-note {
+  margin: 12px auto 0; max-width: 540px;
+  font-size: 11.5px; line-height: 1.7; color: var(--faint);
+}
+
 /* ── 바닥글 ─────────────────────────────────────────── */
 .site-footer {
   border-top: 1px solid var(--line); padding: 34px 0 44px; margin-top: 10px;
@@ -318,6 +338,9 @@ blockquote p { margin: 0; }
   .post-body { font-size: 16.5px; line-height: 1.85; }
   .post-body h2 { margin-top: 40px; font-size: 19.5px; }
   .dl-row { grid-template-columns: 88px 1fr; gap: 10px; }
+  .promo { margin-top: 32px; padding-top: 22px; }
+  .promo-wide { display: none; }
+  .promo-square { display: inline-block; width: 300px; max-width: 100%; }
 }
 
 @media (max-width: 560px) {

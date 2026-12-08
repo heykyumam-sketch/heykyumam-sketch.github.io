@@ -52,6 +52,72 @@ CAT_ORDER = ["ipo", "money", "deal"]
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 
+# --------------------------------------------------------------------------- #
+# 알리익스프레스 공식 프로모션 배너 (어필리에이트)
+#   출처: portals.aliexpress.com > Ad Center > Campaign Banner > Get Link
+#   캠페인이 바뀌면 아래 값을 새 캠페인의 배너·링크로 교체하고
+#   assets/banners/ 에 이미지를 함께 내려받으면 됩니다.
+#   until(마지막 판매일, KST)이 지나면 자동으로 배너를 내립니다.
+# --------------------------------------------------------------------------- #
+PROMO = {
+    "campaign": "1207-1213 Winter thanks special (for KR)",
+    "until": "2026-12-13",
+    "label": "AD · 알리익스프레스 이번 주 특가",
+    "alt": "알리익스프레스 윈터 땡스 스페셜, 최대 60% 할인 배너",
+    "wide": {
+        "src": "/assets/banners/ali-1207-winter-kr-725x90.png",
+        "w": 725,
+        "h": 90,
+        "url": "https://s.click.aliexpress.com/e/_c3vhgtVL?bz=725*90",
+    },
+    "square": {
+        "src": "/assets/banners/ali-1207-winter-kr-300x250.png",
+        "w": 300,
+        "h": 250,
+        "url": "https://s.click.aliexpress.com/e/_c3vhgtVL?bz=300*250",
+    },
+    "note": (
+        "이 배너에는 알리익스프레스 어필리에이트 제휴 링크가 포함되어 있으며, "
+        "구매 시 일정액의 수수료를 제공받을 수 있습니다. "
+        "판매 기간 2026년 12월 7일~13일(미국 태평양시각) 기준입니다."
+    ),
+}
+
+
+def promo_anchor(item, variant):
+    return (
+        '<a class="promo-link promo-%s" href="%s" target="_blank" '
+        'rel="noopener noreferrer nofollow sponsored">'
+        '<img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">'
+        "</a>"
+        % (
+            variant,
+            html.escape(item["url"], quote=True),
+            html.escape(item["src"], quote=True),
+            html.escape(PROMO["alt"], quote=True),
+            item["w"],
+            item["h"],
+        )
+    )
+
+
+def promo_banner():
+    """진행 중인 알리 캠페인 배너. 판매 기간이 끝나면 빈 문자열을 돌려줍니다."""
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    if today > PROMO["until"]:
+        return ""
+    return """<aside class="promo" aria-label="알리익스프레스 프로모션 배너">
+  <p class="promo-label">%s</p>
+  %s
+  %s
+  <p class="promo-note">%s</p>
+</aside>""" % (
+        inline(PROMO["label"]),
+        promo_anchor(PROMO["wide"], "wide"),
+        promo_anchor(PROMO["square"], "square"),
+        inline(PROMO["note"]),
+    )
+
 
 def _asset_version(name):
     path = ROOT / "assets" / name
@@ -332,6 +398,7 @@ def build_index(posts):
 {chr(10).join(item(p) for p in posts)}
     </div>
     {EMPTY}
+    {promo_banner()}
   </div>
 </section>"""
     return shell(
@@ -360,6 +427,7 @@ def build_category(posts, key):
 {chr(10).join(item(p) for p in items)}
     </div>
     {EMPTY}
+    {promo_banner()}
   </div>
 </section>"""
     return shell(
@@ -451,6 +519,7 @@ def build_post(post, posts):
       <p class="related-desc">지금 챙길 수 있는 것들만 골랐습니다.</p>
       <div class="related-list">{rel_items}</div>
     </section>
+    {promo_banner()}
     <p class="back-home"><a href="/index.html">← 전체 글 보기</a></p>
   </div>
 </article>"""
