@@ -343,7 +343,10 @@ blockquote p { margin: 0; }
   .filters { gap: 4px 0; padding-bottom: 12px; }
   .chips { gap: 14px; width: 100%; }
   .search { margin-left: 0; width: 100%; }
-  .search input { width: 100%; text-align: left; }
+  .search input {
+    width: 100%; text-align: left; padding: 9px 12px;
+    background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+  }
   .item a { padding: 22px 0 20px; }
   .item h3 { font-size: 17.5px; }
   .item p { font-size: 14px; }
