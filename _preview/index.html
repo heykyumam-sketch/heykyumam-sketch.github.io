@@ -16,6 +16,9 @@
 <script>
   var target = new URLSearchParams(location.search).get("p") || "/index.html";
   var f = document.getElementById("f");
+  var bust = function (u) {
+    return u + (u.indexOf("?") === -1 ? "?" : "&") + "cb=" + Date.now();
+  };
   f.addEventListener("load", function () {
     try {
       var h = f.contentDocument.documentElement.scrollHeight;
@@ -25,7 +28,7 @@
       document.title = "preview error";
     }
   });
-  f.src = target;
+  f.src = bust(target);
 </script>
 </body>
 </html>
