@@ -395,7 +395,7 @@ def build_index(posts):
   <div class="wrap">
     <p class="eyebrow">매일 아침, 돈 되는 정보만</p>
     <h1>놓치면 아까운 돈,<br>오늘 챙길 것부터</h1>
-    <p class="lead">신청하고 응모해야 들어오는 돈만 모았습니다. 마감이 가까운 것부터 짧게 읽고 바로 움직이면 됩니다.</p>
+    <p class="lead">오늘 아침에 챙길 것만 골라 짧게 정리했습니다. 마감이 가까운 것부터 읽고 바로 움직이면 됩니다.</p>
     <p class="meta-line">{human_date(today)} 기준 · 글 {len(posts)}편</p>
   </div>
 </section>"""
@@ -411,7 +411,7 @@ def build_index(posts):
   </div>
 </section>"""
     return shell(
-        f"{SITE_NAME} · 지원금·공모주·할인 정보",
+        f"{SITE_NAME} · 증시·지원금·공모주·할인 정보",
         SITE_DESC,
         intro + listing,
         SITE_URL + "/",
