@@ -9,6 +9,8 @@ posts/*.json 을 읽어 아래 파일을 생성합니다.
     category/{category}.html
     posts/{slug}.html
     about.html
+    privacy.html
+    contact.html
     404.html
     sitemap.xml
     robots.txt
@@ -36,6 +38,16 @@ SITE_NAME = "오늘의 돈되는 정보"
 SITE_EN = "MoneyNote"
 SITE_DESC = "증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다."
 KST = timezone(timedelta(hours=9))
+
+# 운영 주체 표기와 공용 문의 창구. 개인 실명·개인 연락처는 쓰지 않습니다.
+OPERATOR = "MoneyNote 편집팀"
+CONTACT_EMAIL = "medikuripartners@gmail.com"
+POLICY_DATE = "2026-12-10"
+
+# Google Analytics 4 측정 ID. 값(예: "G-XXXXXXXXXX")을 넣으면 모든 페이지 <head>에
+# GA4 태그가 자동으로 들어갑니다. 비어 있으면 아무것도 넣지 않습니다.
+# 2026-12-10 생성: 계정 MoneyNote / 속성 MoneyNote / 스트림 "MoneyNote 웹"(16514607729)
+GA_MEASUREMENT_ID = "G-FHPGVHH5TJ"
 
 PRETENDARD = (
     "https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/"
@@ -290,21 +302,40 @@ def header(active=""):
 </header>"""
 
 
+def ga_tag():
+    """GA_MEASUREMENT_ID 가 설정돼 있을 때만 GA4 태그를 만듭니다."""
+    if not GA_MEASUREMENT_ID:
+        return ""
+    return f"""<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('js', new Date());
+gtag('config', '{GA_MEASUREMENT_ID}');
+</script>
+"""
+
+
 def footer():
     year = datetime.now(KST).year
     return f"""<footer class="site-footer">
   <div class="wrap">
+    <nav class="footer-nav" aria-label="운영 정보 메뉴">
+      <a href="/about.html">소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/contact.html">문의</a>
+    </nav>
     <nav class="footer-nav" aria-label="바닥글 메뉴">
       <a href="/index.html">전체 글</a>
       <a href="/category/stock.html">증시</a>
       <a href="/category/ipo.html">공모주</a>
       <a href="/category/money.html">지원금·환급</a>
       <a href="/category/deal.html">할인·이벤트</a>
-      <a href="/about.html">소개·운영 정보</a>
     </nav>
     <p>본 사이트는 정보 제공 목적이며, 일부 링크는 제휴 마케팅 수수료를 받을 수 있습니다.</p>
     <p>일정·금액·경품은 작성 시점의 공개 자료를 기준으로 하며, 주최 기관의 사정에 따라 변경되거나 조기 종료될 수 있습니다. 응모·투자·환급 신청 전에 공식 안내를 확인하세요.</p>
-    <p class="copyright">© {year} {SITE_NAME} · 운영 {SITE_EN} 편집실</p>
+    <p class="copyright">© {year} {SITE_NAME} · 운영 {OPERATOR}</p>
   </div>
 </footer>"""
 
@@ -336,7 +367,7 @@ def shell(title, description, inner, canonical, active="", extra_head="", body_c
 <link rel="stylesheet" href="/assets/style.css?v={_asset_version('style.css')}">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="/rss.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181c'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
-{extra_head}</head>
+{ga_tag()}{extra_head}</head>
 <body class="{body_class}">
 <main>
 {header(active)}
@@ -549,7 +580,7 @@ def build_about(posts):
   <div class="wrap">
     <p class="eyebrow">소개</p>
     <h1>돈 되는 정보는<br>짧고 정확하게</h1>
-    <p class="lead">{SITE_NAME}은 지원금·환급, 공모주 청약 일정, 카드·공공기관 이벤트를 매일 정리하는 생활 금융 정보 사이트입니다.</p>
+    <p class="lead">{SITE_NAME}는 지원금·환급, 공모주 청약 일정, 카드·공공기관 이벤트를 매일 정리하는 생활 금융 정보 사이트입니다.</p>
   </div>
 </section>
 <section class="wrap prose">
@@ -567,7 +598,8 @@ def build_about(posts):
     <div class="dl-row"><dt>발행 주기</dt><dd>평일 하루 1편 내외, 일정표는 매달 갱신</dd></div>
     <div class="dl-row"><dt>현재 글</dt><dd>{len(posts)}편</dd></div>
     <div class="dl-row"><dt>운영</dt><dd>{SITE_EN} 편집실</dd></div>
-    <div class="dl-row"><dt>문의·정정</dt><dd>글에 표시된 주최 기관의 공식 창구를 통해 접수하며, 자체 문의 창구는 준비되는 대로 이 페이지에 안내합니다.</dd></div>
+    <div class="dl-row"><dt>문의·정정</dt><dd><a href="/contact.html">문의 페이지</a>의 메일로 받습니다. 글 내용에 대한 정정은 근거 자료와 함께 보내주시면 확인 후 반영합니다.</dd></div>
+    <div class="dl-row"><dt>개인정보</dt><dd>방문 기록·쿠키 처리에 관한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 정리해 두었습니다.</dd></div>
   </dl>
 
   <h2>광고와 링크</h2>
@@ -583,6 +615,153 @@ def build_about(posts):
         inner,
         SITE_URL + "/about.html",
         active="about.html",
+    )
+
+
+def build_privacy():
+    if GA_MEASUREMENT_ID:
+        ga_para = (
+            "방문 통계를 위해 <strong>Google Analytics 4(GA4)</strong>를 사용하고 있습니다. "
+            "GA4는 쿠키(<code>_ga</code>, <code>_ga_*</code>)를 이용해 방문 수, 유입 경로, 어떤 글을 "
+            "읽었는지, 접속 기기 정도를 모아 통계로 보여 줍니다. 이 통계는 방문자를 개인별로 "
+            "식별하는 데 쓰지 않습니다. 수집을 원하지 않으시면 브라우저에서 쿠키를 차단하거나 아래 "
+            "‘쿠키를 거부하는 방법’의 Google Analytics 차단 기능을 설치하시면 됩니다."
+        )
+    else:
+        ga_para = (
+            "방문 통계를 위해 <strong>Google Analytics 4(GA4)</strong>를 사용할 수 있습니다. "
+            "이 경우 GA4는 쿠키(<code>_ga</code>, <code>_ga_*</code>)를 이용해 방문 수, 유입 경로, "
+            "어떤 글을 읽었는지, 접속 기기 정도를 모아 통계로 보여 주며, 방문자를 개인별로 "
+            "식별하는 데 쓰지 않습니다. 수집을 원하지 않으시면 브라우저에서 쿠키를 차단하거나 아래 "
+            "‘쿠키를 거부하는 방법’의 Google Analytics 차단 기능을 설치하시면 됩니다."
+        )
+
+    inner = f"""<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow">정책</p>
+    <h1>개인정보처리방침</h1>
+    <p class="lead">{SITE_NAME}({SITE_EN})는 개인정보를 최소한으로 다루고, 어떤 정보가 어떤 목적으로 쓰이는지 이 페이지에 모두 적습니다.</p>
+    <p class="meta-line">시행일 {human_date(POLICY_DATE)} · 운영 {OPERATOR}</p>
+  </div>
+</section>
+<section class="wrap prose">
+  <h2>1. 기본 방침</h2>
+  <p>{SITE_NAME}는 회원가입이나 로그인 없이 누구나 읽을 수 있는 정보 정리 사이트입니다. 이름·전화번호·주민등록번호·계좌번호처럼 개인을 식별하는 정보를 입력받는 양식(회원가입, 게시판, 설문 등)을 운영하지 않으며, 직접 받는 개인정보는 문의 메일뿐입니다.</p>
+  <p>사이트의 광고와 방문 통계에는 아래 3항에 적은 대로 제3자 서비스가 쿠키를 사용합니다. 쿠키는 방문자의 기기에 저장되는 작은 기록 파일로, 그 자체로는 이름이나 연락처를 담지 않습니다.</p>
+
+  <h2>2. 문의 메일로 받는 정보</h2>
+  <p>문의나 정정 요청을 메일로 보내주시면 아래 정보를 받습니다. 보내주신 정보는 문의에 답하고 내용을 확인하는 목적으로만 쓰며, 답변이 끝난 뒤 1년이 지나면 삭제합니다. 다만 법령에 따라 보존해야 하거나 분쟁 대응이 진행 중인 경우에는 해당 기간 동안 보관합니다.</p>
+  <ul>
+    <li>보내주신 메일 주소</li>
+    <li>메일에 적어 주신 이름(기재한 경우)</li>
+    <li>문의 내용과 첨부하신 자료</li>
+  </ul>
+  <p>위 항목은 문의에 답하려면 필요한 범위에서만 확인하며, 다른 목적으로 이용하거나 제3자에게 판매·제공하지 않습니다.</p>
+
+  <h2>3. 쿠키를 사용하는 제3자 서비스</h2>
+  <h3>3-1. Google AdSense 광고</h3>
+  <p>이 사이트에는 Google AdSense를 통한 제3자 광고가 게재될 수 있습니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용해 방문자의 이전 방문 기록을 바탕으로 맞춤형 광고를 게재할 수 있습니다. 맞춤형 광고를 원하지 않으시면 <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 맞춤 광고를 끄실 수 있습니다. Google이 광고에 쿠키를 사용하는 방식은 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google 광고 기술 안내</a>에서 확인하실 수 있습니다.</p>
+  <h3>3-2. Google Analytics(GA4) 방문 통계</h3>
+  <p>{ga_para}</p>
+  <h3>3-3. 알리익스프레스 제휴 링크</h3>
+  <p>사이트의 일부 글에는 알리익스프레스 어필리에이트(제휴) 링크가 포함되어 있고, 글 안에도 그 사실을 표시합니다. 이 링크를 눌러 상품을 구매하시면 저희가 일정액의 수수료를 제공받을 수 있으며, 구매 가격은 링크를 거치지 않고 구매하실 때와 같습니다.</p>
+  <p>제휴 링크를 누르면 알리익스프레스와 제휴 추적 사업자가 어떤 사이트를 보고 왔는지 확인하기 위한 쿠키를 저장할 수 있습니다. 이 쿠키에 대한 자세한 내용과 거부 방법은 알리익스프레스의 개인정보·쿠키 정책을 따릅니다.</p>
+
+  <h2>4. 쿠키를 거부하는 방법</h2>
+  <p>브라우저 설정에서 쿠키 허용 방식을 바꾸거나 저장된 쿠키를 삭제하실 수 있습니다. 맞춤형 광고와 방문 통계는 아래 방법으로만 따로 거부하실 수도 있습니다.</p>
+  <ul>
+    <li>맞춤형 광고 해제: <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google 광고 설정</a> 또는 <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info</a></li>
+    <li>Google Analytics 수집 차단: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics 차단 브라우저 부가기능</a></li>
+    <li>브라우저별 쿠키 설정: Chrome·Edge·Safari·Firefox의 ‘설정 &gt; 개인정보 및 보안’ 메뉴</li>
+  </ul>
+  <p>쿠키를 차단하셔도 글을 읽는 데는 아무 문제가 없습니다.</p>
+
+  <h2>5. 개인정보를 사이트에 게시하지 않습니다</h2>
+  <p>글, 표, 이미지, 예시 어디에도 특정 개인의 실명·개인 전화번호·개인 계정 아이디를 싣지 않습니다. 글에 나오는 전화번호·주소는 기관이나 업체가 공개한 대표 창구입니다.</p>
+
+  <h2>6. 제3자 제공과 처리 위탁</h2>
+  <p>운영자는 방문자의 개인정보를 판매하거나 대여하지 않습니다. 법령에 따라 요구되는 경우를 빼고는 동의 없이 제3자에게 제공하지 않습니다.</p>
+  <p>사이트는 GitHub Pages로 운영되며, 접속할 때 GitHub가 접속 기록(IP 주소, 브라우저 정보 등)을 자체 정책에 따라 처리합니다. 해당 내용은 <a href="https://docs.github.com/ko/site-policy/privacy-policies" target="_blank" rel="noopener noreferrer">GitHub 개인정보 보호 정책</a>에서 확인하실 수 있습니다.</p>
+
+  <h2>7. 이용자의 권리</h2>
+  <p>문의 메일로 보내주신 정보의 열람·정정·삭제나 처리 정지를 요청하실 수 있습니다. 본인 확인이 되면 지체 없이 처리하고 결과를 알려 드립니다. 광고·통계 쿠키는 4항의 방법으로 직접 거부하실 수 있습니다.</p>
+
+  <h2>8. 아동의 개인정보</h2>
+  <p>이 사이트는 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다. 아동의 정보가 게시되거나 전달된 것을 발견하시면 문의처로 알려 주시면 바로 삭제합니다.</p>
+
+  <h2>9. 문의처</h2>
+  <dl class="dl">
+    <div class="dl-row"><dt>운영</dt><dd>{OPERATOR}</dd></div>
+    <div class="dl-row"><dt>이메일</dt><dd><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></dd></div>
+    <div class="dl-row"><dt>대상</dt><dd>개인정보 열람·정정·삭제 요청, 광고·쿠키 관련 문의, 기사 정정 요청</dd></div>
+  </dl>
+
+  <h2>10. 방침의 변경</h2>
+  <p>이 방침이 바뀌면 이 페이지에 바뀐 내용과 시행일을 함께 게시합니다. 이용자에게 중요한 변경은 최소 7일 전에 미리 알립니다.</p>
+  <p class="prose-note">공고일 {human_date(POLICY_DATE)} · 시행일 {human_date(POLICY_DATE)}</p>
+</section>"""
+    return shell(
+        "개인정보처리방침",
+        f"{SITE_NAME}의 개인정보처리방침입니다. 광고·방문 통계 쿠키, 제휴 링크, 개인정보 수집 범위와 문의처를 안내합니다.",
+        inner,
+        SITE_URL + "/privacy.html",
+        active="privacy.html",
+    )
+
+
+def build_contact():
+    inner = f"""<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow">문의</p>
+    <h1>문의 안내</h1>
+    <p class="lead">기사 정정, 오류 제보, 제휴·광고 문의를 아래 메일로 받습니다. 보내주신 내용은 확인 후 답변드립니다.</p>
+    <p class="meta-line">운영 {OPERATOR}</p>
+  </div>
+</section>
+<section class="wrap prose">
+  <h2>문의 창구</h2>
+  <p>이메일 <a href="mailto:{CONTACT_EMAIL}"><strong>{CONTACT_EMAIL}</strong></a></p>
+  <p>사이트 운영에 관한 모든 문의는 위 메일 한 곳에서 받습니다. 사이트에는 댓글 기능을 운영하지 않으므로 메일로 보내주시면 됩니다.</p>
+
+  <h2>이런 문의를 받습니다</h2>
+  <dl class="dl">
+    <div class="dl-row"><dt>정정 요청</dt><dd>글에 적힌 일정·금액·조건이 공식 안내와 다른 경우. 근거가 되는 공식 페이지 주소를 함께 보내주시면 빠르게 확인합니다.</dd></div>
+    <div class="dl-row"><dt>오류 제보</dt><dd>깨진 링크, 잘못된 표, 열리지 않는 페이지, 이미 지난 이벤트 등.</dd></div>
+    <div class="dl-row"><dt>제휴·광고</dt><dd>광고·제휴 제안, 콘텐츠 협업, 자료 제공 문의.</dd></div>
+    <div class="dl-row"><dt>개인정보</dt><dd>개인정보 열람·정정·삭제 요청, 광고·쿠키 관련 문의. 자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>을 참고해 주세요.</dd></div>
+    <div class="dl-row"><dt>저작권</dt><dd>사진·자료의 권리 침해나 인용 범위에 관한 안내.</dd></div>
+  </dl>
+
+  <h2>메일에 함께 적어 주시면 좋은 것</h2>
+  <ul>
+    <li>문제가 된 글의 주소(URL)와 글 제목</li>
+    <li>어떤 부분이 어떻게 다른지, 또는 어떤 오류인지</li>
+    <li>확인할 수 있는 공식 페이지나 자료 링크</li>
+  </ul>
+  <p>위 내용이 있으면 확인이 빨라집니다. 정정이 필요한 경우에는 확인 후 글을 고치고, 수정한 날짜를 글에 함께 남깁니다.</p>
+
+  <h2>답변 안내</h2>
+  <p>보통 영업일 기준 2~3일 안에 답변드리며, 문의가 많은 시기에는 더 걸릴 수 있습니다. 광고·제휴 제안은 내용을 검토한 뒤 회신드리며, 사이트의 방침과 맞지 않는 제안은 답변을 드리지 못할 수 있습니다.</p>
+
+  <h2>보내지 않으셔도 되는 정보</h2>
+  <p>문의에 주민등록번호, 계좌번호, 카드번호 같은 민감한 정보는 적지 마세요. 문의 확인에 필요하지 않습니다. 이미 보내셨다면 같은 메일로 알려 주시면 바로 삭제합니다.</p>
+
+  <h2>운영 정보</h2>
+  <dl class="dl">
+    <div class="dl-row"><dt>사이트명</dt><dd>{SITE_NAME} ({SITE_EN})</dd></div>
+    <div class="dl-row"><dt>주소</dt><dd><a href="/index.html">{SITE_URL.replace('https://', '')}</a></dd></div>
+    <div class="dl-row"><dt>성격</dt><dd>생활 금융·지원금·이벤트 정보를 정리해 매일 발행하는 정보 사이트</dd></div>
+    <div class="dl-row"><dt>운영</dt><dd>{OPERATOR}</dd></div>
+    <div class="dl-row"><dt>문의</dt><dd><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></dd></div>
+    <div class="dl-row"><dt>정책</dt><dd><a href="/about.html">소개·운영 정보</a> · <a href="/privacy.html">개인정보처리방침</a></dd></div>
+  </dl>
+</section>"""
+    return shell(
+        "문의",
+        f"{SITE_NAME} 문의 안내. 기사 정정 요청, 오류 제보, 제휴·광고 문의 창구를 안내합니다.",
+        inner,
+        SITE_URL + "/contact.html",
+        active="contact.html",
     )
 
 
@@ -605,7 +784,12 @@ def build_404():
 
 def build_sitemap(posts):
     today = datetime.now(KST).strftime("%Y-%m-%d")
-    urls = [(SITE_URL + "/", today, "1.0"), (SITE_URL + "/about.html", today, "0.3")]
+    urls = [
+        (SITE_URL + "/", today, "1.0"),
+        (SITE_URL + "/about.html", today, "0.3"),
+        (SITE_URL + "/contact.html", today, "0.3"),
+        (SITE_URL + "/privacy.html", today, "0.3"),
+    ]
     for key in CAT_ORDER:
         urls.append((f"{SITE_URL}/category/{key}.html", today, "0.6"))
     for p in posts:
@@ -691,6 +875,8 @@ def main():
         (post_dir / f"{p['slug']}.html").write_text(build_post(p, posts), encoding="utf-8")
 
     (ROOT / "about.html").write_text(build_about(posts), encoding="utf-8")
+    (ROOT / "privacy.html").write_text(build_privacy(), encoding="utf-8")
+    (ROOT / "contact.html").write_text(build_contact(), encoding="utf-8")
     (ROOT / "404.html").write_text(build_404(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
     (ROOT / "rss.xml").write_text(build_rss(posts), encoding="utf-8")
