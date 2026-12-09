@@ -597,7 +597,7 @@ def build_about(posts):
     <div class="dl-row"><dt>성격</dt><dd>개인이 운영하는 정보 정리 사이트</dd></div>
     <div class="dl-row"><dt>발행 주기</dt><dd>평일 하루 1편 내외, 일정표는 매달 갱신</dd></div>
     <div class="dl-row"><dt>현재 글</dt><dd>{len(posts)}편</dd></div>
-    <div class="dl-row"><dt>운영</dt><dd>{SITE_EN} 편집실</dd></div>
+    <div class="dl-row"><dt>운영</dt><dd>{OPERATOR}</dd></div>
     <div class="dl-row"><dt>문의·정정</dt><dd><a href="/contact.html">문의 페이지</a>의 메일로 받습니다. 글 내용에 대한 정정은 근거 자료와 함께 보내주시면 확인 후 반영합니다.</dd></div>
     <div class="dl-row"><dt>개인정보</dt><dd>방문 기록·쿠키 처리에 관한 내용은 <a href="/privacy.html">개인정보처리방침</a>에 정리해 두었습니다.</dd></div>
   </dl>
