@@ -91,13 +91,14 @@
     },
     {
       "type": "p",
-      "text": "'Love or pain'은 YouTube에 오디오로 올라와 있고, Apple Music과 Bugs에서도 같은 날부터 재생됩니다. 음원이 없는 곡은 SoundCloud에 데모 형태로 먼저 올라와 있으니, 정식 발매본과 비교해 듣는 것도 방법입니다."
+      "text": "'Love or pain'은 YouTube에 오디오로 올라와 있고, Spotify와 Apple Music, Bugs에서도 같은 날부터 재생됩니다. 음원이 없는 곡은 SoundCloud에 데모 형태로 먼저 올라와 있으니, 정식 발매본과 비교해 듣는 것도 방법입니다."
     },
     {
       "type": "ul",
       "items": [
         "[YouTube · Love or pain (Shiny - Topic)](https://www.youtube.com/watch?v=-28Kn35gFMw)",
         "[YouTube 채널](https://www.youtube.com/channel/UCJbwKfOMJRPRKkUnCMKOA9A)",
+        "[Spotify · 시니 아티스트 페이지](https://open.spotify.com/artist/1JtT9evr6YY7a35ndgRZbr)",
         "[Apple Music · 시니 아티스트 페이지](https://music.apple.com/kr/artist/shiny/6773553073)",
         "[Bugs · Shiny (시니) 아티스트 페이지](https://music.bugs.co.kr/artist/20261062)",
         "[SoundCloud · Shiny (시니)](https://soundcloud.com/user-483677448)",
@@ -114,6 +115,7 @@
   "sources": [
     ["YouTube · Love or pain (Shiny - Topic), 2026.12.11 공개", "https://www.youtube.com/watch?v=-28Kn35gFMw"],
     ["Apple Music · 시니 아티스트 페이지 (한국 스토어)", "https://music.apple.com/kr/artist/shiny/6773553073"],
+    ["Spotify · Shiny 아티스트 페이지 (2026년 6장 싱글 확인)", "https://open.spotify.com/artist/1JtT9evr6YY7a35ndgRZbr"],
     ["Apple Music · Love or pain - Single", "https://music.apple.com/kr/album/love-or-pain-single/6844851719"],
     ["Bugs · Shiny (시니) 아티스트 페이지 (발매일·바이오그래피)", "https://music.bugs.co.kr/artist/20261062"],
     ["SoundCloud · Shiny (시니) 프로필", "https://soundcloud.com/user-483677448"],
