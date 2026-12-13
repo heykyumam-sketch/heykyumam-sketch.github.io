@@ -59,8 +59,9 @@ CATEGORIES = {
     "ipo": {"name": "공모주", "desc": "청약 일정과 공모가, 주간사를 한 번에 확인합니다.", "color": "#4338ca"},
     "money": {"name": "지원금·환급", "desc": "받을 수 있는데 몰라서 놓치는 돈을 찾습니다.", "color": "#0b7a6b"},
     "deal": {"name": "할인·이벤트", "desc": "마감 전에 챙겨야 할 무료 응모와 할인 소식을 모읍니다.", "color": "#b45309"},
+    "music": {"name": "음악", "desc": "새로 나온 음원과 밤에 어울리는 곡을 짧게 소개합니다.", "color": "#6d28d9"},
 }
-CAT_ORDER = ["stock", "ipo", "money", "deal"]
+CAT_ORDER = ["stock", "ipo", "money", "deal", "music"]
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
@@ -282,6 +283,7 @@ def nav(active=""):
         ("category/ipo.html", "공모주"),
         ("category/money.html", "지원금·환급"),
         ("category/deal.html", "할인·이벤트"),
+        ("category/music.html", "음악"),
         ("about.html", "소개"),
     ]
     out = []
@@ -332,6 +334,7 @@ def footer():
       <a href="/category/ipo.html">공모주</a>
       <a href="/category/money.html">지원금·환급</a>
       <a href="/category/deal.html">할인·이벤트</a>
+      <a href="/category/music.html">음악</a>
     </nav>
     <p>본 사이트는 정보 제공 목적이며, 일부 링크는 제휴 마케팅 수수료를 받을 수 있습니다.</p>
     <p>일정·금액·경품은 작성 시점의 공개 자료를 기준으로 하며, 주최 기관의 사정에 따라 변경되거나 조기 종료될 수 있습니다. 응모·투자·환급 신청 전에 공식 안내를 확인하세요.</p>
@@ -789,6 +792,7 @@ def build_sitemap(posts):
         (SITE_URL + "/about.html", today, "0.3"),
         (SITE_URL + "/contact.html", today, "0.3"),
         (SITE_URL + "/privacy.html", today, "0.3"),
+        (SITE_URL + "/shiny.html", today, "0.5"),
     ]
     for key in CAT_ORDER:
         urls.append((f"{SITE_URL}/category/{key}.html", today, "0.6"))
