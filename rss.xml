@@ -4,7 +4,15 @@
   <link>https://heykyumam-sketch.github.io/</link>
   <description>증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 14 Dec 2026 18:13:08 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 08:05:28 +0900</lastBuildDate>
+    <item>
+      <title>짝수년생 무료 건강검진, 12월 31일 지나면 내년으로 안 넘어갑니다</title>
+      <link>https://heykyumam-sketch.github.io/posts/health-checkup-dec31-deadline.html</link>
+      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/health-checkup-dec31-deadline.html</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +0900</pubDate>
+      <category>지원금·환급</category>
+      <description>2026년 국가건강검진 대상은 만 20세 이상 짝수년도 출생자입니다. 본인부담 없이 받고, 기간은 12월 31일까지입니다. 작년에 놓친 사람의 추가 신청도 같은 날 마감되며, 스케일링과 국가암검진은 따로 챙겨야 합니다.</description>
+    </item>
     <item>
       <title>SK하이닉스 20조 자사주 매입, 이르면 15일 끝납니다</title>
       <link>https://heykyumam-sketch.github.io/posts/skhynix-buyback-end-week.html</link>
@@ -156,13 +164,5 @@
       <pubDate>Sun, 06 Dec 2026 08:00:00 +0900</pubDate>
       <category>할인·이벤트</category>
       <description>응모에 드는 돈은 0원, 한 건에 1~3분입니다. 커피와 편의점 상품권이 걸린 곳들이에요.</description>
-    </item>
-    <item>
-      <title>12월 14일, 공모주 네 종목이 같은 날 겹칩니다</title>
-      <link>https://heykyumam-sketch.github.io/posts/2026-12-ipo-subscription-schedule.html</link>
-      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/2026-12-ipo-subscription-schedule.html</guid>
-      <pubDate>Sun, 06 Dec 2026 08:00:00 +0900</pubDate>
-      <category>공모주</category>
-      <description>12월 청약 11종목의 공모가와 주간사를 한 표에 담았습니다. 증거금이 묶이는 날짜부터 보세요.</description>
     </item>
 </channel></rss>
