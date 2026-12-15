@@ -4,7 +4,7 @@
   <link>https://heykyumam-sketch.github.io/</link>
   <description>증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Tue, 15 Dec 2026 09:40:18 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 18:09:12 +0900</lastBuildDate>
     <item>
       <title>짝수년생 무료 건강검진, 12월 31일 지나면 내년으로 안 넘어갑니다</title>
       <link>https://heykyumam-sketch.github.io/posts/health-checkup-dec31-deadline.html</link>
@@ -12,6 +12,14 @@
       <pubDate>Tue, 15 Dec 2026 08:00:00 +0900</pubDate>
       <category>지원금·환급</category>
       <description>2026년 국가건강검진 대상은 만 20세 이상 짝수년도 출생자입니다. 본인부담 없이 받고, 기간은 12월 31일까지입니다. 작년에 놓친 사람의 추가 신청도 같은 날 마감되며, 스케일링과 국가암검진은 따로 챙겨야 합니다.</description>
+    </item>
+    <item>
+      <title>이중창인데도 창가만 춥다, 창틀 틈을 막아도 그대로인 이유</title>
+      <link>https://heykyumam-sketch.github.io/posts/ali-window-zip-insulation.html</link>
+      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/ali-window-zip-insulation.html</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +0900</pubDate>
+      <category>할인·이벤트</category>
+      <description>12월 15일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. 벨크로로 창틀에 붙이는 지퍼형 단열 버블 커튼이 폭 80cm·높이 90cm 기준 5,538원이고, 평점 4.6에 리뷰 90개(별 5개 70, 별 4개 9, 별 3개 8, 별 2개 2, 별 1개 1)입니다. 폭 80~200cm, 높이 80~220cm를 5cm 단위로 골라 값이 5,538원에서 19,214원까지 갈리고, 무료배송에 도착은 12월 20~28일입니다.</description>
     </item>
     <item>
       <title>SK하이닉스 20조 자사주 매입, 이르면 15일 끝납니다</title>
@@ -156,13 +164,5 @@
       <pubDate>Sun, 06 Dec 2026 08:00:00 +0900</pubDate>
       <category>지원금·환급</category>
       <description>국세환급금은 5년, 건강보험 환급금은 3년이 지나면 청구권이 사라집니다. 조회처만 알면 바로 확인돼요.</description>
-    </item>
-    <item>
-      <title>12월 25일이 지나면 닫히는 무료 응모 여섯 곳</title>
-      <link>https://heykyumam-sketch.github.io/posts/2026-12-public-quiz-events.html</link>
-      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/2026-12-public-quiz-events.html</guid>
-      <pubDate>Sun, 06 Dec 2026 08:00:00 +0900</pubDate>
-      <category>할인·이벤트</category>
-      <description>응모에 드는 돈은 0원, 한 건에 1~3분입니다. 커피와 편의점 상품권이 걸린 곳들이에요.</description>
     </item>
 </channel></rss>
