@@ -74,26 +74,27 @@ BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 #   until(종료 시각, KST)이 지나면 자동으로 배너를 내립니다.
 # --------------------------------------------------------------------------- #
 PROMO = {
-    "campaign": "1207-1213 Winter thanks special (for KR)",
-    "until": "2026-12-14 17:00",  # KST. 12/13 23:59 PT(미국 태평양시각) 종료 시점
-    "label": "AD · 알리익스프레스 이번 주 특가",
-    "alt": "알리익스프레스 윈터 땡스 스페셜, 최대 60% 할인 배너",
+    "campaign": "1220-1223 Brand Day (for Northern Hemisphere)",
+    "until": "2026-12-24 17:00",  # KST. 12/23 23:59 PT(미국 태평양시각) 종료 시점
+    "label": "AD · 알리익스프레스 브랜드데이",
+    "alt": "알리익스프레스 브랜드데이, 브랜드+에서 안심 쇼핑 배너",
     "wide": {
-        "src": "/assets/banners/ali-1207-winter-kr-725x90.png",
+        "src": "/assets/banners/ali-1220-brandday-725x90.png",
         "w": 725,
         "h": 90,
-        "url": "https://s.click.aliexpress.com/e/_c3vhgtVL?bz=725*90",
+        "url": "https://s.click.aliexpress.com/e/_c31zl4Ut?bz=725*90",
     },
     "square": {
-        "src": "/assets/banners/ali-1207-winter-kr-300x250.png",
+        "src": "/assets/banners/ali-1220-brandday-300x250.png",
         "w": 300,
         "h": 250,
-        "url": "https://s.click.aliexpress.com/e/_c3vhgtVL?bz=300*250",
+        "url": "https://s.click.aliexpress.com/e/_c31zl4Ut?bz=300*250",
     },
     "note": (
         "이 배너에는 알리익스프레스 어필리에이트 제휴 링크가 포함되어 있으며, "
         "구매 시 일정액의 수수료를 제공받을 수 있습니다. "
-        "판매 기간 2026년 12월 7일~13일(미국 태평양시각) 기준입니다."
+        "알리익스프레스 브랜드데이 캠페인(2026년 12월 20일~23일, 미국 태평양시각) "
+        "공식 배너입니다."
     ),
 }
 
