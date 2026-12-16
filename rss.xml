@@ -4,7 +4,15 @@
   <link>https://heykyumam-sketch.github.io/</link>
   <description>증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 16 Dec 2026 18:19:58 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 08:07:31 +0900</lastBuildDate>
+    <item>
+      <title>삼성전자 텍사스 투자 1330억 달러로 확대, 공장 3곳 더 짓습니다</title>
+      <link>https://heykyumam-sketch.github.io/posts/samsung-texas-133b-semi-rally.html</link>
+      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/samsung-texas-133b-semi-rally.html</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0900</pubDate>
+      <category>증시</category>
+      <description>삼성전자가 미국 텍사스주 반도체 투자를 기존 370억 달러에서 최대 1330억 달러(약 180조 원)로 늘립니다. 2나노 이하 공장 세 곳을 테일러에 더 짓고 HBM 베이스 다이와 첨단 패키징도 맡습니다. 같은 밤 뉴욕에서는 필라델피아 반도체지수가 5.99% 급등했습니다. 오늘 코스피는 반도체 대형주 중심의 오름세 출발이 예상되고, 방향을 가를 일정은 한국시간 18일 오전 6시 30분 마이크론 실적 설명회입니다.</description>
+    </item>
     <item>
       <title>소상공인 25만 원 바우처, 18일 마감이 31일로 밀렸습니다</title>
       <link>https://heykyumam-sketch.github.io/posts/smallbiz-voucher-dec31-extension.html</link>
@@ -156,13 +164,5 @@
       <pubDate>Mon, 07 Dec 2026 08:00:00 +0900</pubDate>
       <category>지원금·환급</category>
       <description>고향사랑기부 20만원이면 세금 14만3999원이 줄고, 청약통장 300만원은 120만원 소득공제, 연금저축·IRP 900만원은 최대 148만5000원입니다. 셋 다 12월 31일까지 실제로 낸 금액만 2026년 몫이에요.</description>
-    </item>
-    <item>
-      <title>알리 겨울용품 두 개 18,656원, 손난로 14,256원·성에 커버 4,400원</title>
-      <link>https://heykyumam-sketch.github.io/posts/ali-winter-2-picks.html</link>
-      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/ali-winter-2-picks.html</guid>
-      <pubDate>Mon, 07 Dec 2026 08:00:00 +0900</pubDate>
-      <category>할인·이벤트</category>
-      <description>12월 7일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. 모란카노 충전식 손난로 14,256원(KC 인증번호 XU101030-23020D는 배터리 인증, 12월 8~10일 도착), 자석식 앞유리 눈덮이 커버 4,400원(자석 9개·세단 145×110cm, 12월 13~19일 도착). 합계 18,656원이에요.</description>
     </item>
 </channel></rss>
