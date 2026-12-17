@@ -49,6 +49,16 @@ POLICY_DATE = "2026-12-10"
 # 2026-12-10 생성: 계정 MoneyNote / 속성 MoneyNote / 스트림 "MoneyNote 웹"(16514607729)
 GA_MEASUREMENT_ID = "G-FHPGVHH5TJ"
 
+# Google AdSense 게시자 ID. 값("ca-pub-...")을 넣으면 모든 페이지 <head>에 애드센스
+# 코드 스니펫이 자동으로 들어가고, 루트에 ads.txt가 생성됩니다.
+# 2026-12-17 애드센스 가입(pub-7727632278879933) 후 연결.
+# 주의: shiny.html(시니 공식 허브 미러)은 이 스크립트가 만들지 않는 정적 파일이며
+#       무광고 원칙에 따라 애드센스 코드를 넣지 않습니다.
+AD_CLIENT = "ca-pub-7727632278879933"
+ADS_TXT_LINES = [
+    "google.com, pub-7727632278879933, DIRECT, f08c47fec0942fa0",
+]
+
 PRETENDARD = (
     "https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/"
     "pretendardvariable-dynamic-subset.css"
@@ -344,6 +354,15 @@ def footer():
 </footer>"""
 
 
+def adsense_tag():
+    """AD_CLIENT 가 설정돼 있을 때만 애드센스 코드 스니펫을 만듭니다."""
+    if not AD_CLIENT:
+        return ""
+    return f"""<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={AD_CLIENT}" crossorigin="anonymous"></script>
+"""
+
+
 def shell(title, description, inner, canonical, active="", extra_head="", body_class=""):
     full_title = title if title.startswith(SITE_NAME) else f"{title} · {SITE_NAME}"
     head = f"""<!DOCTYPE html>
@@ -371,7 +390,7 @@ def shell(title, description, inner, canonical, active="", extra_head="", body_c
 <link rel="stylesheet" href="/assets/style.css?v={_asset_version('style.css')}">
 <link rel="alternate" type="application/rss+xml" title="{SITE_NAME}" href="/rss.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181c'/%3E%3Ctext x='32' y='44' font-size='34' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
-{ga_tag()}{extra_head}</head>
+{ga_tag()}{adsense_tag()}{extra_head}</head>
 <body class="{body_class}">
 <main>
 {header(active)}
@@ -885,6 +904,8 @@ def main():
     (ROOT / "404.html").write_text(build_404(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
     (ROOT / "rss.xml").write_text(build_rss(posts), encoding="utf-8")
+    if ADS_TXT_LINES:
+        (ROOT / "ads.txt").write_text("\n".join(ADS_TXT_LINES) + "\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8"
     )
