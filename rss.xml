@@ -4,7 +4,7 @@
   <link>https://heykyumam-sketch.github.io/</link>
   <description>증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Thu, 17 Dec 2026 17:45:18 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 18:08:38 +0900</lastBuildDate>
     <item>
       <title>삼성전자 텍사스 투자 1330억 달러로 확대, 공장 3곳 더 짓습니다</title>
       <link>https://heykyumam-sketch.github.io/posts/samsung-texas-133b-semi-rally.html</link>
@@ -12,6 +12,14 @@
       <pubDate>Thu, 17 Dec 2026 08:00:00 +0900</pubDate>
       <category>증시</category>
       <description>삼성전자가 미국 텍사스주 반도체 투자를 기존 370억 달러에서 최대 1330억 달러(약 180조 원)로 늘립니다. 2나노 이하 공장 세 곳을 테일러에 더 짓고 HBM 베이스 다이와 첨단 패키징도 맡습니다. 같은 밤 뉴욕에서는 필라델피아 반도체지수가 5.99% 급등했습니다. 오늘 코스피는 반도체 대형주 중심의 오름세 출발이 예상되고, 방향을 가를 일정은 한국시간 18일 오전 6시 30분 마이크론 실적 설명회입니다.</description>
+    </item>
+    <item>
+      <title>난방을 2도 낮췄는데 발끝이 더 따뜻해졌습니다</title>
+      <link>https://heykyumam-sketch.github.io/posts/ali-heating-pad-desk.html</link>
+      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/ali-heating-pad-desk.html</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0900</pubDate>
+      <category>할인·이벤트</category>
+      <description>12월 17일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. 30×60cm 전기 온열 패드는 12,422원(원가 13,785원), 평점 4.7에 리뷰 1,893개(별 1점 37개), 판매 1만 개 이상입니다. 9단계 온도와 최대 2시간 타이머, 소비전력 75W, 무료 배송에 12월 22~28일 도착합니다.</description>
     </item>
     <item>
       <title>소상공인 25만 원 바우처, 18일 마감이 31일로 밀렸습니다</title>
@@ -156,13 +164,5 @@
       <pubDate>Tue, 08 Dec 2026 08:00:00 +0900</pubDate>
       <category>지원금·환급</category>
       <description>12월 16일(수)부터 31일(목)까지 내면 됩니다. 12월 1일 등록원부 소유자가 대상이고, 1·3·6·9월에 연납한 차와 연세액 10만원 이하 차는 고지서가 나오지 않아요. 감면 신청은 12월 10일까지고, 늦으면 3% 가산세가 붙습니다.</description>
-    </item>
-    <item>
-      <title>연말정산, 12월 31일 전에 넣어야 세금 줄어드는 세 가지</title>
-      <link>https://heykyumam-sketch.github.io/posts/year-end-tax-credit-3.html</link>
-      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/year-end-tax-credit-3.html</guid>
-      <pubDate>Mon, 07 Dec 2026 08:00:00 +0900</pubDate>
-      <category>지원금·환급</category>
-      <description>고향사랑기부 20만원이면 세금 14만3999원이 줄고, 청약통장 300만원은 120만원 소득공제, 연금저축·IRP 900만원은 최대 148만5000원입니다. 셋 다 12월 31일까지 실제로 낸 금액만 2026년 몫이에요.</description>
     </item>
 </channel></rss>
