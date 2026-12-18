@@ -158,6 +158,25 @@
   .card h4{margin:0 0 8px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
   .card p{margin:0; font-size:14px; color:#ded9ee}
 
+  /* interviews & badge */
+  .pressgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+  .presscard{display:flex; flex-direction:column; gap:10px; border:1px solid var(--line); border-radius:14px; padding:22px; background:rgba(255,255,255,.025); text-decoration:none; transition:.18s}
+  .presscard:hover{border-color:rgba(167,139,250,.5); background:rgba(167,139,250,.08); transform:translateY(-1px)}
+  .presscard .src{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--amber)}
+  .presscard h3{font-size:19px; font-weight:700; letter-spacing:-.01em; line-height:1.4}
+  .presscard .date{font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
+  .presscard .go{margin-top:auto; padding-top:6px; font-size:13.5px; font-weight:600; color:var(--violet)}
+  .kbadge{display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:22px; background:rgba(255,255,255,.025); margin-top:18px}
+  .kbadge-media{width:320px; max-width:100%}
+  .kbadge-media a{display:block; line-height:0}
+  .kbadge .src{display:block; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--violet); margin:0 0 6px}
+  .kbadge h3{font-size:20px; font-weight:700; margin:0 0 8px}
+  .kbadge p{font-size:14px; color:#ded9ee; margin:0 0 10px}
+  .kbadge p.plink{margin:0}
+  .kbadge a.profile{color:var(--violet); text-decoration:none; font-size:13.5px; font-weight:600; border-bottom:1px solid rgba(167,139,250,.45)}
+  .kbadge a.profile:hover{border-color:var(--violet)}
+  @media (max-width:680px){ .kbadge{grid-template-columns:1fr; gap:16px} .kbadge-media{width:min(320px,100%)} }
+
   /* contact */
   .contact{padding:clamp(48px,8vw,84px) 0}
   .mail{
@@ -180,6 +199,7 @@
       <a href="#single">New single</a>
       <a href="#tracks">Tracks</a>
       <a href="#about">About</a>
+      <a href="#interviews">Interviews</a>
       <a href="#press">Press</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -312,6 +332,38 @@
       <li><span>Licensed to / Distributed by</span><span>Candid Music Ent. / FLUXUS</span></li>
       <li><span>Streaming</span><span>Spotify · Apple Music · Bugs · SoundCloud</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="block" id="interviews">
+  <div class="wrap">
+    <h2 class="h2">Press &amp; Interviews</h2>
+    <p class="h2sub">Published features · 게재된 인터뷰와 기사</p>
+    <div class="pressgrid">
+      <a class="presscard" href="https://www.kpopangel.com/news/meet-shiny-the-seoul-based-r-and-b-singer-songwriter-behind-love-or-pain" target="_blank" rel="noopener">
+        <span class="src">KPopAngel · Exclusive Interview</span>
+        <h3>Meet Shiny (시니): The Seoul-Based R&amp;B Singer-Songwriter Behind “Love or Pain”</h3>
+        <span class="date">2026.12.17</span>
+        <span class="go">Read the interview →</span>
+      </a>
+      <a class="presscard" href="https://www.news-art.co.kr/news/article.html?no=33007" target="_blank" rel="noopener">
+        <span class="src">뉴스아트 · 인터뷰</span>
+        <h3>[인터뷰] 아직 좋아서일까, 아파서일까… 답장을 기다리는 밤, 시니(Shiny)의 ‘Love or pain’</h3>
+        <span class="date">2026.12.18</span>
+        <span class="go">기사 읽기 →</span>
+      </a>
+    </div>
+    <div class="kbadge">
+      <div class="kbadge-media">
+        <a href="https://www.kpopangel.com/independent-musicians/shiny" target="_blank" rel="noopener noreferrer" aria-label="View Shiny (시니) on KPopAngel"><img src="https://www.kpopangel.com/api/independent-musicians/badge?slug=shiny" alt="Shiny (시니) — Featured Independent Musician on KPopAngel" width="320" height="320" style="max-width:100%;height:auto" /></a>
+      </div>
+      <div>
+        <span class="src">KPopAngel · Verified Feature</span>
+        <h3>Featured Independent Musician</h3>
+        <p>Shiny (시니) is a Featured Independent Musician on KPopAngel, which published the exclusive interview linked above. This badge links to his official KPopAngel artist profile.</p>
+        <p class="plink"><a class="profile" href="https://www.kpopangel.com/independent-musicians/shiny" target="_blank" rel="noopener">View Shiny (시니) on KPopAngel →</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
