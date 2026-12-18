@@ -4,7 +4,7 @@
   <link>https://heykyumam-sketch.github.io/</link>
   <description>증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Fri, 18 Dec 2026 08:08:24 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 18 Dec 2026 18:19:01 +0900</lastBuildDate>
     <item>
       <title>마이크론 매출 636억 달러 사상 최대, 그런데 시간외에서 5% 빠졌습니다</title>
       <link>https://heykyumam-sketch.github.io/posts/micron-record-q2-guide.html</link>
@@ -12,6 +12,14 @@
       <pubDate>Fri, 18 Dec 2026 08:00:00 +0900</pubDate>
       <category>증시</category>
       <description>마이크론이 18일 새벽(한국시간) 2027회계연도 1분기 실적을 냈습니다. 매출 636억 달러, 주당순이익 39.93달러로 모두 사상 최대이고 회사 전망치 위쪽도 넘었습니다. 그런데 시간외 주가는 5% 안팎 빠졌습니다. 다음 분기 매출 전망 680억 달러가 일부 투자자가 기대한 700억 달러에 닿지 못한 탓입니다. 간밤 나스닥은 4.14%, 필라델피아 반도체지수는 8.65% 올랐습니다. 오늘 코스피에서는 반도체 대형주 차익실현 물량과 외국인 수급, 낮에 나오는 일본은행 금리 결정을 함께 지켜보게 됩니다.</description>
+    </item>
+    <item>
+      <title>해가 17시 16분에 지고 나면, 텐트 안에서 먼저 바꾼 것</title>
+      <link>https://heykyumam-sketch.github.io/posts/ali-gz-lantern.html</link>
+      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/ali-gz-lantern.html</guid>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 +0900</pubDate>
+      <category>할인·이벤트</category>
+      <description>12월 18일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. 3000mAh GZ 등대 캠핑 라이트는 only lamp 12,200원(원가 25,414원), 평점 4.9에 리뷰 2,793개(같은 판매자 페이지는 2,658개·1점 11개), 판매 40K+ 표기, 무료 배송에 Choice 3일 도착입니다. lamp set 18,700원, RGB version 16,750원이며 KC 인증번호는 상품 정보란에 없습니다.</description>
     </item>
     <item>
       <title>삼성전자 텍사스 투자 1330억 달러로 확대, 공장 3곳 더 짓습니다</title>
@@ -156,13 +164,5 @@
       <pubDate>Wed, 09 Dec 2026 08:00:00 +0900</pubDate>
       <category>증시</category>
       <description>목표주가를 반토막 낸 보고서가 나온 다음 날인데 삼성전자는 18만7,000원, SK하이닉스는 127만원으로 3거래일 만에 올랐어요. 내일(12월 10일) 새벽 4시 미국 금리 결정은 0.25%포인트 인상이 유력하고, 진짜 관건은 30분 뒤 기자회견과 점도표입니다.</description>
-    </item>
-    <item>
-      <title>12월 아침 차 유리, 밖엔 눈 안엔 김. 8,100원짜리 두 개를 골랐어요</title>
-      <link>https://heykyumam-sketch.github.io/posts/ali-car-glass-winter.html</link>
-      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/ali-car-glass-winter.html</guid>
-      <pubDate>Wed, 09 Dec 2026 08:00:00 +0900</pubDate>
-      <category>할인·이벤트</category>
-      <description>12월 9일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. 앞유리 바깥 눈·성에는 확장형 알루미늄 스크레이퍼 4,460원(평점 4.8, 리뷰 210), 안쪽 김서림은 49cm 극세사 유리 브러시 3,640원(평점 4.7, 리뷰 468)이에요. 둘 다 12월 14~20일 도착하고 합계는 8,100원, 1만원 무료배송 기준에는 못 미칩니다.</description>
     </item>
 </channel></rss>
