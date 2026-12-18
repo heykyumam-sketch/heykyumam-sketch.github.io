@@ -4,7 +4,15 @@
   <link>https://heykyumam-sketch.github.io/</link>
   <description>증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Fri, 18 Dec 2026 18:19:01 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 08:11:59 +0900</lastBuildDate>
+    <item>
+      <title>삼성전자 배당 받으려면 28일까지, 29일은 배당락입니다</title>
+      <link>https://heykyumam-sketch.github.io/posts/year-end-dividend-record-date-2026.html</link>
+      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/year-end-dividend-record-date-2026.html</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 +0900</pubDate>
+      <category>증시</category>
+      <description>12월 31일이 배당기준일인 종목은 12월 28일 장 마감까지 사야 올해 결산배당을 받습니다. 29일은 배당락일이고 30일 폐장, 31일 휴장입니다. 삼성전자는 배당금이 아직 확정되지 않았고, 대형주는 기준일이 내년으로 넘어간 곳이 더 많습니다.</description>
+    </item>
     <item>
       <title>마이크론 매출 636억 달러 사상 최대, 그런데 시간외에서 5% 빠졌습니다</title>
       <link>https://heykyumam-sketch.github.io/posts/micron-record-q2-guide.html</link>
@@ -156,13 +164,5 @@
       <pubDate>Thu, 10 Dec 2026 08:00:00 +0900</pubDate>
       <category>할인·이벤트</category>
       <description>12월 10일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. 4리터 초음파 가습기 22,400원, 평점 4.8에 리뷰 439개, 국내에서 발송해 12월 11~13일 사이에 도착합니다. 별 1점 5개가 무엇을 말했는지와 3,000원 더 싼 4리터 제품도 함께 적었어요.</description>
-    </item>
-    <item>
-      <title>삼성전자·SK하이닉스, 내일 새벽 FOMC 전에 볼 세 가지</title>
-      <link>https://heykyumam-sketch.github.io/posts/samsung-hynix-fomc-3-things.html</link>
-      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/samsung-hynix-fomc-3-things.html</guid>
-      <pubDate>Wed, 09 Dec 2026 08:00:00 +0900</pubDate>
-      <category>증시</category>
-      <description>목표주가를 반토막 낸 보고서가 나온 다음 날인데 삼성전자는 18만7,000원, SK하이닉스는 127만원으로 3거래일 만에 올랐어요. 내일(12월 10일) 새벽 4시 미국 금리 결정은 0.25%포인트 인상이 유력하고, 진짜 관건은 30분 뒤 기자회견과 점도표입니다.</description>
     </item>
 </channel></rss>
