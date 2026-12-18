@@ -159,13 +159,15 @@
   .card p{margin:0; font-size:14px; color:#ded9ee}
 
   /* interviews & badge */
-  .pressgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px}
+  .pressgrid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
   .presscard{display:flex; flex-direction:column; gap:10px; border:1px solid var(--line); border-radius:14px; padding:22px; background:rgba(255,255,255,.025); text-decoration:none; transition:.18s}
   .presscard:hover{border-color:rgba(167,139,250,.5); background:rgba(167,139,250,.08); transform:translateY(-1px)}
   .presscard .src{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--amber)}
   .presscard h3{font-size:19px; font-weight:700; letter-spacing:-.01em; line-height:1.4}
   .presscard .date{font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
   .presscard .go{margin-top:auto; padding-top:6px; font-size:13.5px; font-weight:600; color:var(--violet)}
+  @media (max-width:920px){ .pressgrid{grid-template-columns:repeat(2,minmax(0,1fr))} .pressgrid .presscard:nth-child(3):last-child{grid-column:1 / -1} }
+  @media (max-width:600px){ .pressgrid{grid-template-columns:1fr} .pressgrid .presscard:nth-child(3):last-child{grid-column:auto} }
   .kbadge{display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:22px; background:rgba(255,255,255,.025); margin-top:18px}
   .kbadge-media{width:320px; max-width:100%}
   .kbadge-media a{display:block; line-height:0}
@@ -350,6 +352,12 @@
         <span class="src">뉴스아트 · 인터뷰</span>
         <h3>[인터뷰] 아직 좋아서일까, 아파서일까… 답장을 기다리는 밤, 시니(Shiny)의 ‘Love or pain’</h3>
         <span class="date">2026.12.18</span>
+        <span class="go">기사 읽기 →</span>
+      </a>
+      <a class="presscard" href="https://www.news-art.co.kr/news/article.html?no=32946" target="_blank" rel="noopener">
+        <span class="src">뉴스아트 · 신곡 소개</span>
+        <h3>먼지 쌓인 상자 속 편지 한 통, 이별을 배웅하는 3분 - Shiny(시니), '너에게 전해' 발매</h3>
+        <span class="date">2026.07.18</span>
         <span class="go">기사 읽기 →</span>
       </a>
     </div>
