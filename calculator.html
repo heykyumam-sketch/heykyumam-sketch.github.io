@@ -94,6 +94,22 @@ body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.
 <div class="guide"><strong>자주 묻는 질문</strong><br>
 Q. 계산 결과가 실제 세금과 같아요?<br>A. 기본 조건 기준 참고용이에요. 중과·감면·비과세가 있으면 달라져요.<br>
 Q. 운세는 믿어도 돼요?<br>A. 재미로 보는 거예요. 중요한 결정은 운세로 하지 마세요.</div>
+
+<div class="card"><span class="tag">금시세</span><h2>금 1돈, 몇 그램이에요?</h2>
+<label>금값 (1돈, 원)</label><input id="goldDon" type="number" value="600000">
+<div class="out" id="goldOut"></div><p class="note">1돈은 3.75g이에요. 오늘 금시세는 <a href="https://search.naver.com/search.naver?query=%EC%98%A4%EB%8A%98%20%EA%B8%88%EC%8B%9C%EC%84%B8%201%EB%8F%88">여기서 확인</a>하세요.</p></div>
+
+<div class="card"><span class="tag">주식</span><h2>주식 수익률 얼마예요?</h2>
+<label>산 가격 (원)</label><input id="stockBuy" type="number" value="70000">
+<label>지금 가격 (원)</label><input id="stockNow" type="number" value="80000">
+<label>주식 수</label><input id="stockShares" type="number" value="100">
+<div class="out" id="stockOut"></div>
+<p class="note">오늘 시세 확인:
+<a href="https://search.naver.com/search.naver?query=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%20%EC%A3%BC%EA%B0%80">삼성전자</a> ·
+<a href="https://search.naver.com/search.naver?query=SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4%20%EC%A3%BC%EA%B0%80">SK하이닉스</a> ·
+<a href="https://search.naver.com/search.naver?query=AI%20%EA%B4%80%EB%A0%A8%EC%A3%BC">AI 관련주</a> ·
+<a href="https://search.naver.com/search.naver?query=%EC%BD%94%EC%8A%A4%ED%94%BC%20%EC%A7%80%EC%88%98">코스피</a> ·
+<a href="https://search.naver.com/search.naver?query=%EB%82%98%EC%8A%A4%EB%8B%A5%20%EC%A7%80%EC%88%98">나스닥</a></p></div>
 </div>
 <script>
 const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -150,6 +166,12 @@ function calc(){
  yeOut.innerHTML='소득공제 '+fmt(ded)+'<br><span style="font-size:16px;color:#fff">공제 시작선 '+fmt(sal*0.25)+'</span>';
  const ct=+carTax.value||0, disc=ct*334/365*0.05;
  carOut.innerHTML=fmt(disc)+' 아껴요<br><span style="font-size:16px;color:#fff">낼 금액 '+fmt(ct-disc)+'</span>';
+
+ const gd=+goldDon.value||0;
+ goldOut.innerHTML='1g당 '+fmt(gd/3.75)+'<br><span style="font-size:16px;color:#fff">10돈(37.5g) '+fmt(gd*10)+'</span>';
+ const sb=+stockBuy.value||0, sn=+stockNow.value||0, ss=+stockShares.value||0;
+ const profit=(sn-sb)*ss, rate=sb?(sn-sb)/sb*100:0;
+ stockOut.innerHTML=(profit>=0?'+':'')+fmt(profit)+' ('+rate.toFixed(2)+'%)';
 }
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
 </script></body></html>
