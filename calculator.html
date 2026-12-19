@@ -22,68 +22,69 @@ body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.
 </head>
 <body><div class="wrap"><p><a href="./" style="color:#ffe45e;font-weight:700;text-decoration:none">← 오늘의 돈되는 정보</a></p><h1>💰 내 돈, 얼마까지 불어날까?</h1><p class="sub">숫자만 넣으면 3초 만에 나와요. 취득세 · 양도세 · 공모주 · 배당 · 복리 · 운세 · 궁합</p>
 
-<div class="card"><span class="tag">공모주</span><h2>공모주, 증거금 얼마면 돼요?</h2>
+<div class="guide"><strong>바로 가기</strong><br><a href="#ipo">공모주</a> · <a href="#dividend">배당</a> · <a href="#compound">복리</a> · <a href="#acquisition">취득세</a> · <a href="#capital">양도세</a> · <a href="#fortune">신년운세</a> · <a href="#compat">궁합</a> · <a href="#tojeong">토정비결</a> · <a href="#zodiac">띠별운세</a> · <a href="#star">별자리</a> · <a href="#today">오늘의 운세</a> · <a href="#yearend">연말정산</a> · <a href="#cartax">자동차세</a> · <a href="#gold">금시세</a> · <a href="#stock">주식</a></div>
+<div class="card" id="ipo"><span class="tag">공모주</span><h2>공모주, 증거금 얼마면 돼요?</h2>
 <label>공모가 (원)</label><input id="ipoPrice" type="number" value="20000">
 <label>청약 주식 수</label><input id="ipoShares" type="number" value="100">
 <label>증거금률 (%)</label><input id="ipoRate" type="number" value="50">
 <div class="out" id="ipoOut"></div><p class="note">균등배정 최소 청약은 보통 10주예요. 수수료는 증권사마다 달라요.</p></div>
 
-<div class="card"><span class="tag">배당</span><h2>배당금, 세금 떼면 얼마 남아요?</h2>
+<div class="card" id="dividend"><span class="tag">배당</span><h2>배당금, 세금 떼면 얼마 남아요?</h2>
 <label>주가 (원)</label><input id="divPrice" type="number" value="70000">
 <label>주당 배당금 (원)</label><input id="divPer" type="number" value="1500">
 <label>보유 주식 수</label><input id="divShares" type="number" value="100">
 <div class="out" id="divOut"></div><p class="note">배당소득세 15.4%를 뺀 세후 금액도 같이 보여줘요.</p></div>
 
-<div class="card"><span class="tag">복리</span><h2>매달 넣으면, 10년 뒤 얼마 돼요?</h2>
+<div class="card" id="compound"><span class="tag">복리</span><h2>매달 넣으면, 10년 뒤 얼마 돼요?</h2>
 <label>처음 금액 (원)</label><input id="cmpPrincipal" type="number" value="10000000">
 <label>매달 넣는 금액 (원)</label><input id="cmpMonthly" type="number" value="500000">
 <label>연 수익률 (%)</label><input id="cmpRate" type="number" value="7">
 <label>기간 (년)</label><input id="cmpYears" type="number" value="10">
 <div class="out" id="cmpOut"></div></div>
 
-<div class="card"><span class="tag">취득세</span><h2>집 사면 세금 얼마예요?</h2>
+<div class="card" id="acquisition"><span class="tag">취득세</span><h2>집 사면 세금 얼마예요?</h2>
 <label>집값 (원)</label><input id="acqPrice" type="number" value="700000000">
 <label>전용면적</label><select id="acqBig"><option value="0">85㎡ 이하</option><option value="1">85㎡ 초과</option></select>
 <div class="out" id="acqOut"></div><p class="note">1주택 기본세율 기준 참고용이에요. 지방교육세 포함, 전용 85㎡ 초과면 농어촌특별세 0.2%도 포함해요. 다주택 중과·생애최초 감면은 달라요.</p></div>
 
-<div class="card"><span class="tag">양도세</span><h2>집 팔면 세금 얼마예요?</h2>
+<div class="card" id="capital"><span class="tag">양도세</span><h2>집 팔면 세금 얼마예요?</h2>
 <label>판 가격 (원)</label><input id="capSell" type="number" value="900000000">
 <label>산 가격 (원)</label><input id="capBuy" type="number" value="700000000">
 <label>필요경비 (원)</label><input id="capCost" type="number" value="10000000">
 <div class="out" id="capOut"></div><p class="note">2년 이상 보유한 경우의 기본세율과 기본공제 250만원만 넣은 참고용이에요. 1세대1주택 비과세, 2년 미만·다주택 중과, 장기보유특별공제는 별도예요.</p></div>
 
-<div class="card"><span class="tag">신년운세</span><h2>2027년 내 운세는?</h2>
+<div class="card" id="fortune"><span class="tag">신년운세</span><h2>2027년 내 운세는?</h2>
 <label>생년월일</label><input id="fortuneBirth" type="date" value="1990-01-01">
 <div class="out" id="fortuneOut"></div><p class="note">재미로 보는 운세예요. 중요한 결정은 운세로 하지 마세요.</p></div>
 
-<div class="card"><span class="tag">궁합</span><h2>우리 궁합 몇 점?</h2>
+<div class="card" id="compat"><span class="tag">궁합</span><h2>우리 궁합 몇 점?</h2>
 <label>첫 번째 사람 생년월일</label><input id="compatA" type="date" value="1990-01-01">
 <label>두 번째 사람 생년월일</label><input id="compatB" type="date" value="1992-05-05">
 <div class="out" id="compatOut"></div><p class="note">재미로 보는 궁합이에요.</p></div>
 
-<div class="card"><span class="tag">토정비결</span><h2>2027 토정비결</h2>
+<div class="card" id="tojeong"><span class="tag">토정비결</span><h2>2027 토정비결</h2>
 <label>생년월일</label><input id="tojeongBirth" type="date" value="1990-01-01">
 <div class="out" id="tojeongOut"></div><p class="note">재미로 보는 토정비결이에요.</p></div>
 
-<div class="card"><span class="tag">띠별운세</span><h2>내 띠 운세는?</h2>
+<div class="card" id="zodiac"><span class="tag">띠별운세</span><h2>내 띠 운세는?</h2>
 <label>태어난 해</label><input id="zodiacYear" type="number" value="1990">
 <div class="out" id="zodiacOut"></div><p class="note">재미로 보는 띠별운세예요.</p></div>
 
-<div class="card"><span class="tag">별자리</span><h2>별자리 운세</h2>
+<div class="card" id="star"><span class="tag">별자리</span><h2>별자리 운세</h2>
 <label>생일 (월/일)</label><input id="starBirth" type="date" value="1990-01-01">
 <div class="out" id="starOut"></div><p class="note">재미로 보는 별자리 운세예요.</p></div>
 
-<div class="card"><span class="tag">오늘의 운세</span><h2>오늘 내 운세는?</h2>
+<div class="card" id="today"><span class="tag">오늘의 운세</span><h2>오늘 내 운세는?</h2>
 <label>생년월일</label><input id="todayBirth" type="date" value="1990-01-01">
 <div class="out" id="todayOut"></div><p class="note">날짜가 바뀌면 운세도 바뀌어요. 재미로 보세요.</p></div>
 
-<div class="card"><span class="tag">연말정산</span><h2>카드 공제 얼마 받아요?</h2>
+<div class="card" id="yearend"><span class="tag">연말정산</span><h2>카드 공제 얼마 받아요?</h2>
 <label>총급여 (원)</label><input id="yeSalary" type="number" value="50000000">
 <label>신용카드 사용액 (원)</label><input id="yeCredit" type="number" value="15000000">
 <label>체크카드·현금영수증 사용액 (원)</label><input id="yeDebit" type="number" value="10000000">
 <div class="out" id="yeOut"></div><p class="note">총급여 25%를 넘는 사용분부터 신용 15%, 체크 30% 공제예요. 한도는 총급여 7천만원 이하 300만원, 초과 250만원 기준 참고용이에요.</p></div>
 
-<div class="card"><span class="tag">자동차세</span><h2>1월 연납하면 얼마 아껴요?</h2>
+<div class="card" id="cartax"><span class="tag">자동차세</span><h2>1월 연납하면 얼마 아껴요?</h2>
 <label>1년 자동차세 (교육세 포함, 원)</label><input id="carTax" type="number" value="519740">
 <div class="out" id="carOut"></div><p class="note">2027년 1월 연납 기준, 연세액 × 334/365 × 5% 공제예요. 신청은 1월 16일부터예요.</p></div>
 
@@ -95,11 +96,11 @@ body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.
 Q. 계산 결과가 실제 세금과 같아요?<br>A. 기본 조건 기준 참고용이에요. 중과·감면·비과세가 있으면 달라져요.<br>
 Q. 운세는 믿어도 돼요?<br>A. 재미로 보는 거예요. 중요한 결정은 운세로 하지 마세요.</div>
 
-<div class="card"><span class="tag">금시세</span><h2>금 1돈, 몇 그램이에요?</h2>
+<div class="card" id="gold"><span class="tag">금시세</span><h2>금 1돈, 몇 그램이에요?</h2>
 <label>금값 (1돈, 원)</label><input id="goldDon" type="number" value="600000">
 <div class="out" id="goldOut"></div><p class="note">1돈은 3.75g이에요. 오늘 금시세는 <a href="https://search.naver.com/search.naver?query=%EC%98%A4%EB%8A%98%20%EA%B8%88%EC%8B%9C%EC%84%B8%201%EB%8F%88">여기서 확인</a>하세요.</p></div>
 
-<div class="card"><span class="tag">주식</span><h2>주식 수익률 얼마예요?</h2>
+<div class="card" id="stock"><span class="tag">주식</span><h2>주식 수익률 얼마예요?</h2>
 <label>산 가격 (원)</label><input id="stockBuy" type="number" value="70000">
 <label>지금 가격 (원)</label><input id="stockNow" type="number" value="80000">
 <label>주식 수</label><input id="stockShares" type="number" value="100">
