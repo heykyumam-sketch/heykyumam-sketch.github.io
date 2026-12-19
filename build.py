@@ -97,6 +97,7 @@ POST_CALC_LINKS = {
     "car-tax-december-2nd": [("/calculator.html#cartax", "자동차세 연납 계산기")],
     "2026-12-ipo-subscription-schedule": [("/calculator.html#ipo", "공모주 증거금 계산기")],
     "ipo-dec-third-week-two-left": [("/calculator.html#ipo", "공모주 증거금 계산기")],
+    "ipo-dec-fourth-week-listings": [("/calculator.html#ipo", "공모주 증거금 계산기")],
     "year-end-dividend-record-date-2026": [("/calculator.html#dividend", "배당금 세후 계산기"), ("/calculator.html#stock", "주식 수익률 계산기")],
     "ev-subsidy-2027-pv5-cargo": [("/calculator.html#acquisition", "취득세 계산기")],
     "2026-12-card-events-no-spend-condition": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
