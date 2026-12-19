@@ -13,7 +13,12 @@ input,select{width:100%;padding:14px;border:2px solid #d7e0e8;border-radius:12px
 input:focus{outline:none;border-color:#ffb800}
 .out{animation:pop .35s ease;margin-top:18px;background:#14202b;color:#ffe45e;border-radius:14px;padding:18px;font-size:24px;font-weight:900;text-align:center;line-height:1.35}
 .note{color:#5b6b78;font-size:13px;margin:10px 2px 0}
-@keyframes pop{from{transform:scale(.96)}to{transform:scale(1)}}</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7727632278879933" crossorigin="anonymous"></script>
+@keyframes pop{from{transform:scale(.96)}to{transform:scale(1)}}
+body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.7}
+.guide{background:rgba(255,255,255,.12);border-radius:16px;padding:18px;margin:18px 0;line-height:1.75}
+.guide a{color:#ffe45e;font-weight:700}
+.share{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:#ffe45e;color:#14202b;font-size:17px;font-weight:900;cursor:pointer;margin:18px 0}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7727632278879933" crossorigin="anonymous"></script>
 </head>
 <body><div class="wrap"><p><a href="./" style="color:#ffe45e;font-weight:700;text-decoration:none">← 오늘의 돈되는 정보</a></p><h1>💰 내 돈, 얼마까지 불어날까?</h1><p class="sub">숫자만 넣으면 3초 만에 나와요. 취득세 · 양도세 · 공모주 · 배당 · 복리 · 운세 · 궁합</p>
 
@@ -81,6 +86,14 @@ input:focus{outline:none;border-color:#ffb800}
 <div class="card"><span class="tag">자동차세</span><h2>1월 연납하면 얼마 아껴요?</h2>
 <label>1년 자동차세 (교육세 포함, 원)</label><input id="carTax" type="number" value="519740">
 <div class="out" id="carOut"></div><p class="note">2027년 1월 연납 기준, 연세액 × 334/365 × 5% 공제예요. 신청은 1월 16일부터예요.</p></div>
+
+<div class="guide"><strong>어떻게 쓰면 돼요?</strong><br>
+집 사고팔 때는 취득세·양도세, 공모주 청약 전에는 증거금, 연말에는 연말정산과 자동차세 연납을 확인하세요. 숫자는 참고용이라 실제 세금은 조건에 따라 달라질 수 있어요.<br>
+<a href="/">오늘의 돈되는 정보 홈으로 가기</a></div>
+<button class="share" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('주소가 복사됐어요'))">친구에게 공유하기</button>
+<div class="guide"><strong>자주 묻는 질문</strong><br>
+Q. 계산 결과가 실제 세금과 같아요?<br>A. 기본 조건 기준 참고용이에요. 중과·감면·비과세가 있으면 달라져요.<br>
+Q. 운세는 믿어도 돼요?<br>A. 재미로 보는 거예요. 중요한 결정은 운세로 하지 마세요.</div>
 </div>
 <script>
 const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
