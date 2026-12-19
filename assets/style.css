@@ -80,6 +80,38 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .intro .meta-line {
   margin: 16px 0 0; font-size: 12.5px; color: var(--faint);
 }
+.intro p.lead a {
+  color: var(--accent); font-weight: 700;
+  border-bottom: 1px solid rgba(11, 122, 107, .35);
+}
+.intro p.lead a:hover { border-bottom-color: var(--accent); }
+
+/* ── 돈 계산기 배너 ─────────────────────────────────── */
+.calc-banner {
+  margin: 0 0 14px; padding: 16px 0 17px;
+  background: linear-gradient(135deg, #0f2027, #203a43);
+  color: #fff;
+}
+.calc-banner .wrap { padding-top: 0; padding-bottom: 0; }
+.calc-banner-title {
+  margin: 0 0 6px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em;
+}
+.calc-banner-title span {
+  margin-left: 6px; font-size: 12.5px; font-weight: 500; color: #b9d4dd;
+}
+.calc-banner-links {
+  margin: 0; font-size: 14px; line-height: 1.95; color: #8fa9b3;
+}
+.calc-banner-links a {
+  color: #ffe45e; font-weight: 600; padding: 2px 0;
+  border-bottom: 1px solid transparent;
+}
+.calc-banner-links a:hover { border-bottom-color: #ffe45e; }
+.calc-banner-more { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; }
+.calc-banner-more a {
+  color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .45); padding-bottom: 1px;
+}
+.calc-banner-more a:hover { border-bottom-color: #fff; }
 
 /* ── 필터 + 검색 ────────────────────────────────────── */
 .filters {
@@ -260,6 +292,24 @@ blockquote p { margin: 0; }
   margin: 28px 0 0; font-size: 12.5px; color: var(--faint); line-height: 1.75;
 }
 
+/* 관련 계산기 바로가기 */
+.calc-cta {
+  margin: 26px 0 0; padding: 16px 18px 17px;
+  background: #fff8e1; border: 1px solid #f0d98c; border-radius: 12px;
+}
+.calc-cta-title {
+  margin: 0 0 6px; font-size: 14.5px; font-weight: 800; color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.calc-cta-links {
+  margin: 0; font-size: 15px; line-height: 1.85; color: var(--sub);
+}
+.calc-cta-links a {
+  color: #1a56db; font-weight: 700;
+  border-bottom: 1px solid rgba(26, 86, 219, .35);
+}
+.calc-cta-links a:hover { border-bottom-color: #1a56db; }
+
 /* 이어서 읽기 */
 .related { margin: 52px 0 0; padding-top: 26px; border-top: 1px solid var(--line-2); }
 .related-title {
@@ -356,6 +406,9 @@ blockquote p { margin: 0; }
   .site-nav a { font-size: 13.5px; }
   .intro { padding: 32px 0 22px; }
   .intro h1 { font-size: 26px; }
+  .calc-banner { padding: 14px 0 15px; }
+  .calc-banner-title span { display: block; margin-left: 0; }
+  .calc-cta { padding: 14px 15px 15px; }
   .filters { gap: 4px 0; padding-bottom: 12px; }
   .chips { gap: 14px; width: 100%; }
   .search { margin-left: 0; width: 100%; }

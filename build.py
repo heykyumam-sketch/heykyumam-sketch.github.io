@@ -64,6 +64,11 @@ PRETENDARD = (
     "pretendardvariable-dynamic-subset.css"
 )
 
+# 2026-12-20: MoneyNote 일반 목록·피드·사이트맵에서는 시니(Shiny)·음악 관련 글을 제외합니다.
+# (시니 공식 허브는 https://shinymgmt.github.io/ 로 따로 운영하고,
+#  shiny.html 은 매체 제출용 무광고 정적 미러로 그대로 둡니다.)
+# "music" 은 기존 글 페이지(posts/shiny-love-or-pain-7-tracks.html)를 렌더링하기 위한 정의만 남기고
+# 목록·카테고리·피드·사이트맵 대상에서는 뺍니다.
 CATEGORIES = {
     "stock": {"name": "증시", "desc": "삼성전자·SK하이닉스와 오늘 시장에서 볼 것만 골라 짧게 정리합니다.", "color": "#1e40af"},
     "ipo": {"name": "공모주", "desc": "청약 일정과 공모가, 주간사를 한 번에 확인합니다.", "color": "#4338ca"},
@@ -71,7 +76,37 @@ CATEGORIES = {
     "deal": {"name": "할인·이벤트", "desc": "마감 전에 챙겨야 할 무료 응모와 할인 소식을 모읍니다.", "color": "#b45309"},
     "music": {"name": "음악", "desc": "새로 나온 음원과 밤에 어울리는 곡을 짧게 소개합니다.", "color": "#6d28d9"},
 }
-CAT_ORDER = ["stock", "ipo", "money", "deal", "music"]
+CAT_ORDER = ["stock", "ipo", "money", "deal"]
+
+# 글 카테고리가 아닌 고정 페이지
+NEWS_PATH = "category/news.html"
+CALC_PATH = "calculator.html"
+
+# 카테고리 상단에 붙는 관련 계산기 바로가기 링크
+CATEGORY_CALC_LINKS = {
+    "stock": ("🧮", [("/calculator.html#stock", "주식 수익률"), ("/calculator.html#dividend", "배당 계산기"), ("/calculator.html#gold", "금시세 환산")]),
+    "ipo": ("🧮", [("/calculator.html#ipo", "공모주 증거금 계산기")]),
+    "money": ("🧮", [("/calculator.html#yearend", "연말정산 카드공제"), ("/calculator.html#cartax", "자동차세 연납"), ("/calculator.html#acquisition", "취득세"), ("/calculator.html#capital", "양도세")]),
+    "deal": ("🔮", [("/calculator.html#fortune", "2027 신년운세"), ("/calculator.html#tojeong", "토정비결"), ("/calculator.html#compat", "궁합")]),
+}
+
+# 글 본문 하단에 붙는 관련 계산기 앵커 링크 (slug -> [(href, label)])
+POST_CALC_LINKS = {
+    "year-end-tax-credit-3": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
+    "year-end-hidden-refunds-4": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
+    "car-tax-december-2nd": [("/calculator.html#cartax", "자동차세 연납 계산기")],
+    "2026-12-ipo-subscription-schedule": [("/calculator.html#ipo", "공모주 증거금 계산기")],
+    "ipo-dec-third-week-two-left": [("/calculator.html#ipo", "공모주 증거금 계산기")],
+    "year-end-dividend-record-date-2026": [("/calculator.html#dividend", "배당금 세후 계산기"), ("/calculator.html#stock", "주식 수익률 계산기")],
+    "ev-subsidy-2027-pv5-cargo": [("/calculator.html#acquisition", "취득세 계산기")],
+    "2026-12-card-events-no-spend-condition": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
+    "samsung-hynix-fomc-3-things": [("/calculator.html#stock", "주식 수익률 계산기")],
+    "fomc-hike-result-quad-witching": [("/calculator.html#stock", "주식 수익률 계산기")],
+    "kospi200-semi-plunge": [("/calculator.html#stock", "주식 수익률 계산기")],
+    "skhynix-buyback-end-week": [("/calculator.html#stock", "주식 수익률 계산기")],
+    "samsung-texas-133b-semi-rally": [("/calculator.html#stock", "주식 수익률 계산기")],
+    "micron-record-q2-guide": [("/calculator.html#stock", "주식 수익률 계산기"), ("/calculator.html#dividend", "배당금 세후 계산기")],
+}
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
@@ -294,7 +329,8 @@ def nav(active=""):
         ("category/ipo.html", "공모주"),
         ("category/money.html", "지원금·환급"),
         ("category/deal.html", "할인·이벤트"),
-        ("category/music.html", "음악"),
+        (NEWS_PATH, "뉴스"),
+        (CALC_PATH, "💰 돈 계산기"),
         ("about.html", "소개"),
     ]
     out = []
@@ -345,7 +381,8 @@ def footer():
       <a href="/category/ipo.html">공모주</a>
       <a href="/category/money.html">지원금·환급</a>
       <a href="/category/deal.html">할인·이벤트</a>
-      <a href="/category/music.html">음악</a>
+      <a href="/category/news.html">뉴스</a>
+      <a href="/calculator.html">💰 돈 계산기</a>
     </nav>
     <p>본 사이트는 정보 제공 목적이며, 일부 링크는 제휴 마케팅 수수료를 받을 수 있습니다.</p>
     <p>일정·금액·경품은 작성 시점의 공개 자료를 기준으로 하며, 주최 기관의 사정에 따라 변경되거나 조기 종료될 수 있습니다. 응모·투자·환급 신청 전에 공식 안내를 확인하세요.</p>
@@ -453,6 +490,13 @@ def build_index(posts):
     <p class="meta-line">{human_date(today)} 기준 · 글 {len(posts)}편</p>
   </div>
 </section>"""
+    calc = f"""<section class="calc-banner" aria-label="돈 계산기 바로가기">
+  <div class="wrap">
+    <p class="calc-banner-title">💰 돈 계산기 <span>숫자만 넣으면 바로 나와요</span></p>
+    <p class="calc-banner-links"><a href="/calculator.html#acquisition">취득세</a> · <a href="/calculator.html#capital">양도세</a> · <a href="/calculator.html#ipo">공모주 증거금</a> · <a href="/calculator.html#dividend">배당 세후</a> · <a href="/calculator.html#compound">복리</a> · <a href="/calculator.html#yearend">연말정산</a> · <a href="/calculator.html#cartax">자동차세 연납</a> · <a href="/calculator.html#fortune">2027 신년운세</a> · <a href="/calculator.html#compat">궁합</a></p>
+    <p class="calc-banner-more"><a href="/calculator.html">계산기 전체 보기 →</a></p>
+  </div>
+</section>"""
 
     listing = f"""<section class="listing">
   <div class="wrap">
@@ -467,7 +511,7 @@ def build_index(posts):
     return shell(
         f"{SITE_NAME} · 증시·지원금·공모주·할인 정보",
         SITE_DESC,
-        intro + listing,
+        intro + calc + listing,
         SITE_URL + "/",
     )
 
@@ -475,12 +519,19 @@ def build_index(posts):
 def build_category(posts, key):
     cat = CATEGORIES[key]
     items = [p for p in posts if p["category"] == key]
+    calc_lead = ""
+    if key in CATEGORY_CALC_LINKS:
+        emoji, links = CATEGORY_CALC_LINKS[key]
+        calc_lead = '\n    <p class="lead">%s %s</p>' % (
+            emoji,
+            " · ".join('<a href="%s">%s</a>' % (href, html.escape(label)) for href, label in links),
+        )
     intro = f"""<section class="intro">
   <div class="wrap">
     <p class="eyebrow"><a href="/index.html">전체 글</a></p>
     <h1>{cat['name']}</h1>
     <p class="lead">{cat['desc']}</p>
-    <p class="meta-line">글 {len(items)}편</p>
+    <p class="meta-line">글 {len(items)}편</p>{calc_lead}
   </div>
 </section>"""
     listing = f"""<section class="listing">
@@ -560,6 +611,17 @@ def build_post(post, posts):
         ensure_ascii=False,
     )
 
+    calc_links = POST_CALC_LINKS.get(post["slug"], [])
+    calc_box = ""
+    if calc_links:
+        calc_box = f"""<section class="calc-cta" aria-label="관련 계산기">
+      <p class="calc-cta-title">🧮 관련 계산기로 바로 계산하기</p>
+      <p class="calc-cta-links">{' · '.join('<a href="%s">%s</a>' % (href, html.escape(label)) for href, label in calc_links)}</p>
+    </section>
+    """
+    hidden = bool(post.get("hidden"))
+    robots = '<meta name="robots" content="noindex">\n' if hidden else ""
+
     inner = f"""<article class="post">
   <div class="wrap post-wrap">
     <header class="post-head">
@@ -577,7 +639,7 @@ def build_post(post, posts):
     </div>
     {sources}
     <p class="post-disclaimer">이 글은 공개된 공식 자료를 정리한 정보입니다. 최종 판단과 신청은 본인 책임으로 진행해 주세요.</p>
-    <section class="related" aria-label="이어서 읽기">
+    {calc_box}<section class="related" aria-label="이어서 읽기">
       <p class="related-title">이어서 읽기</p>
       <p class="related-desc">지금 챙길 수 있는 것들만 골랐습니다.</p>
       <div class="related-list">{rel_items}</div>
@@ -593,7 +655,7 @@ def build_post(post, posts):
         inner,
         f"{SITE_URL}/posts/{post['slug']}.html",
         active=f"category/{post['category']}.html",
-        extra_head='<script type="application/ld+json">%s</script>\n' % jsonld,
+        extra_head=robots + '<script type="application/ld+json">%s</script>\n' % jsonld,
         body_class="page-post",
     )
 
@@ -603,12 +665,12 @@ def build_about(posts):
   <div class="wrap">
     <p class="eyebrow">소개</p>
     <h1>돈 되는 정보는<br>짧고 정확하게</h1>
-    <p class="lead">{SITE_NAME}는 지원금·환급, 공모주 청약 일정, 카드·공공기관 이벤트를 매일 정리하는 생활 금융 정보 사이트입니다.</p>
+    <p class="lead">{SITE_NAME}는 돈되는 아침신문, 지원금·환급, 공모주 청약 일정, 돈 계산기와 운세를 매일 정리하는 생활 금융 정보 사이트입니다.</p>
   </div>
 </section>
 <section class="wrap prose">
   <h2>무엇을 다루나요</h2>
-  <p><strong>공모주</strong>는 그달의 청약 일정과 희망·확정 공모가, 주간사를 표로 정리합니다. <strong>지원금·환급</strong>은 신청하지 않으면 사라지는 제도와 조회 방법을 찾아 안내합니다. <strong>할인·이벤트</strong>는 마감일이 있는 무료 응모와 카드 혜택 중 실제로 참여할 만한 것만 골라 담습니다.</p>
+  <p><strong>공모주</strong>는 그달의 청약 일정과 희망·확정 공모가, 주간사를 표로 정리합니다. <strong>지원금·환급</strong>은 신청하지 않으면 사라지는 제도와 조회 방법을 찾아 안내합니다. <strong>할인·이벤트</strong>는 마감일이 있는 무료 응모와 카드 혜택 중 실제로 참여할 만한 것만 골라 담습니다. <strong>돈되는 아침신문</strong>은 날씨, 간밤 미국증시, 한국증시, 정치 핵심과 청약 일정을 짧게 전합니다.</p>
 
   <h2>어떻게 쓰나요</h2>
   <p>모든 글은 주최 기관의 공식 페이지에서 기간·금액·참여 방법을 직접 확인한 뒤 작성합니다. 확인한 날짜와 출처 링크를 글마다 함께 남기며, 숫자는 확인된 값만 씁니다. 확인되지 않은 내용은 쓰지 않습니다.</p>
@@ -809,10 +871,11 @@ def build_sitemap(posts):
     today = datetime.now(KST).strftime("%Y-%m-%d")
     urls = [
         (SITE_URL + "/", today, "1.0"),
+        (SITE_URL + "/calculator.html", today, "0.9"),
         (SITE_URL + "/about.html", today, "0.3"),
         (SITE_URL + "/contact.html", today, "0.3"),
         (SITE_URL + "/privacy.html", today, "0.3"),
-        (SITE_URL + "/shiny.html", today, "0.5"),
+        (SITE_URL + "/category/news.html", today, "0.6"),
     ]
     for key in CAT_ORDER:
         urls.append((f"{SITE_URL}/category/{key}.html", today, "0.6"))
@@ -880,10 +943,16 @@ def load_posts():
     return posts
 
 
+def is_listed(post):
+    """MoneyNote 일반 목록·피드·사이트맵에 노출할 글인지 판단합니다."""
+    return post["category"] in CAT_ORDER and not post.get("hidden")
+
+
 def main():
-    posts = load_posts()
-    if not posts:
+    all_posts = load_posts()
+    if not all_posts:
         raise SystemExit("posts/ 폴더에 글이 없습니다.")
+    posts = [p for p in all_posts if is_listed(p)]
 
     (ROOT / "index.html").write_text(build_index(posts), encoding="utf-8")
 
@@ -895,7 +964,7 @@ def main():
     post_dir = ROOT / "posts"
     for old in post_dir.glob("*.html"):
         old.unlink()
-    for p in posts:
+    for p in all_posts:
         (post_dir / f"{p['slug']}.html").write_text(build_post(p, posts), encoding="utf-8")
 
     (ROOT / "about.html").write_text(build_about(posts), encoding="utf-8")
@@ -910,7 +979,7 @@ def main():
         "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE_URL, encoding="utf-8"
     )
 
-    print("빌드 완료: 글 %d편" % len(posts))
+    print("빌드 완료: 글 %d편 (목록 노출 %d편, 숨김 %d편)" % (len(all_posts), len(posts), len(all_posts) - len(posts)))
 
 
 if __name__ == "__main__":
