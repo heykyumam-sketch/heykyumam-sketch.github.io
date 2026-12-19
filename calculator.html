@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>돈 계산기 · 취득세·양도세·공모주 증거금·배당·복리·신년운세·궁합</title>
+<title>돈 계산기 · 취득세·양도세·공모주 증거금·배당·복리·신년운세·토정비결·궁합</title>
 <meta name="description" content="취득세, 양도세, 공모주 증거금, 배당 세후 금액, 복리, 2027년 신년운세와 궁합을 숫자만 넣으면 바로 계산해요.">
 <link rel="canonical" href="https://heykyumam-sketch.github.io/calculator.html">
 <style>
@@ -55,6 +55,22 @@ input:focus{outline:none;border-color:#ffb800}
 <label>첫 번째 사람 생년월일</label><input id="compatA" type="date" value="1990-01-01">
 <label>두 번째 사람 생년월일</label><input id="compatB" type="date" value="1992-05-05">
 <div class="out" id="compatOut"></div><p class="note">재미로 보는 궁합이에요.</p></div>
+
+<div class="card"><span class="tag">토정비결</span><h2>2027 토정비결</h2>
+<label>생년월일</label><input id="tojeongBirth" type="date" value="1990-01-01">
+<div class="out" id="tojeongOut"></div><p class="note">재미로 보는 토정비결이에요.</p></div>
+
+<div class="card"><span class="tag">띠별운세</span><h2>내 띠 운세는?</h2>
+<label>태어난 해</label><input id="zodiacYear" type="number" value="1990">
+<div class="out" id="zodiacOut"></div><p class="note">재미로 보는 띠별운세예요.</p></div>
+
+<div class="card"><span class="tag">별자리</span><h2>별자리 운세</h2>
+<label>생일 (월/일)</label><input id="starBirth" type="date" value="1990-01-01">
+<div class="out" id="starOut"></div><p class="note">재미로 보는 별자리 운세예요.</p></div>
+
+<div class="card"><span class="tag">오늘의 운세</span><h2>오늘 내 운세는?</h2>
+<label>생년월일</label><input id="todayBirth" type="date" value="1990-01-01">
+<div class="out" id="todayOut"></div><p class="note">날짜가 바뀌면 운세도 바뀌어요. 재미로 보세요.</p></div>
 </div>
 <script>
 const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -87,6 +103,20 @@ function calc(){
  const score=55+ch%46;
  const msgs=score>=90?'찰떡궁합이에요.':score>=80?'잘 맞아요. 싸워도 금방 풀려요.':score>=70?'무난하게 좋아요. 서로 배려하면 오래가요.':'노력이 필요해요. 대화가 답이에요.';
  compatOut.innerHTML=score+'점<br><span style="font-size:16px;color:#fff">'+msgs+'</span>';
+
+ const th=seed(tojeongBirth.value+'tojeong2027');
+ const tojeong=['봄에 기회가 오고 가을에 결실이 있어요. 서두르지 마세요.','귀인이 도와주는 해예요. 사람 만나는 자리를 피하지 마세요.','재물이 모이는 해예요. 다만 보증은 서지 마세요.','이동수가 있어요. 이사·여행·이직에 좋은 해예요.','건강을 먼저 챙기면 운이 따라와요.','문서 운이 좋아요. 계약·시험에 유리해요.'];
+ tojeongOut.innerHTML='괘 '+(th%144+1)+'번<br><span style="font-size:16px;color:#fff">'+tojeong[th%tojeong.length]+'</span>';
+ const animals=['원숭이띠','닭띠','개띠','돼지띠','쥐띠','소띠','호랑이띠','토끼띠','용띠','뱀띠','말띠','양띠'];
+ const zy=+zodiacYear.value||1990, zh=seed(zy+'zodiac2027');
+ zodiacOut.innerHTML=animals[zy%12]+' '+(60+zh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[zh%fortunes.length]+'</span>';
+ const stars=[[119,'염소자리'],[218,'물병자리'],[320,'물고기자리'],[419,'양자리'],[520,'황소자리'],[621,'쌍둥이자리'],[722,'게자리'],[822,'사자자리'],[922,'처녀자리'],[1022,'천칭자리'],[1121,'전갈자리'],[1221,'사수자리'],[1231,'염소자리']];
+ const md=+starBirth.value.slice(5,7)*100+ +starBirth.value.slice(8,10);
+ let star='염소자리'; for(const [lim,name] of stars){if(md<=lim){star=name;break;}}
+ const sh=seed(starBirth.value+'star');
+ starOut.innerHTML=star+' '+(60+sh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[sh%fortunes.length]+'</span>';
+ const today=new Date().toISOString().slice(0,10), dh=seed(todayBirth.value+today);
+ todayOut.innerHTML=(55+dh%46)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[dh%fortunes.length]+'</span>';
 }
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
 </script></body></html>
