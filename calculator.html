@@ -18,11 +18,13 @@ body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.
 .guide{background:rgba(255,255,255,.12);border-radius:16px;padding:18px;margin:18px 0;line-height:1.75}
 .guide a{color:#ffe45e;font-weight:700}
 .share{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:#ffe45e;color:#14202b;font-size:17px;font-weight:900;cursor:pointer;margin:18px 0}
+.tabs{display:flex;gap:10px;margin:18px 0}.tabs button{flex:1;padding:16px;border-radius:14px;border:2px solid #ffe45e;background:transparent;color:#fff;font-size:18px;font-weight:800;cursor:pointer}.tabs button.active{background:#ffe45e;color:#111}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7727632278879933" crossorigin="anonymous"></script>
 </head>
 <body><div class="wrap"><p><a href="./" style="color:#ffe45e;font-weight:700;text-decoration:none">← 오늘의 돈되는 정보</a></p><h1>💰 내 돈, 얼마까지 불어날까?</h1><p class="sub">숫자만 넣으면 3초 만에 나와요. 취득세 · 양도세 · 공모주 · 배당 · 복리 · 운세 · 궁합</p>
 
 <div class="guide"><strong>바로 가기</strong><br><a href="#ipo">공모주</a> · <a href="#dividend">배당</a> · <a href="#compound">복리</a> · <a href="#acquisition">취득세</a> · <a href="#capital">양도세</a> · <a href="#fortune">신년운세</a> · <a href="#compat">궁합</a> · <a href="#tojeong">토정비결</a> · <a href="#zodiac">띠별운세</a> · <a href="#star">별자리</a> · <a href="#today">오늘의 운세</a> · <a href="#yearend">연말정산</a> · <a href="#cartax">자동차세</a> · <a href="#gold">금시세</a> · <a href="#stock">주식</a></div>
+<div class="tabs"><button id="tabMoney" class="active" onclick="showTab('money')">💰 계산기</button><button id="tabFortune" onclick="showTab('fortune')">🔮 운세·궁합</button></div>
 <div class="card" id="ipo"><span class="tag">공모주</span><h2>공모주, 증거금 얼마면 돼요?</h2>
 <label>공모가 (원)</label><input id="ipoPrice" type="number" value="20000">
 <label>청약 주식 수</label><input id="ipoShares" type="number" value="100">
@@ -88,14 +90,6 @@ body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.
 <label>1년 자동차세 (교육세 포함, 원)</label><input id="carTax" type="number" value="519740">
 <div class="out" id="carOut"></div><p class="note">2027년 1월 연납 기준, 연세액 × 334/365 × 5% 공제예요. 신청은 1월 16일부터예요.</p></div>
 
-<div class="guide"><strong>어떻게 쓰면 돼요?</strong><br>
-집 사고팔 때는 취득세·양도세, 공모주 청약 전에는 증거금, 연말에는 연말정산과 자동차세 연납을 확인하세요. 숫자는 참고용이라 실제 세금은 조건에 따라 달라질 수 있어요.<br>
-<a href="/">오늘의 돈되는 정보 홈으로 가기</a></div>
-<button class="share" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('주소가 복사됐어요'))">친구에게 공유하기</button>
-<div class="guide"><strong>자주 묻는 질문</strong><br>
-Q. 계산 결과가 실제 세금과 같아요?<br>A. 기본 조건 기준 참고용이에요. 중과·감면·비과세가 있으면 달라져요.<br>
-Q. 운세는 믿어도 돼요?<br>A. 재미로 보는 거예요. 중요한 결정은 운세로 하지 마세요.</div>
-
 <div class="card" id="gold"><span class="tag">금시세</span><h2>금 1돈, 몇 그램이에요?</h2>
 <label>금값 (1돈, 원)</label><input id="goldDon" type="number" value="600000">
 <div class="out" id="goldOut"></div><p class="note">1돈은 3.75g이에요. 오늘 금시세는 <a href="https://search.naver.com/search.naver?query=%EC%98%A4%EB%8A%98%20%EA%B8%88%EC%8B%9C%EC%84%B8%201%EB%8F%88">여기서 확인</a>하세요.</p></div>
@@ -111,6 +105,15 @@ Q. 운세는 믿어도 돼요?<br>A. 재미로 보는 거예요. 중요한 결�
 <a href="https://search.naver.com/search.naver?query=AI%20%EA%B4%80%EB%A0%A8%EC%A3%BC">AI 관련주</a> ·
 <a href="https://search.naver.com/search.naver?query=%EC%BD%94%EC%8A%A4%ED%94%BC%20%EC%A7%80%EC%88%98">코스피</a> ·
 <a href="https://search.naver.com/search.naver?query=%EB%82%98%EC%8A%A4%EB%8B%A5%20%EC%A7%80%EC%88%98">나스닥</a></p></div>
+
+<div class="guide"><strong>어떻게 쓰면 돼요?</strong><br>
+집 사고팔 때는 취득세·양도세, 공모주 청약 전에는 증거금, 연말에는 연말정산과 자동차세 연납을 확인하세요. 숫자는 참고용이라 실제 세금은 조건에 따라 달라질 수 있어요.<br>
+<a href="/">오늘의 돈되는 정보 홈으로 가기</a></div>
+<button class="share" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('주소가 복사됐어요'))">친구에게 공유하기</button>
+<div class="guide"><strong>자주 묻는 질문</strong><br>
+Q. 계산 결과가 실제 세금과 같아요?<br>A. 기본 조건 기준 참고용이에요. 중과·감면·비과세가 있으면 달라져요.<br>
+Q. 운세는 믿어도 돼요?<br>A. 재미로 보는 거예요. 중요한 결정은 운세로 하지 마세요.</div>
+
 </div>
 <script>
 const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -135,28 +138,33 @@ function calc(){
  capOut.innerHTML='약 '+fmt(tax*1.1)+'<br><span style="font-size:16px;color:#fff">지방소득세 10% 포함 · 양도차익 '+fmt(Math.max(0,rawGain))+' · 과세표준 '+fmt(gain)+'</span>';
 
 
+
+ const wealth=['재물운: 작은 돈이 모이는 흐름이에요. 자동이체로 먼저 떼어두세요.','재물운: 부수입 기회가 보여요. 다만 충동구매는 피하세요.','재물운: 지출을 줄이면 통장이 가벼워지지 않아요. 고정비부터 보세요.','재물운: 사람에게 쓴 돈이 돌아와요. 밥 한 끼가 투자가 돼요.','재물운: 큰돈보다 꾸준함이 답이에요. 매달 같은 날 모으세요.','재물운: 잊었던 돈이 돌아올 수 있어요. 환급·포인트를 확인하세요.'];
+ const caution=['주의할 점: 급한 계약은 하루 미루세요.','주의할 점: 말실수가 오해를 불러요. 한 번 더 읽고 보내세요.','주의할 점: 건강 신호를 무시하지 마세요. 잠이 보약이에요.','주의할 점: 보증·빌려주는 돈은 피하세요.','주의할 점: 서두르면 실수가 늘어요. 체크리스트를 쓰세요.','주의할 점: 감정적인 결정은 내일로 미루세요.'];
+ const lucky=['행운 포인트: 노란색 소품, 숫자 7','행운 포인트: 아침 산책, 숫자 3','행운 포인트: 새 노트, 숫자 9','행운 포인트: 따뜻한 차 한 잔, 숫자 5','행운 포인트: 오래된 친구에게 연락, 숫자 1','행운 포인트: 책상 정리, 숫자 8'];
+ const detail=h=>'<br><span style="font-size:16px;color:#fff;line-height:1.7">'+wealth[h%6]+'<br>'+caution[(h>>3)%6]+'<br>'+lucky[(h>>5)%6]+'</span>';
  const seed=str=>{let h=0;for(const c of str)h=(h*31+c.charCodeAt(0))>>>0;return h};
  const fh=seed(fortuneBirth.value+'2027');
  const fortunes=['돈이 들어오는 해예요. 다만 큰 지출은 한 번 더 생각하세요.','사람 덕을 보는 해예요. 먼저 연락하면 좋은 일이 생겨요.','일이 풀리는 해예요. 미뤄둔 걸 시작하기 좋아요.','건강을 챙기면 나머지가 따라오는 해예요.','새로운 기회가 오는 해예요. 겁먹지 말고 잡으세요.','차분히 쌓는 해예요. 내년이 더 커져요.'];
- fortuneOut.innerHTML=(60+fh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[fh%fortunes.length]+'</span>';
+ fortuneOut.innerHTML=(60+fh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[fh%fortunes.length]+'</span>'+detail(fh);
  const ch=seed([compatA.value,compatB.value].sort().join('|'));
  const score=55+ch%46;
  const msgs=score>=90?'찰떡궁합이에요.':score>=80?'잘 맞아요. 싸워도 금방 풀려요.':score>=70?'무난하게 좋아요. 서로 배려하면 오래가요.':'노력이 필요해요. 대화가 답이에요.';
- compatOut.innerHTML=score+'점<br><span style="font-size:16px;color:#fff">'+msgs+'</span>';
+ compatOut.innerHTML=score+'점<br><span style="font-size:16px;color:#fff">'+msgs+'</span>'+detail(ch);
 
  const th=seed(tojeongBirth.value+'tojeong2027');
  const tojeong=['봄에 기회가 오고 가을에 결실이 있어요. 서두르지 마세요.','귀인이 도와주는 해예요. 사람 만나는 자리를 피하지 마세요.','재물이 모이는 해예요. 다만 보증은 서지 마세요.','이동수가 있어요. 이사·여행·이직에 좋은 해예요.','건강을 먼저 챙기면 운이 따라와요.','문서 운이 좋아요. 계약·시험에 유리해요.'];
- tojeongOut.innerHTML='괘 '+(th%144+1)+'번<br><span style="font-size:16px;color:#fff">'+tojeong[th%tojeong.length]+'</span>';
+ tojeongOut.innerHTML='괘 '+(th%144+1)+'번<br><span style="font-size:16px;color:#fff">'+tojeong[th%tojeong.length]+'</span>'+detail(th);
  const animals=['원숭이띠','닭띠','개띠','돼지띠','쥐띠','소띠','호랑이띠','토끼띠','용띠','뱀띠','말띠','양띠'];
  const zy=+zodiacYear.value||1990, zh=seed(zy+'zodiac2027');
- zodiacOut.innerHTML=animals[zy%12]+' '+(60+zh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[zh%fortunes.length]+'</span>';
+ zodiacOut.innerHTML=animals[zy%12]+' '+(60+zh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[zh%fortunes.length]+'</span>'+detail(zh);
  const stars=[[119,'염소자리'],[218,'물병자리'],[320,'물고기자리'],[419,'양자리'],[520,'황소자리'],[621,'쌍둥이자리'],[722,'게자리'],[822,'사자자리'],[922,'처녀자리'],[1022,'천칭자리'],[1121,'전갈자리'],[1221,'사수자리'],[1231,'염소자리']];
  const md=+starBirth.value.slice(5,7)*100+ +starBirth.value.slice(8,10);
  let star='염소자리'; for(const [lim,name] of stars){if(md<=lim){star=name;break;}}
  const sh=seed(starBirth.value+'star');
- starOut.innerHTML=star+' '+(60+sh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[sh%fortunes.length]+'</span>';
+ starOut.innerHTML=star+' '+(60+sh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[sh%fortunes.length]+'</span>'+detail(sh);
  const today=new Date().toISOString().slice(0,10), dh=seed(todayBirth.value+today);
- todayOut.innerHTML=(55+dh%46)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[dh%fortunes.length]+'</span>';
+ todayOut.innerHTML=(55+dh%46)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[dh%fortunes.length]+'</span>'+detail(dh);
 
  const sal=+yeSalary.value||0, cred=+yeCredit.value||0, deb=+yeDebit.value||0;
  let threshold=sal*0.25;
@@ -174,5 +182,7 @@ function calc(){
  const profit=(sn-sb)*ss, rate=sb?(sn-sb)/sb*100:0;
  stockOut.innerHTML=(profit>=0?'+':'')+fmt(profit)+' ('+rate.toFixed(2)+'%)';
 }
+function showTab(t){const fortune=['fortune','compat','tojeong','zodiac','star','today'];document.querySelectorAll('.card').forEach(c=>{const isF=fortune.includes(c.id);c.style.display=(t==='fortune')===isF?'':'none'});tabMoney.classList.toggle('active',t==='money');tabFortune.classList.toggle('active',t==='fortune');}
+if(['#fortune','#compat','#tojeong','#zodiac','#star','#today'].includes(location.hash))showTab('fortune');
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
 </script></body></html>
