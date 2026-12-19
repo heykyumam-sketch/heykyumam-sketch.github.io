@@ -4,7 +4,7 @@
   <link>https://heykyumam-sketch.github.io/</link>
   <description>증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sat, 19 Dec 2026 08:11:59 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 18:14:47 +0900</lastBuildDate>
     <item>
       <title>삼성전자 배당 받으려면 28일까지, 29일은 배당락입니다</title>
       <link>https://heykyumam-sketch.github.io/posts/year-end-dividend-record-date-2026.html</link>
@@ -12,6 +12,14 @@
       <pubDate>Sat, 19 Dec 2026 08:00:00 +0900</pubDate>
       <category>증시</category>
       <description>12월 31일이 배당기준일인 종목은 12월 28일 장 마감까지 사야 올해 결산배당을 받습니다. 29일은 배당락일이고 30일 폐장, 31일 휴장입니다. 삼성전자는 배당금이 아직 확정되지 않았고, 대형주는 기준일이 내년으로 넘어간 곳이 더 많습니다.</description>
+    </item>
+    <item>
+      <title>스케일링 급여가 12월 31일에 끝납니다, 치과에서 돌아와 칫솔을 바꾼 이유</title>
+      <link>https://heykyumam-sketch.github.io/posts/ali-seago-toothbrush.html</link>
+      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/ali-seago-toothbrush.html</guid>
+      <pubDate>Sat, 19 Dec 2026 08:00:00 +0900</pubDate>
+      <category>할인·이벤트</category>
+      <description>12월 19일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. Seago SG-575 전동 칫솔은 24,700원(원가 24,720원), 평점 4.9에 리뷰 1,095개(별 1점 8개), 판매 5,000개 이상입니다. 음파 방식에 5가지 모드, IPX7 방수, 2분 타이머, 무료 배송이며 색상 3종 모두 같은 값입니다. KC 인증번호는 상품 정보란에 없습니다.</description>
     </item>
     <item>
       <title>마이크론 매출 636억 달러 사상 최대, 그런데 시간외에서 5% 빠졌습니다</title>
@@ -156,13 +164,5 @@
       <pubDate>Thu, 10 Dec 2026 08:00:00 +0900</pubDate>
       <category>증시</category>
       <description>미국 연준이 기준금리를 0.25%포인트 올려 연 4.00~4.25%로 정했습니다. 위원 12명이 만장일치로 찬성했고, 점도표의 2027년 말 중간값은 4.625%로 올라 내년 두 차례 추가 인상을 시사했습니다. 그런데 간밤 뉴욕에서는 반도체만 올랐습니다. 필라델피아 반도체지수는 3.29%, 마이크론은 11.11% 상승했습니다.</description>
-    </item>
-    <item>
-      <title>보일러 켜고 자고 나면 목이 칼칼, 4L 가습기 22,400원을 고른 이유</title>
-      <link>https://heykyumam-sketch.github.io/posts/ali-4l-humidifier.html</link>
-      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/ali-4l-humidifier.html</guid>
-      <pubDate>Thu, 10 Dec 2026 08:00:00 +0900</pubDate>
-      <category>할인·이벤트</category>
-      <description>12월 10일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. 4리터 초음파 가습기 22,400원, 평점 4.8에 리뷰 439개, 국내에서 발송해 12월 11~13일 사이에 도착합니다. 별 1점 5개가 무엇을 말했는지와 3,000원 더 싼 4리터 제품도 함께 적었어요.</description>
     </item>
 </channel></rss>
