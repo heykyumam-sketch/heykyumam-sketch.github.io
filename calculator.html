@@ -71,6 +71,16 @@ input:focus{outline:none;border-color:#ffb800}
 <div class="card"><span class="tag">오늘의 운세</span><h2>오늘 내 운세는?</h2>
 <label>생년월일</label><input id="todayBirth" type="date" value="1990-01-01">
 <div class="out" id="todayOut"></div><p class="note">날짜가 바뀌면 운세도 바뀌어요. 재미로 보세요.</p></div>
+
+<div class="card"><span class="tag">연말정산</span><h2>카드 공제 얼마 받아요?</h2>
+<label>총급여 (원)</label><input id="yeSalary" type="number" value="50000000">
+<label>신용카드 사용액 (원)</label><input id="yeCredit" type="number" value="15000000">
+<label>체크카드·현금영수증 사용액 (원)</label><input id="yeDebit" type="number" value="10000000">
+<div class="out" id="yeOut"></div><p class="note">총급여 25%를 넘는 사용분부터 신용 15%, 체크 30% 공제예요. 한도는 총급여 7천만원 이하 300만원, 초과 250만원 기준 참고용이에요.</p></div>
+
+<div class="card"><span class="tag">자동차세</span><h2>1월 연납하면 얼마 아껴요?</h2>
+<label>1년 자동차세 (교육세 포함, 원)</label><input id="carTax" type="number" value="519740">
+<div class="out" id="carOut"></div><p class="note">2027년 1월 연납 기준, 연세액 × 334/365 × 5% 공제예요. 신청은 1월 16일부터예요.</p></div>
 </div>
 <script>
 const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -117,6 +127,16 @@ function calc(){
  starOut.innerHTML=star+' '+(60+sh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[sh%fortunes.length]+'</span>';
  const today=new Date().toISOString().slice(0,10), dh=seed(todayBirth.value+today);
  todayOut.innerHTML=(55+dh%46)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[dh%fortunes.length]+'</span>';
+
+ const sal=+yeSalary.value||0, cred=+yeCredit.value||0, deb=+yeDebit.value||0;
+ let threshold=sal*0.25;
+ const credOver=Math.max(0,cred-threshold); threshold=Math.max(0,threshold-cred);
+ const debOver=Math.max(0,deb-threshold);
+ let ded=credOver*0.15+debOver*0.30;
+ const cap=sal<=70000000?3000000:2500000; ded=Math.min(ded,cap);
+ yeOut.innerHTML='소득공제 '+fmt(ded)+'<br><span style="font-size:16px;color:#fff">공제 시작선 '+fmt(sal*0.25)+'</span>';
+ const ct=+carTax.value||0, disc=ct*334/365*0.05;
+ carOut.innerHTML=fmt(disc)+' 아껴요<br><span style="font-size:16px;color:#fff">낼 금액 '+fmt(ct-disc)+'</span>';
 }
 document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
 </script></body></html>
