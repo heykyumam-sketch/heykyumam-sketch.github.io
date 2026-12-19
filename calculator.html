@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>돈 계산기 · 취득세·양도세·공모주 증거금·배당·복리·신년운세·궁합</title>
+<meta name="description" content="취득세, 양도세, 공모주 증거금, 배당 세후 금액, 복리, 2027년 신년운세와 궁합을 숫자만 넣으면 바로 계산해요.">
+<link rel="canonical" href="https://heykyumam-sketch.github.io/calculator.html">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#fff;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:34px;margin:8px 0 4px;letter-spacing:-.5px}.sub{opacity:.85;margin:0 0 22px}
+.card{background:#fff;color:#14202b;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card h2{margin:0 0 6px;font-size:21px}.tag{display:inline-block;background:#ffe45e;color:#14202b;font-weight:800;border-radius:999px;padding:3px 10px;font-size:12px;margin-bottom:10px}
+label{display:block;margin:14px 0 5px;font-weight:600;font-size:14px}
+input,select{width:100%;padding:14px;border:2px solid #d7e0e8;border-radius:12px;font-size:18px}
+input:focus{outline:none;border-color:#ffb800}
+.out{animation:pop .35s ease;margin-top:18px;background:#14202b;color:#ffe45e;border-radius:14px;padding:18px;font-size:24px;font-weight:900;text-align:center;line-height:1.35}
+.note{color:#5b6b78;font-size:13px;margin:10px 2px 0}
+@keyframes pop{from{transform:scale(.96)}to{transform:scale(1)}}</style></head>
+<body><div class="wrap"><p><a href="./" style="color:#ffe45e;font-weight:700;text-decoration:none">← 오늘의 돈되는 정보</a></p><h1>💰 내 돈, 얼마까지 불어날까?</h1><p class="sub">숫자만 넣으면 3초 만에 나와요. 취득세 · 양도세 · 공모주 · 배당 · 복리 · 운세 · 궁합</p>
+
+<div class="card"><span class="tag">공모주</span><h2>공모주, 증거금 얼마면 돼요?</h2>
+<label>공모가 (원)</label><input id="ipoPrice" type="number" value="20000">
+<label>청약 주식 수</label><input id="ipoShares" type="number" value="100">
+<label>증거금률 (%)</label><input id="ipoRate" type="number" value="50">
+<div class="out" id="ipoOut"></div><p class="note">균등배정 최소 청약은 보통 10주예요. 수수료는 증권사마다 달라요.</p></div>
+
+<div class="card"><span class="tag">배당</span><h2>배당금, 세금 떼면 얼마 남아요?</h2>
+<label>주가 (원)</label><input id="divPrice" type="number" value="70000">
+<label>주당 배당금 (원)</label><input id="divPer" type="number" value="1500">
+<label>보유 주식 수</label><input id="divShares" type="number" value="100">
+<div class="out" id="divOut"></div><p class="note">배당소득세 15.4%를 뺀 세후 금액도 같이 보여줘요.</p></div>
+
+<div class="card"><span class="tag">복리</span><h2>매달 넣으면, 10년 뒤 얼마 돼요?</h2>
+<label>처음 금액 (원)</label><input id="cmpPrincipal" type="number" value="10000000">
+<label>매달 넣는 금액 (원)</label><input id="cmpMonthly" type="number" value="500000">
+<label>연 수익률 (%)</label><input id="cmpRate" type="number" value="7">
+<label>기간 (년)</label><input id="cmpYears" type="number" value="10">
+<div class="out" id="cmpOut"></div></div>
+
+<div class="card"><span class="tag">취득세</span><h2>집 사면 세금 얼마예요?</h2>
+<label>집값 (원)</label><input id="acqPrice" type="number" value="700000000">
+<label>전용면적</label><select id="acqBig"><option value="0">85㎡ 이하</option><option value="1">85㎡ 초과</option></select>
+<div class="out" id="acqOut"></div><p class="note">1주택 기본세율 기준 참고용이에요. 지방교육세 포함, 전용 85㎡ 초과면 농어촌특별세 0.2%도 포함해요. 다주택 중과·생애최초 감면은 달라요.</p></div>
+
+<div class="card"><span class="tag">양도세</span><h2>집 팔면 세금 얼마예요?</h2>
+<label>판 가격 (원)</label><input id="capSell" type="number" value="900000000">
+<label>산 가격 (원)</label><input id="capBuy" type="number" value="700000000">
+<label>필요경비 (원)</label><input id="capCost" type="number" value="10000000">
+<div class="out" id="capOut"></div><p class="note">2년 이상 보유한 경우의 기본세율과 기본공제 250만원만 넣은 참고용이에요. 1세대1주택 비과세, 2년 미만·다주택 중과, 장기보유특별공제는 별도예요.</p></div>
+
+<div class="card"><span class="tag">신년운세</span><h2>2027년 내 운세는?</h2>
+<label>생년월일</label><input id="fortuneBirth" type="date" value="1990-01-01">
+<div class="out" id="fortuneOut"></div><p class="note">재미로 보는 운세예요. 중요한 결정은 운세로 하지 마세요.</p></div>
+
+<div class="card"><span class="tag">궁합</span><h2>우리 궁합 몇 점?</h2>
+<label>첫 번째 사람 생년월일</label><input id="compatA" type="date" value="1990-01-01">
+<label>두 번째 사람 생년월일</label><input id="compatB" type="date" value="1992-05-05">
+<div class="out" id="compatOut"></div><p class="note">재미로 보는 궁합이에요.</p></div>
+</div>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+ const p=+ipoPrice.value||0,s=+ipoShares.value||0,r=(+ipoRate.value||0)/100;
+ ipoOut.textContent='필요 증거금 '+fmt(p*s*r);
+ const dp=+divPrice.value||0,dper=+divPer.value||0,ds=+divShares.value||0;
+ const gross=dper*ds, net=gross*0.846, y=dp?dper/dp*100:0;
+ divOut.innerHTML='세후 '+fmt(net)+'<br><span style="font-size:16px;color:#fff">세전 '+fmt(gross)+' · 수익률 '+y.toFixed(2)+'%</span>';
+ let bal=+cmpPrincipal.value||0; const m=+cmpMonthly.value||0, mr=(+cmpRate.value||0)/100/12, months=(+cmpYears.value||0)*12;
+ for(let i=0;i<months;i++){bal=bal*(1+mr)+m;}
+ cmpOut.textContent='최종 '+fmt(bal);
+ const ap=Math.max(0,+acqPrice.value||0);
+ // 지방세법 제11조: 6억 초과~9억 이하는 산출 세율을 소수점 다섯째 자리에서 반올림해 넷째 자리까지 계산
+ let ar=ap<=600000000?0.01:ap>900000000?0.03:Math.round(((ap*2/300000000-3)/100)*10000)/10000;
+ const acq=ap*ar, edu=acq*0.1, farm=(+acqBig.value?ap*0.002:0);
+ acqOut.innerHTML='총 '+fmt(acq+edu+farm)+'<br><span style="font-size:16px;color:#fff">취득세율 '+(ar*100).toFixed(2)+'% · 취득세 '+fmt(acq)+' · 지방교육세 '+fmt(edu)+(farm?' · 농어촌특별세 '+fmt(farm):'')+'</span>';
+ const rawGain=(+capSell.value||0)-(+capBuy.value||0)-(+capCost.value||0);
+ let gain=Math.max(0,rawGain-2500000);
+ const brackets=[[14000000,.06,0],[50000000,.15,1260000],[88000000,.24,5760000],[150000000,.35,15440000],[300000000,.38,19940000],[500000000,.40,25940000],[1000000000,.42,35940000],[Infinity,.45,65940000]];
+ let tax=0; for(const [lim,rate,ded] of brackets){if(gain<=lim){tax=gain*rate-ded;break;}}
+ capOut.innerHTML='약 '+fmt(tax*1.1)+'<br><span style="font-size:16px;color:#fff">지방소득세 10% 포함 · 양도차익 '+fmt(Math.max(0,rawGain))+' · 과세표준 '+fmt(gain)+'</span>';
+
+
+ const seed=str=>{let h=0;for(const c of str)h=(h*31+c.charCodeAt(0))>>>0;return h};
+ const fh=seed(fortuneBirth.value+'2027');
+ const fortunes=['돈이 들어오는 해예요. 다만 큰 지출은 한 번 더 생각하세요.','사람 덕을 보는 해예요. 먼저 연락하면 좋은 일이 생겨요.','일이 풀리는 해예요. 미뤄둔 걸 시작하기 좋아요.','건강을 챙기면 나머지가 따라오는 해예요.','새로운 기회가 오는 해예요. 겁먹지 말고 잡으세요.','차분히 쌓는 해예요. 내년이 더 커져요.'];
+ fortuneOut.innerHTML=(60+fh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[fh%fortunes.length]+'</span>';
+ const ch=seed([compatA.value,compatB.value].sort().join('|'));
+ const score=55+ch%46;
+ const msgs=score>=90?'찰떡궁합이에요.':score>=80?'잘 맞아요. 싸워도 금방 풀려요.':score>=70?'무난하게 좋아요. 서로 배려하면 오래가요.':'노력이 필요해요. 대화가 답이에요.';
+ compatOut.innerHTML=score+'점<br><span style="font-size:16px;color:#fff">'+msgs+'</span>';
+}
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
