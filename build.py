@@ -33,6 +33,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 POSTS_DIR = ROOT / "posts"
 
+import housing_page
+
 SITE_URL = "https://heykyumam-sketch.github.io"
 SITE_NAME = "오늘의 돈되는 정보"
 SITE_EN = "MoneyNote"
@@ -81,6 +83,7 @@ CAT_ORDER = ["stock", "ipo", "money", "deal"]
 # 글 카테고리가 아닌 고정 페이지
 NEWS_PATH = "category/news.html"
 CALC_PATH = "calculator.html"
+HOUSING_PATH = "housing.html"
 
 # 카테고리 상단에 붙는 관련 계산기 바로가기 링크
 CATEGORY_CALC_LINKS = {
@@ -332,6 +335,7 @@ def nav(active=""):
         ("category/deal.html", "할인·이벤트"),
         (NEWS_PATH, "뉴스"),
         (CALC_PATH, "💰 돈 계산기"),
+        (HOUSING_PATH, "🏠 청약·GTX"),
         ("about.html", "소개"),
     ]
     out = []
@@ -384,6 +388,7 @@ def footer():
       <a href="/category/deal.html">할인·이벤트</a>
       <a href="/category/news.html">뉴스</a>
       <a href="/calculator.html">💰 돈 계산기</a>
+      <a href="/housing.html">🏠 청약·GTX</a>
     </nav>
     <p>본 사이트는 정보 제공 목적이며, 일부 링크는 제휴 마케팅 수수료를 받을 수 있습니다.</p>
     <p>일정·금액·경품은 작성 시점의 공개 자료를 기준으로 하며, 주최 기관의 사정에 따라 변경되거나 조기 종료될 수 있습니다. 응모·투자·환급 신청 전에 공식 안내를 확인하세요.</p>
@@ -494,8 +499,8 @@ def build_index(posts):
     calc = f"""<section class="calc-banner" aria-label="돈 계산기 바로가기">
   <div class="wrap">
     <p class="calc-banner-title">💰 돈 계산기 <span>숫자만 넣으면 바로 나와요</span></p>
-    <p class="calc-banner-links"><a href="/calculator.html#acquisition">취득세</a> · <a href="/calculator.html#capital">양도세</a> · <a href="/calculator.html#ipo">공모주 증거금</a> · <a href="/calculator.html#dividend">배당 세후</a> · <a href="/calculator.html#compound">복리</a> · <a href="/calculator.html#yearend">연말정산</a> · <a href="/calculator.html#cartax">자동차세 연납</a> · <a href="/calculator.html#fortune">2027 신년운세</a> · <a href="/calculator.html#compat">궁합</a></p>
-    <p class="calc-banner-more"><a href="/calculator.html">계산기 전체 보기 →</a></p>
+    <p class="calc-banner-links"><a href="/calculator.html#acquisition">취득세</a> · <a href="/calculator.html#capital">양도세</a> · <a href="/calculator.html#ipo">공모주 증거금</a> · <a href="/calculator.html#dividend">배당 세후</a> · <a href="/calculator.html#compound">복리</a> · <a href="/calculator.html#yearend">연말정산</a> · <a href="/calculator.html#cartax">자동차세 연납</a> · <a href="/calculator.html#fortune">2027 신년운세</a> · <a href="/calculator.html#compat">궁합</a> · <a href="/housing.html">청약 가점</a></p>
+    <p class="calc-banner-more"><a href="/calculator.html">계산기 전체 보기 →</a> · <a href="/housing.html">🏠 청약 가점·GTX·3기 신도시 허브 →</a></p>
   </div>
 </section>"""
 
@@ -868,11 +873,24 @@ def build_404():
     ).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"')
 
 
+def build_housing():
+    """부동산·청약·GTX·3기 신도시 허브 페이지(housing.html)."""
+    return shell(
+        "청약 가점 계산기 · GTX A~F 현황 · 3기 신도시 비교",
+        "무주택기간·부양가족·청약통장 가입기간으로 84점 만점 청약 가점을 바로 계산하고, 2026년 실제 당첨 커트라인과 비교합니다. GTX A~F 노선 현황과 3기 신도시 6개 지구 정보도 한 화면에 정리했습니다.",
+        housing_page.inner(),
+        SITE_URL + "/housing.html",
+        active=HOUSING_PATH,
+        extra_head=housing_page.head(),
+    )
+
+
 def build_sitemap(posts):
     today = datetime.now(KST).strftime("%Y-%m-%d")
     urls = [
         (SITE_URL + "/", today, "1.0"),
         (SITE_URL + "/calculator.html", today, "0.9"),
+        (SITE_URL + "/housing.html", today, "0.9"),
         (SITE_URL + "/about.html", today, "0.3"),
         (SITE_URL + "/contact.html", today, "0.3"),
         (SITE_URL + "/privacy.html", today, "0.3"),
@@ -972,6 +990,7 @@ def main():
     (ROOT / "privacy.html").write_text(build_privacy(), encoding="utf-8")
     (ROOT / "contact.html").write_text(build_contact(), encoding="utf-8")
     (ROOT / "404.html").write_text(build_404(), encoding="utf-8")
+    (ROOT / HOUSING_PATH).write_text(build_housing(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
     (ROOT / "rss.xml").write_text(build_rss(posts), encoding="utf-8")
     if ADS_TXT_LINES:
