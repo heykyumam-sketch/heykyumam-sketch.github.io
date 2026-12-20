@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent
 POSTS_DIR = ROOT / "posts"
 
 import housing_page
+import ev_subsidy_page
 
 SITE_URL = "https://heykyumam-sketch.github.io"
 SITE_NAME = "오늘의 돈되는 정보"
@@ -84,12 +85,13 @@ CAT_ORDER = ["stock", "ipo", "money", "deal"]
 NEWS_PATH = "category/news.html"
 CALC_PATH = "calculator.html"
 HOUSING_PATH = "housing.html"
+EV_PATH = "ev-subsidy.html"
 
 # 카테고리 상단에 붙는 관련 계산기 바로가기 링크
 CATEGORY_CALC_LINKS = {
     "stock": ("🧮", [("/calculator.html#stock", "주식 수익률"), ("/calculator.html#dividend", "배당 계산기"), ("/calculator.html#gold", "금시세 환산")]),
     "ipo": ("🧮", [("/calculator.html#ipo", "공모주 증거금 계산기")]),
-    "money": ("🧮", [("/calculator.html#yearend", "연말정산 카드공제"), ("/calculator.html#cartax", "자동차세 연납"), ("/calculator.html#acquisition", "취득세"), ("/calculator.html#capital", "양도세")]),
+    "money": ("🧮", [("/calculator.html#yearend", "연말정산 카드공제"), ("/calculator.html#cartax", "자동차세 연납"), ("/calculator.html#acquisition", "취득세"), ("/calculator.html#capital", "양도세"), ("/ev-subsidy.html", "전기차 보조금"), ("/housing.html", "청약 가점")]),
     "deal": ("🔮", [("/calculator.html#fortune", "2027 신년운세"), ("/calculator.html#tojeong", "토정비결"), ("/calculator.html#compat", "궁합")]),
 }
 
@@ -97,12 +99,13 @@ CATEGORY_CALC_LINKS = {
 POST_CALC_LINKS = {
     "year-end-tax-credit-3": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
     "year-end-hidden-refunds-4": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
-    "car-tax-december-2nd": [("/calculator.html#cartax", "자동차세 연납 계산기")],
+    "car-tax-december-2nd": [("/calculator.html#cartax", "자동차세 연납 계산기"), ("/ev-subsidy.html", "2026 전기차 보조금 계산기·지역별 잔여")],
     "2026-12-ipo-subscription-schedule": [("/calculator.html#ipo", "공모주 증거금 계산기")],
     "ipo-dec-third-week-two-left": [("/calculator.html#ipo", "공모주 증거금 계산기")],
     "ipo-dec-fourth-week-listings": [("/calculator.html#ipo", "공모주 증거금 계산기")],
     "year-end-dividend-record-date-2026": [("/calculator.html#dividend", "배당금 세후 계산기"), ("/calculator.html#stock", "주식 수익률 계산기")],
-    "ev-subsidy-2027-pv5-cargo": [("/calculator.html#acquisition", "취득세 계산기")],
+    "ev-subsidy-2027-pv5-cargo": [("/ev-subsidy.html", "2026 전기차 보조금 계산기·지자체별 잔여 물량"), ("/ev-subsidy.html#schedule", "2027 지자체 공고 일정"), ("/calculator.html#acquisition", "취득세 계산기")],
+    "smallbiz-voucher-dec31-extension": [("/ev-subsidy.html", "소상공인 전기화물차 보조금·2027 일정")],
     "2026-12-card-events-no-spend-condition": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
     "samsung-hynix-fomc-3-things": [("/calculator.html#stock", "주식 수익률 계산기")],
     "fomc-hike-result-quad-witching": [("/calculator.html#stock", "주식 수익률 계산기")],
@@ -327,21 +330,33 @@ def render_blocks(blocks):
 # 공통 레이아웃
 # --------------------------------------------------------------------------- #
 def nav(active=""):
-    links = [
+    active = active.lstrip("/")
+    # 일반 글 카테고리
+    cats = [
         ("", "전체"),
         ("category/stock.html", "증시"),
         ("category/ipo.html", "공모주"),
         ("category/money.html", "지원금·환급"),
         ("category/deal.html", "할인·이벤트"),
         (NEWS_PATH, "뉴스"),
-        (CALC_PATH, "💰 돈 계산기"),
-        (HOUSING_PATH, "청약·GTX"),
-        ("about.html", "소개"),
+    ]
+    # 도구·계산기 웹앱 (글 카테고리와 시각적으로 구분)
+    tools = [
+        (CALC_PATH, "💰 돈 계산기", "금융·운세 계산기"),
+        (HOUSING_PATH, "🏠 청약·GTX", "청약 가점·GTX·3기 신도시"),
+        (EV_PATH, "⚡ 전기차 보조금", "전기차 보조금 계산·지자체 일정"),
     ]
     out = []
-    for href, label in links:
-        cls = ' class="active"' if href == active.lstrip("/") else ""
+    for href, label in cats:
+        cls = ' class="active"' if href == active else ""
         out.append('<a href="/%s"%s>%s</a>' % (href, cls, label))
+    out.append('<span class="nav-sep" aria-hidden="true"></span>')
+    for href, label, tip in tools:
+        cls = "tool-link active" if href == active else "tool-link"
+        out.append('<a href="/%s" class="%s" title="%s">%s</a>' % (href, cls, html.escape(tip, quote=True), label))
+    out.append('<span class="nav-sep" aria-hidden="true"></span>')
+    about_cls = ' class="active"' if active == "about.html" else ""
+    out.append('<a href="/about.html"%s>소개</a>' % about_cls)
     return "".join(out)
 
 
@@ -389,6 +404,7 @@ def footer():
       <a href="/category/news.html">뉴스</a>
       <a href="/calculator.html">💰 돈 계산기</a>
       <a href="/housing.html">🏠 청약·GTX</a>
+      <a href="/ev-subsidy.html">⚡ 전기차 보조금</a>
     </nav>
     <p>본 사이트는 정보 제공 목적이며, 일부 링크는 제휴 마케팅 수수료를 받을 수 있습니다.</p>
     <p>일정·금액·경품은 작성 시점의 공개 자료를 기준으로 하며, 주최 기관의 사정에 따라 변경되거나 조기 종료될 수 있습니다. 응모·투자·환급 신청 전에 공식 안내를 확인하세요.</p>
@@ -496,11 +512,33 @@ def build_index(posts):
     <p class="meta-line">{human_date(today)} 기준 · 글 {len(posts)}편</p>
   </div>
 </section>"""
-    calc = f"""<section class="calc-banner" aria-label="돈 계산기 바로가기">
+    calc = f"""<section class="tools-hub" aria-label="도구·계산기 웹앱 바로가기">
   <div class="wrap">
-    <p class="calc-banner-title">💰 돈 계산기 <span>숫자만 넣으면 바로 나와요</span></p>
-    <p class="calc-banner-links"><a href="/calculator.html#acquisition">취득세</a> · <a href="/calculator.html#capital">양도세</a> · <a href="/calculator.html#ipo">공모주 증거금</a> · <a href="/calculator.html#dividend">배당 세후</a> · <a href="/calculator.html#compound">복리</a> · <a href="/calculator.html#yearend">연말정산</a> · <a href="/calculator.html#cartax">자동차세 연납</a> · <a href="/calculator.html#fortune">2027 신년운세</a> · <a href="/calculator.html#compat">궁합</a> · <a href="/housing.html">청약 가점</a></p>
-    <p class="calc-banner-more"><a href="/calculator.html">계산기 전체 보기 →</a> · <a href="/housing.html">🏠 청약 가점·GTX·3기 신도시 허브 →</a></p>
+    <div class="tools-hub-head">
+      <p class="tools-hub-title">🧰 도구·계산기 <span>글과 따로, 숫자만 넣으면 바로 나와요</span></p>
+      <p class="tools-hub-sub">매일 올라오는 글과 별개로 계속 업데이트하는 웹앱 3개입니다.</p>
+    </div>
+    <div class="tool-cards">
+      <a class="tool-card tc-calc" href="/calculator.html">
+        <span class="tool-badge">금융·운세</span>
+        <strong>💰 돈 계산기</strong>
+        <span class="tool-desc">취득세·양도세·공모주 증거금·배당·복리·연말정산·자동차세</span>
+        <span class="tool-links">2027 신년운세 · 토정비결 · 궁합 →</span>
+      </a>
+      <a class="tool-card tc-house" href="/housing.html">
+        <span class="tool-badge">청약·부동산</span>
+        <strong>🏠 청약·GTX·신도시</strong>
+        <span class="tool-desc">청약 가점 계산기, 2026 실제 당첨 커트라인, 특별공급 기준</span>
+        <span class="tool-links">GTX A~F 현황 · 3기 신도시 6개 지구 →</span>
+      </a>
+      <a class="tool-card tc-ev" href="/ev-subsidy.html">
+        <span class="tool-badge">전기차</span>
+        <strong>⚡ 전기차 보조금·일정</strong>
+        <span class="tool-desc">거주지·차종별 2026 보조금 계산, 160개 지자체 지방비와 남은 물량</span>
+        <span class="tool-links">2027 확정 내용 · 지자체 공고 일정 →</span>
+      </a>
+    </div>
+    <p class="tools-hub-quick">바로 가기: <a href="/calculator.html#acquisition">취득세</a> · <a href="/calculator.html#capital">양도세</a> · <a href="/calculator.html#ipo">공모주 증거금</a> · <a href="/calculator.html#dividend">배당 세후</a> · <a href="/calculator.html#compound">복리</a> · <a href="/calculator.html#yearend">연말정산</a> · <a href="/calculator.html#cartax">자동차세 연납</a> · <a href="/calculator.html#fortune">2027 신년운세</a> · <a href="/housing.html">청약 가점</a> · <a href="/ev-subsidy.html">전기차 보조금 계산기</a></p>
   </div>
 </section>"""
 
@@ -626,7 +664,7 @@ def build_post(post, posts):
     calc_box = ""
     if calc_links:
         calc_box = f"""<section class="calc-cta" aria-label="관련 계산기">
-      <p class="calc-cta-title">🧮 관련 계산기로 바로 계산하기</p>
+      <p class="calc-cta-title">🧮 관련 계산기·도구로 바로 가기</p>
       <p class="calc-cta-links">{' · '.join('<a href="%s">%s</a>' % (href, html.escape(label)) for href, label in calc_links)}</p>
     </section>
     """
@@ -890,12 +928,25 @@ def build_housing():
     )
 
 
+def build_ev_subsidy():
+    """전기차 보조금·일정 허브 페이지(ev-subsidy.html)."""
+    return shell(
+        "2026 전기차 보조금 계산기·지자체별 잔여 물량·2027 일정",
+        "거주지 시·군·구와 차종을 고르면 2026년 전기차 보조금(국비·지방비·전환지원금)이 바로 계산됩니다. 160개 지자체 지방비와 공고·출고·잔여 물량, 2026년 공고 흐름과 2027년 확정 내용·지자체 안내 일정을 공식 자료 기준으로 정리했습니다.",
+        ev_subsidy_page.inner(),
+        SITE_URL + "/ev-subsidy.html",
+        active=EV_PATH,
+        extra_head=ev_subsidy_page.head(),
+    )
+
+
 def build_sitemap(posts):
     today = datetime.now(KST).strftime("%Y-%m-%d")
     urls = [
         (SITE_URL + "/", today, "1.0"),
         (SITE_URL + "/calculator.html", today, "0.9"),
         (SITE_URL + "/housing.html", today, "0.9"),
+        (SITE_URL + "/ev-subsidy.html", today, "0.9"),
         (SITE_URL + "/about.html", today, "0.3"),
         (SITE_URL + "/contact.html", today, "0.3"),
         (SITE_URL + "/privacy.html", today, "0.3"),
@@ -996,6 +1047,7 @@ def main():
     (ROOT / "contact.html").write_text(build_contact(), encoding="utf-8")
     (ROOT / "404.html").write_text(build_404(), encoding="utf-8")
     (ROOT / HOUSING_PATH).write_text(build_housing(), encoding="utf-8")
+    (ROOT / EV_PATH).write_text(build_ev_subsidy(), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(posts), encoding="utf-8")
     (ROOT / "rss.xml").write_text(build_rss(posts), encoding="utf-8")
     if ADS_TXT_LINES:

@@ -601,6 +601,7 @@ def inner():
       <a class="hx-link" href="/calculator.html#capital">🧮 양도세 계산기 <span>판 가격·산 가격·필요경비로 양도세 참고 금액을 확인합니다</span></a>
       <a class="hx-link" href="/calculator.html#compound">🧮 복리 계산기 <span>목돈·월 납입액·수익률로 10년 뒤 금액을 계산합니다</span></a>
       <a class="hx-link" href="/calculator.html">💰 돈 계산기 전체 보기 <span>공모주 증거금, 배당 세후, 연말정산, 자동차세 연납까지</span></a>
+      <a class="hx-link" href="/ev-subsidy.html">⚡ 전기차 보조금 계산기·지자체별 잔여·2027 일정 <span>거주지·차종별 2026 보조금과 2027 지자체 공고 일정</span></a>
       <a class="hx-link" href="/posts/ev-subsidy-2027-pv5-cargo.html">2027년 전기차 보조금과 취득세 감면 <span>차량 구입 전에 챙길 세금 감면</span></a>
       <a class="hx-link" href="/posts/year-end-hidden-refunds-4.html">신청하지 않으면 사라지는 돈 네 가지 <span>연말 전에 확인할 환급·감면</span></a>
       <a class="hx-link" href="/posts/car-tax-december-2nd.html">12월 16일부터 자동차세 2기분, 연납했으면 고지서 안 옵니다 <span>자동차세 연납과 1월 할인</span></a>
