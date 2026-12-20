@@ -117,6 +117,9 @@ POST_CALC_LINKS = {
     "2027-tax-free-accounts-3": [("/calculator.html#taxfree", "절세 계좌 비교·절세액 계산기"), ("/calculator.html#compound", "적립식 복리 계산기"), ("/calculator.html#dividend", "배당금 세후 계산기")],
     "2027-year-end-tax-checklist": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
     "2027-loan-rules-jeonse-dsr": [("/calculator.html#loan", "대출 이자 계산기"), ("/housing.html", "청약 가점·GTX·3기 신도시 허브")],
+    "2027-cheongyak-gajeom-special-supply": [("/housing.html#score", "청약 가점 계산기"), ("/housing.html#special", "특별공급 핵심 기준"), ("/housing.html#cutoff", "2026년 청약 커트라인")],
+    "2027-gtx-a-f-opening-transfer": [("/housing.html#gtx", "GTX A~F 노선별 현황"), ("/housing.html#newtown", "3기 신도시 6개 지구 비교"), ("/housing.html", "청약 가점·GTX·3기 신도시 허브")],
+    "2027-comprehensive-income-tax-freelancer": [("/calculator.html#taxfree", "절세 계좌 비교·절세액 계산기"), ("/calculator.html#yearend", "연말정산 카드공제 계산기"), ("/calculator.html#compound", "적립식 복리 계산기")],
 }
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
@@ -514,6 +517,7 @@ def build_index(posts):
     <h1>놓치면 아까운 돈,<br>오늘 챙길 것부터</h1>
     <p class="lead">오늘 아침에 챙길 것만 골라 짧게 정리했습니다. 마감이 가까운 것부터 읽고 바로 움직이면 됩니다.</p>
     <p class="meta-line">{human_date(today)} 기준 · 글 {len(posts)}편</p>
+    <p class="today-cta"><a href="/category/news.html">📰 돈되는 아침신문 보기</a><a href="/calculator.html">🧮 돈 계산기 바로 쓰기</a><a href="/calculator.html#fortune">🔮 2027 신년운세</a></p>
   </div>
 </section>"""
     calc = f"""<section class="tools-hub" aria-label="도구·계산기 웹앱 바로가기">
