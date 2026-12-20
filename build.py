@@ -91,7 +91,7 @@ EV_PATH = "ev-subsidy.html"
 CATEGORY_CALC_LINKS = {
     "stock": ("🧮", [("/calculator.html#stock", "주식 수익률"), ("/calculator.html#dividend", "배당 계산기"), ("/calculator.html#gold", "금시세 환산")]),
     "ipo": ("🧮", [("/calculator.html#ipo", "공모주 증거금 계산기")]),
-    "money": ("🧮", [("/calculator.html#yearend", "연말정산 카드공제"), ("/calculator.html#loan", "대출 이자"), ("/calculator.html#cartax", "자동차세 연납"), ("/calculator.html#acquisition", "취득세"), ("/calculator.html#capital", "양도세"), ("/ev-subsidy.html", "전기차 보조금"), ("/housing.html", "청약 가점")]),
+    "money": ("🧮", [("/calculator.html#yearend", "연말정산 카드공제"), ("/calculator.html#taxfree", "절세 계좌"), ("/calculator.html#loan", "대출 이자"), ("/calculator.html#cartax", "자동차세 연납"), ("/calculator.html#acquisition", "취득세"), ("/calculator.html#capital", "양도세"), ("/ev-subsidy.html", "전기차 보조금"), ("/housing.html", "청약 가점")]),
     "deal": ("🔮", [("/calculator.html#fortune", "2027 신년운세"), ("/calculator.html#tojeong", "토정비결"), ("/calculator.html#compat", "궁합")]),
 }
 
@@ -114,7 +114,7 @@ POST_CALC_LINKS = {
     "samsung-texas-133b-semi-rally": [("/calculator.html#stock", "주식 수익률 계산기")],
     "micron-record-q2-guide": [("/calculator.html#stock", "주식 수익률 계산기"), ("/calculator.html#dividend", "배당금 세후 계산기")],
     "2027-january-rule-changes": [("/calculator.html#cartax", "1월 자동차세 연납 계산기"), ("/calculator.html#yearend", "연말정산 카드공제 계산기")],
-    "2027-tax-free-accounts-3": [("/calculator.html#compound", "적립식 복리 계산기"), ("/calculator.html#dividend", "배당금 세후 계산기")],
+    "2027-tax-free-accounts-3": [("/calculator.html#taxfree", "절세 계좌 비교·절세액 계산기"), ("/calculator.html#compound", "적립식 복리 계산기"), ("/calculator.html#dividend", "배당금 세후 계산기")],
     "2027-year-end-tax-checklist": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
     "2027-loan-rules-jeonse-dsr": [("/calculator.html#loan", "대출 이자 계산기"), ("/housing.html", "청약 가점·GTX·3기 신도시 허브")],
 }
@@ -526,7 +526,7 @@ def build_index(posts):
       <a class="tool-card tc-calc" href="/calculator.html">
         <span class="tool-badge">금융·운세</span>
         <strong>💰 돈 계산기</strong>
-        <span class="tool-desc">취득세·양도세·공모주 증거금·배당·복리·연말정산·자동차세</span>
+        <span class="tool-desc">취득세·양도세·공모주 증거금·배당·복리·절세 계좌·연말정산·자동차세</span>
         <span class="tool-links">2027 신년운세 · 토정비결 · 궁합 →</span>
       </a>
       <a class="tool-card tc-house" href="/housing.html">
@@ -542,7 +542,7 @@ def build_index(posts):
         <span class="tool-links">2027 확정 내용 · 지자체 공고 일정 →</span>
       </a>
     </div>
-    <p class="tools-hub-quick">바로 가기: <a href="/calculator.html#acquisition">취득세</a> · <a href="/calculator.html#capital">양도세</a> · <a href="/calculator.html#ipo">공모주 증거금</a> · <a href="/calculator.html#dividend">배당 세후</a> · <a href="/calculator.html#compound">복리</a> · <a href="/calculator.html#yearend">연말정산</a> · <a href="/calculator.html#cartax">자동차세 연납</a> · <a href="/calculator.html#fortune">2027 신년운세</a> · <a href="/housing.html">청약 가점</a> · <a href="/ev-subsidy.html">전기차 보조금 계산기</a></p>
+    <p class="tools-hub-quick">바로 가기: <a href="/calculator.html#acquisition">취득세</a> · <a href="/calculator.html#capital">양도세</a> · <a href="/calculator.html#ipo">공모주 증거금</a> · <a href="/calculator.html#dividend">배당 세후</a> · <a href="/calculator.html#compound">복리</a> · <a href="/calculator.html#taxfree">절세 계좌</a> · <a href="/calculator.html#yearend">연말정산</a> · <a href="/calculator.html#cartax">자동차세 연납</a> · <a href="/calculator.html#fortune">2027 신년운세</a> · <a href="/housing.html">청약 가점</a> · <a href="/ev-subsidy.html">전기차 보조금 계산기</a></p>
   </div>
 </section>"""
 

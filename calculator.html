@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>돈 계산기 · 취득세·양도세·대출이자·공모주 증거금·배당·복리·신년운세·토정비결·궁합</title>
-<meta name="description" content="취득세, 양도세, 대출 이자, 공모주 증거금, 배당 세후 금액, 복리, 2027년 신년운세와 궁합을 숫자만 넣으면 바로 계산해요.">
+<title>돈 계산기 · 취득세·양도세·대출이자·공모주 증거금·배당·복리·절세 계좌·신년운세·토정비결·궁합</title>
+<meta name="description" content="취득세, 양도세, 대출 이자, 공모주 증거금, 배당 세후 금액, 복리, ISA·연금저축·IRP 절세 계좌 비교와 절세액, 2027년 신년운세와 궁합을 숫자만 넣으면 바로 계산해요.">
 <link rel="canonical" href="https://heykyumam-sketch.github.io/calculator.html">
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#fff;min-height:100vh}
@@ -23,16 +23,41 @@ body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.
 .more{margin-top:16px;padding-top:14px;border-top:1px dashed #d7e0e8;font-size:15px;line-height:1.75;color:#3d4d59}
 .more strong{color:#14202b;margin-right:4px}
 .more a{color:#1a56db;font-weight:700;text-decoration:none}.more a:hover{text-decoration:underline}
+.tabs{gap:8px}.tabs button{padding:13px 6px;font-size:16px;white-space:nowrap;min-width:0}
+@media(max-width:430px){.tabs button{font-size:14px;padding:12px 2px}}
+.hint{color:#5b6b78;font-size:13.5px;line-height:1.65;margin:6px 2px 0}
+.out.tf-total{font-size:21px;padding:16px 12px}
+.res{background:#f2f6fa;border-left:5px solid #ffb800;border-radius:12px;padding:15px 16px;margin-top:12px;font-size:15px;line-height:1.7;color:#24323f}
+.res h3{margin:0 0 4px;font-size:16px;color:#14202b}
+.res .big{font-size:22px;font-weight:900;color:#14202b;letter-spacing:-.3px}
+.res .big small{font-size:13px;font-weight:700;color:#5b6b78}
+.res .line{margin-top:6px}
+.res .sub{font-size:13.5px;color:#4a5b68;margin-top:4px}
+.res b{color:#14202b}
+.res.plan-box{border-left-color:#fb923c}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;margin-left:4px;vertical-align:2px;white-space:nowrap}
+.pill.ok{background:#dcfce7;color:#14532d}.pill.plan{background:#ffedd5;color:#9a3412}.pill.off{background:#e5e7eb;color:#374151}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 2px;border:1px solid #d7e0e8;border-radius:12px}
+table.cmp{border-collapse:collapse;width:100%;min-width:590px;font-size:12px;line-height:1.6}
+table.cmp caption{text-align:left;font-weight:800;font-size:13.5px;color:#14202b;padding:10px 10px 4px}
+table.cmp th,table.cmp td{padding:8px 7px;border-bottom:1px solid #e5ecf2;text-align:left;vertical-align:top}
+table.cmp thead th{background:#14202b;color:#ffe45e;white-space:nowrap;font-size:12px}
+table.cmp tbody th{background:#f2f6fa;font-weight:800;white-space:nowrap;position:sticky;left:0;color:#14202b}
+table.cmp tbody th small{display:block;font-weight:600;font-size:10.5px;color:#5b6b78}
+table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:0}
+.cmp-hint{display:none;color:#5b6b78;font-size:12.5px;margin:4px 2px 0}
+@media(max-width:680px){.cmp-hint{display:block}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7727632278879933" crossorigin="anonymous"></script>
 </head>
-<body><div class="wrap"><p><a href="./" style="color:#ffe45e;font-weight:700;text-decoration:none">← 오늘의 돈되는 정보</a> <span style="opacity:.5">|</span> <a href="/housing.html" style="color:#ffe45e;font-weight:700;text-decoration:none">🏠 청약 가점·GTX·3기 신도시</a> <span style="opacity:.5">|</span> <a href="/ev-subsidy.html" style="color:#ffe45e;font-weight:700;text-decoration:none">⚡ 전기차 보조금·일정</a></p><h1>💰 내 돈, 얼마까지 불어날까?</h1><p class="sub">숫자만 넣으면 3초 만에 나와요. 취득세 · 양도세 · 대출이자 · 공모주 · 배당 · 복리 · 운세 · 궁합</p>
+<body><div class="wrap"><p><a href="./" style="color:#ffe45e;font-weight:700;text-decoration:none">← 오늘의 돈되는 정보</a> <span style="opacity:.5">|</span> <a href="/housing.html" style="color:#ffe45e;font-weight:700;text-decoration:none">🏠 청약 가점·GTX·3기 신도시</a> <span style="opacity:.5">|</span> <a href="/ev-subsidy.html" style="color:#ffe45e;font-weight:700;text-decoration:none">⚡ 전기차 보조금·일정</a></p><h1>💰 내 돈, 얼마까지 불어날까?</h1><p class="sub">숫자만 넣으면 3초 만에 나와요. 취득세 · 양도세 · 대출이자 · 공모주 · 배당 · 복리 · 절세 계좌 · 운세 · 궁합</p>
 
 <div class="guide"><strong>바로 가기</strong>
 <span class="g-line">🏠 부동산: <a href="/housing.html">청약 가점 계산기</a> · <a href="/housing.html#cutoff">2026 실제 커트라인</a> · <a href="/housing.html#gtx">GTX A~F 현황</a> · <a href="/housing.html#newtown">3기 신도시 비교</a></span>
 <span class="g-line">⚡ 전기차: <a href="/ev-subsidy.html">보조금 계산기</a> · <a href="/ev-subsidy.html#region">지자체별 잔여 물량</a> · <a href="/ev-subsidy.html#schedule">2026·2027 공고 일정</a></span>
 <span class="g-line">🧮 계산기: <a href="#ipo">공모주</a> · <a href="#dividend">배당</a> · <a href="#compound">복리</a> · <a href="#acquisition">취득세</a> · <a href="#capital">양도세</a> · <a href="#loan">대출이자</a> · <a href="#yearend">연말정산</a> · <a href="#cartax">자동차세</a> · <a href="#gold">금시세</a> · <a href="#stock">주식</a></span>
+<span class="g-line">💼 절세 계좌: <a href="#taxfree">2027 ISA·연금저축·IRP 비교 · 절세액 계산기</a></span>
 <span class="g-line">🔮 운세·궁합: <a href="#fortune">신년운세</a> · <a href="#compat">궁합</a> · <a href="#tojeong">토정비결</a> · <a href="#zodiac">띠별운세</a> · <a href="#star">별자리</a> · <a href="#today">오늘의 운세</a></span></div>
-<div class="tabs" role="tablist" aria-label="계산기와 운세 전환"><button type="button" id="tabMoney" class="active" role="tab" aria-selected="true" onclick="switchTab('money')">💰 계산기</button><button type="button" id="tabFortune" role="tab" aria-selected="false" onclick="switchTab('fortune')">🔮 운세·궁합</button></div>
+<div class="tabs" role="tablist" aria-label="계산기·절세 계좌·운세 전환"><button type="button" id="tabMoney" class="active" role="tab" aria-selected="true" onclick="switchTab('money')">💰 계산기</button><button type="button" id="tabTaxfree" role="tab" aria-selected="false" onclick="switchTab('taxfree')">💼 절세 계좌</button><button type="button" id="tabFortune" role="tab" aria-selected="false" onclick="switchTab('fortune')">🔮 운세·궁합</button></div>
 
 <div class="card" id="ipo"><span class="tag">공모주</span><h2>공모주, 증거금 얼마면 돼요?</h2>
 <label>공모가 (원)</label><input id="ipoPrice" type="number" value="20000">
@@ -55,6 +80,36 @@ body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.
 <label>기간 (년)</label><input id="cmpYears" type="number" value="10">
 <div class="out" id="cmpOut"></div>
 <p class="more"><strong>관련 글</strong> <a href="/posts/year-end-hidden-refunds-4.html">신청하지 않으면 사라지는 돈 네 가지</a> · <a href="/category/money.html">지원금·환급 글 모아보기</a></p></div>
+
+<div class="card" id="taxfree"><span class="tag">절세 계좌</span><h2>절세 계좌, 얼마를 아껴요?</h2>
+<p class="note" style="margin-top:0">ISA · 연금저축 · IRP에 넣으면 세금을 얼마나 아끼는지 계산해요. 2026년 12월 20일 기준 현행 세법과 개정안(관보 공포 전)을 함께 반영했어요.</p>
+<label for="tfSalary">총급여 구간</label>
+<select id="tfSalary"><option value="low">5,000만 원 이하 (서민형 ISA 가능 · 세액공제 15%)</option><option value="mid">5,000만 원 초과 ~ 5,500만 원 이하 (일반형 ISA · 세액공제 15%)</option><option value="mid2" selected>5,500만 원 초과 ~ 7,500만 원 이하 (세액공제 12%)</option><option value="high">7,500만 원 초과 (세액공제 12%)</option></select>
+<label for="tfAge">만 나이</label><input id="tfAge" type="number" value="32" min="0" max="110" step="1">
+<p class="hint" id="tfAgeHint"></p>
+<label for="tfPension">연금저축 연 납입액 (원)</label><input id="tfPension" type="number" value="6000000" min="0" step="100000">
+<label for="tfIrp">IRP 연 납입액 (원)</label><input id="tfIrp" type="number" value="3000000" min="0" step="100000">
+<label for="tfIsa">ISA 연 납입액 (원)</label><input id="tfIsa" type="number" value="20000000" min="0" step="100000">
+<label for="tfIncome">ISA 연 예상 이자·배당소득 (원)</label><input id="tfIncome" type="number" value="1000000" min="0" step="100000">
+<p class="hint">ISA에 넣은 돈에서 한 해에 나올 이자·배당을 적어 주세요. 예: 2,000만 원을 연 5%로 굴리면 100만 원이에요.</p>
+<div class="out tf-total" id="tfOut"></div>
+<div class="res" id="tfPensionOut"></div>
+<div class="res" id="tfIsaOut"></div>
+<div class="res plan-box" id="tfProdOut"></div>
+<h3 style="margin:24px 0 2px;font-size:18px">절세 계좌 4종 핵심 비교</h3>
+<div class="cmp-wrap"><table class="cmp">
+<caption>2027년 절세 계좌 비교 (2026-12-20 기준)</caption>
+<thead><tr><th scope="col">계좌</th><th scope="col">납입 한도</th><th scope="col">비과세·세액공제</th><th scope="col">의무기간</th><th scope="col">투자 가능 자산 (해외 ETF)</th><th scope="col">상태</th></tr></thead>
+<tbody>
+<tr><th scope="row">중개형 ISA<small>일반형</small></th><td>연 2,000만 원 · 총 1억 원 (미납입 한도 이월)</td><td>이자·배당 200만 원 비과세, 초과분 9.9% 분리과세. 세액공제 없음</td><td>3년 (중도해지 시 비과세분 추징)</td><td>국내 상장 주식·ETF·펀드·채권·예적금. 국내 상장 해외 지수 ETF 가능, 해외 상장 주식 직접 투자 불가</td><td><span class="pill ok">확정</span> 현행 유지</td></tr>
+<tr><th scope="row">중개형 ISA<small>서민형</small></th><td>연 2,000만 원 · 총 1억 원 (미납입 한도 이월)</td><td>이자·배당 400만 원 비과세, 초과분 9.9% 분리과세. 총급여 5,000만 원 이하 또는 종합소득 3,800만 원 이하만 가입</td><td>3년 (중도해지 시 비과세분 추징)</td><td>일반형과 같음</td><td><span class="pill ok">확정</span> 현행 유지</td></tr>
+<tr><th scope="row">생산적금융 ISA<small>2027년 하반기 예고</small></th><td>연 2,000만 원 · 총 2억 원 (미납입 한도 이월)</td><td>이자·배당 전액 비과세. 청년(만 15~34세·총급여 7,500만 원 이하)은 납입금 10% 소득공제 (연 최대 200만 원)</td><td>3년 이상 (3년 내 원금 초과 인출 시 해지 간주)</td><td>국내 상장 주식·국내 주식형 펀드·국민성장펀드·BDC·예탁금. 국내 상장 해외 지수 ETF 불가</td><td><span class="pill plan">예고</span> 2027년 하반기 출시. 법은 관보 공포 전</td></tr>
+<tr><th scope="row">연금저축</th><td>세액공제 대상 연 600만 원 (납입 한도 연 1,800만 원)</td><td>납입액 15% 또는 12% 세액공제 (지방세 포함 16.5%·13.2%). IRP와 합산 900만 원 한도. 청년 IRP 15%는 연금저축엔 적용 안 됨</td><td>가입 후 5년 이상 · 55세 이후 연금 수령 (중도해지 시 16.5% 기타소득세)</td><td>연금저축펀드로 국내외 ETF·펀드, 예금·보험 등. 해외 ETF 가능</td><td><span class="pill ok">확정</span> 현행 유지</td></tr>
+<tr><th scope="row">IRP</th><td>연 1,800만 원 (세액공제 대상은 연금저축과 합산 900만 원)</td><td>15% 또는 12% (지방세 포함 16.5%·13.2%). 2027년 1월 1일 이후 납입분부터 청년(만 15~34세)은 소득과 무관하게 15% (16.5%)</td><td>55세 이후 · 가입 5년 (연금 수령). 중도해지 시 16.5% 기타소득세, 중도인출 제한</td><td>예금·펀드·ETF·리츠 등 국내외 자산. 해외 ETF 가능</td><td><span class="pill ok">확정</span> <span class="pill plan">청년 15%는 공포 전</span></td></tr>
+</tbody></table></div>
+<p class="cmp-hint">← 표를 옆으로 넘겨서 보세요.</p>
+<p class="note"><strong>확정</strong>은 2026년 12월 20일 현재 시행 중이거나 현행 유지가 확정된 내용이에요. <strong>예고</strong>는 2026년 12월 2일 국회를 통과하고 12월 15일 국무회의 공포안이 의결됐지만 12월 20일 현재 관보 공포 전인 개정안으로, 청년 나이 기준일 같은 세부 요건은 시행령에서 정해요. 생산적금융 ISA 계좌 출시 시점은 금융위원회가 밝힌 2027년 하반기 예고 기준이에요.<br>ISA 만기자금을 60일 안에 연금계좌로 옮기면 옮긴 금액의 10%(최대 300만 원)를 세액공제 한도에 더해 줘요. 2027년 1월 1일 이후 납입분부터 생산적금융 ISA 만기 전환금도 이 추가 한도에 들어가요.<br>세액공제는 낼 세금(산출세액) 안에서만 돌려받을 수 있어요. 이자·배당을 합쳐 연 2,000만 원을 넘으면 종합과세로 달라질 수 있어요. 계산 결과는 참고용이에요.</p>
+<p class="more"><strong>관련 글</strong> <a href="/posts/2027-tax-free-accounts-3.html">2027년 절세 계좌 3종, 생산적금융 ISA는 전액 비과세지만 계좌는 하반기 출시</a> · <a href="/posts/year-end-tax-credit-3.html">연말정산, 12월 31일 전에 넣어야 세금 줄어드는 세 가지</a> · <a href="/posts/2027-year-end-tax-checklist.html">2027 연말정산 체크리스트</a> · <a href="/category/money.html">지원금·환급 글 모아보기</a></p></div>
 
 <div class="card" id="acquisition"><span class="tag">취득세</span><h2>집 사면 세금 얼마예요?</h2>
 <label>집값 (원)</label><input id="acqPrice" type="number" value="700000000">
@@ -150,17 +205,20 @@ Q. 운세는 믿어도 돼요?<br>A. 재미로 보는 거예요. 중요한 결�
 <script>
 const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const FORTUNE_CARDS=['fortune','compat','tojeong','zodiac','star','today'];
-function groupOfCard(id){return FORTUNE_CARDS.indexOf(id)!==-1?'fortune':'money';}
+const TAXFREE_CARDS=['taxfree'];
+function groupOfCard(id){return FORTUNE_CARDS.indexOf(id)!==-1?'fortune':TAXFREE_CARDS.indexOf(id)!==-1?'taxfree':'money';}
 function showTab(t){
- const fortuneOnly=(t==='fortune');
+ const mode=(t==='fortune'||t==='taxfree')?t:'money';
  document.querySelectorAll('.card').forEach(c=>{
-  const isF=FORTUNE_CARDS.indexOf(c.id)!==-1;
-  c.style.display=(fortuneOnly===isF)?'':'none';
+  const isF=FORTUNE_CARDS.indexOf(c.id)!==-1, isT=TAXFREE_CARDS.indexOf(c.id)!==-1;
+  const show=mode==='fortune'?isF:mode==='taxfree'?isT:(!isF&&!isT);
+  c.style.display=show?'':'none';
  });
- const tm=document.getElementById('tabMoney'), tf=document.getElementById('tabFortune');
- if(tm){tm.classList.toggle('active',!fortuneOnly);tm.setAttribute('aria-selected',String(!fortuneOnly));}
- if(tf){tf.classList.toggle('active',fortuneOnly);tf.setAttribute('aria-selected',String(fortuneOnly));}
- document.body.setAttribute('data-tab',fortuneOnly?'fortune':'money');
+ const tm=document.getElementById('tabMoney'), tf=document.getElementById('tabFortune'), tt=document.getElementById('tabTaxfree');
+ if(tm){tm.classList.toggle('active',mode==='money');tm.setAttribute('aria-selected',String(mode==='money'));}
+ if(tf){tf.classList.toggle('active',mode==='fortune');tf.setAttribute('aria-selected',String(mode==='fortune'));}
+ if(tt){tt.classList.toggle('active',mode==='taxfree');tt.setAttribute('aria-selected',String(mode==='taxfree'));}
+ document.body.setAttribute('data-tab',mode);
 }
 function goToHash(hash,scroll){
  const id=decodeURIComponent((hash||'').replace(/^#/,''));
@@ -172,7 +230,7 @@ function goToHash(hash,scroll){
 }
 function switchTab(t){
  showTab(t);
- const first=t==='fortune'?'fortune':'ipo';
+ const first=t==='fortune'?'fortune':t==='taxfree'?'taxfree':'ipo';
  if(history.replaceState)history.replaceState(null,'','#'+first);else location.hash=first;
 }
 
@@ -280,6 +338,86 @@ function calc(){
  const sb=+stockBuy.value||0, sn=+stockNow.value||0, ss=+stockShares.value||0;
  const profit=(sn-sb)*ss, rate=sb?(sn-sb)/sb*100:0;
  stockOut.innerHTML=(profit>=0?'+':'')+fmt(profit)+' ('+rate.toFixed(2)+'%)';
+ calcTaxfree();
+}
+
+function calcTaxfree(){
+ const salEl=document.getElementById('tfSalary');
+ if(!salEl)return;
+ const sal=salEl.value;
+ const isLow=sal==='low';
+ const rate=(isLow||sal==='mid')?0.15:0.12;
+ const seomin=isLow;
+ const youthSalaryOk=sal!=='high';
+ const ageRaw=+document.getElementById('tfAge').value;
+ const age=isFinite(ageRaw)?Math.floor(ageRaw):0;
+ const youth=age>=15&&age<=34;
+ document.getElementById('tfAgeHint').textContent='만 '+age+'세 · '+(youth?'청년(만 15~34세)에 해당해요.':'청년(만 15~34세)에 해당하지 않아요.');
+ const pension=Math.max(0,+document.getElementById('tfPension').value||0);
+ const irp=Math.max(0,+document.getElementById('tfIrp').value||0);
+ const isa=Math.max(0,+document.getElementById('tfIsa').value||0);
+ const income=Math.max(0,+document.getElementById('tfIncome').value||0);
+ const pct=r=>(Math.round(r*1000)/10)+'%';
+
+ const pBase=Math.min(pension,6000000);
+ const iBase=Math.min(irp,Math.max(0,9000000-pBase));
+ const base=pBase+iBase;
+ const refund2026=base*rate*1.1;
+ const irpRate2027=youth?0.15:rate;
+ const refund2027=pBase*rate*1.1+iBase*irpRate2027*1.1;
+ const diff=refund2027-refund2026;
+
+ let pHtml='<h3>① 연금저축 + IRP 세액공제 환급액</h3>';
+ pHtml+='<div class="big">'+fmt(refund2027)+' <small>2027년 납입분 · 지방소득세 포함</small></div>';
+ if(diff>0){
+  pHtml+='<div class="line">2026년 현행 기준 <b>'+fmt(refund2026)+'</b> → 2027년 청년 IRP 15% 적용 <b>'+fmt(refund2027)+'</b> (+'+fmt(diff)+')</div>';
+ } else if(youth&&rate===0.15){
+  pHtml+='<div class="line">총급여 5,500만 원 이하 청년은 2026년에도 이미 15%라 <b>2026년과 같은 금액</b>이에요.</div>';
+ } else if(youth&&iBase===0){
+  pHtml+='<div class="line">IRP 납입액이 없어 청년 IRP 15% 혜택은 아직 없어요. IRP에 넣은 금액부터 15%가 적용돼요.</div>';
+ } else {
+  pHtml+='<div class="line">2026년·2027년 같은 기준이에요. 청년 IRP 15%는 만 15~34세가 IRP에 넣은 금액에만 적용돼요.</div>';
+ }
+ pHtml+='<div class="line">공제 대상 <b>'+fmt(base)+'</b> = 연금저축 '+fmt(pBase)+' + IRP '+fmt(iBase)+' <span class="sub">(합산 한도 900만 원 · 연금저축 단독 600만 원)</span></div>';
+ pHtml+='<div class="sub">공제율: 연금저축 '+pct(rate)+' (지방세 포함 '+pct(rate*1.1)+') · IRP '+pct(irpRate2027)+' (지방세 포함 '+pct(irpRate2027*1.1)+')</div>';
+ if(pension+irp>base) pHtml+='<div class="sub">한도를 넘어 세액공제 대상에서 빠진 금액은 '+fmt(pension+irp-base)+'이에요. (연금저축 단독 600만 원 · 연금저축+IRP 합산 900만 원)</div>';
+ pHtml+='<div class="sub">2027년 청년 IRP 15%는 2027년 1월 1일 이후 납입분부터 적용돼요. 2026-12-20 현재 개정안은 관보 공포 전이고, 청년 나이 기준일 등 세부 요건은 시행령에서 정해요.</div>';
+ document.getElementById('tfPensionOut').innerHTML=pHtml;
+
+ const normalTax=income*0.154;
+ const genTax=Math.max(0,income-2000000)*0.099;
+ const seoTax=Math.max(0,income-4000000)*0.099;
+ const genSave=normalTax-genTax;
+ const seoSave=normalTax-seoTax;
+ const mySave=seomin?seoSave:genSave;
+ const myName=seomin?'서민형':'일반형';
+ let iHtml='<h3>② 중개형 ISA 절세액 <span class="pill '+(seomin?'ok':'off')+'">내 조건: '+myName+'</span></h3>';
+ iHtml+='<div class="big">'+fmt(mySave)+' <small>이자·배당 '+fmt(income)+' 기준 · '+myName+'</small></div>';
+ iHtml+='<div class="line">일반 과세 15.4%면 <b>'+fmt(normalTax)+'</b>인데, 일반형 ISA(비과세 200만 원)면 세금 <b>'+fmt(genTax)+'</b> → <b>'+fmt(genSave)+'</b> 아껴요'+(seomin?'':' <span class="pill off">내 조건</span>')+'</div>';
+ iHtml+='<div class="line">서민형 ISA(비과세 400만 원)면 세금 <b>'+fmt(seoTax)+'</b> → <b>'+fmt(seoSave)+'</b> 아껴요'+(seomin?' <span class="pill ok">내 조건</span>':'')+'</div>';
+ if(!seomin) iHtml+='<div class="sub">서민형은 총급여 5,000만 원 이하 또는 종합소득 3,800만 원 이하만 가입할 수 있어요.</div>';
+ iHtml+='<div class="sub">비과세 한도를 넘는 이자·배당에만 9.9% 분리과세해요. 초과분: 일반형 '+fmt(Math.max(0,income-2000000))+' · 서민형 '+fmt(Math.max(0,income-4000000))+'</div>';
+ if(isa>20000000) iHtml+='<div class="sub">중개형 ISA 연 납입 한도는 2,000만 원이에요. 입력한 ISA 납입액 '+fmt(isa)+' 중 초과분은 납입할 수 없거나 다음 해로 이월돼요.</div>';
+ iHtml+='<div class="sub">일반 과세는 배당소득세 15.4%(소득세 14% + 지방세 1.4%) 기준이에요. 이자·배당을 합쳐 연 2,000만 원을 넘으면 종합과세로 달라질 수 있어요.</div>';
+ document.getElementById('tfIsaOut').innerHTML=iHtml;
+
+ let dHtml='<h3>③ 생산적금융 ISA 참고 시뮬레이션 <span class="pill plan">2027년 하반기 출시 예고</span></h3>';
+ dHtml+='<div class="big">'+fmt(normalTax)+' <small>이자·배당 전액 비과세 · 일반 과세 15.4% 대비</small></div>';
+ dHtml+='<div class="line">이자·배당이 전액 비과세라 일반 과세 15.4% 기준 <b>'+fmt(normalTax)+'</b>을 그대로 아껴요.</div>';
+ if(youth&&youthSalaryOk){
+  const ded=Math.min(isa*0.10,2000000);
+  dHtml+='<div class="line">청년 소득공제 <b>'+fmt(ded)+'</b> <span class="sub">(ISA 납입 '+fmt(isa)+'의 10%, 연 최대 200만 원 · 세액공제 아님)</span></div>';
+  dHtml+='<div class="sub">소득공제로 줄어드는 세금은 과세표준 구간에 따라 달라요. 15% 구간(지방세 포함 16.5%)이면 약 <b>'+fmt(ded*0.165)+'</b>, 24% 구간(26.4%)이면 약 <b>'+fmt(ded*0.264)+'</b>이에요.</div>';
+ } else if(youth){
+  dHtml+='<div class="line">청년이지만 총급여가 7,500만 원을 넘어 소득공제 대상은 아니에요.</div>';
+ } else {
+  dHtml+='<div class="line">청년(만 15~34세) 소득공제는 해당되지 않아요. 총급여 7,500만 원 이하 청년만 받을 수 있어요.</div>';
+ }
+ dHtml+='<div class="sub">법은 2026년 12월 2일 국회를 통과하고 12월 15일 국무회의 공포안이 의결됐지만 2026-12-20 현재 관보 공포 전이에요. 계좌는 2027년 하반기 출시 예고라 2027년 1월 1일에 바로 가입할 수 없어요.</div>';
+ document.getElementById('tfProdOut').innerHTML=dHtml;
+
+ const total=refund2027+mySave;
+ document.getElementById('tfOut').innerHTML='2027년 예상 절세 '+fmt(total)+'<br><span style="font-size:14px;color:#fff;font-weight:700;line-height:1.6">연금저축·IRP 세액공제 '+fmt(refund2027)+' + 중개형 ISA('+myName+') 절세 '+fmt(mySave)+'</span>';
 }
 
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
