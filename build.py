@@ -335,7 +335,7 @@ def nav(active=""):
         ("category/deal.html", "할인·이벤트"),
         (NEWS_PATH, "뉴스"),
         (CALC_PATH, "💰 돈 계산기"),
-        (HOUSING_PATH, "🏠 청약·GTX"),
+        (HOUSING_PATH, "청약·GTX"),
         ("about.html", "소개"),
     ]
     out = []

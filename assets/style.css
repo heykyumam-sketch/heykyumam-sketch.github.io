@@ -55,7 +55,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--faint); white-space: nowrap;
 }
-.site-nav { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+.site-nav { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; }
 .site-nav::-webkit-scrollbar { display: none; }
 .site-nav a {
   font-size: 14px; color: var(--sub); white-space: nowrap; padding: 4px 0;
