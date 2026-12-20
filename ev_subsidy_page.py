@@ -231,7 +231,8 @@ def _model_options():
                 out.append("</optgroup>")
             out.append('<optgroup label="%s">' % maker)
             current = maker
-        out.append('<option value="%d">%s (%d만 원)</option>' % (i, name, guk))
+        selected = " selected" if i == 1 else ""
+        out.append('<option value="%d"%s>%s (%d만 원)</option>' % (i, selected, name, guk))
     out.append("</optgroup>")
     return "".join(out)
 
