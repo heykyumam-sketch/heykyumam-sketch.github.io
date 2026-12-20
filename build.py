@@ -580,10 +580,15 @@ def build_post(post, posts):
             % (html.escape(url, quote=True), html.escape(label))
             for label, url in post["sources"]
         )
+        checked_note = (
+            f"확인 기준 {post['checked_at']}."
+            if post.get("checked_at")
+            else f"확인일 {human_date(post.get('checked', post['date']))}."
+        )
         sources = f"""<section class="sources">
   <h2>자료 출처</h2>
   <ul>{rows}</ul>
-  <p class="sources-note">확인일 {human_date(post.get('checked', post['date']))}. 수치는 위 공식 페이지에서 확인한 값이며, 이후 변경될 수 있습니다.</p>
+  <p class="sources-note">{checked_note} 수치는 위 공식 페이지에서 확인한 값이며, 이후 변경될 수 있습니다.</p>
 </section>"""
 
     rel_items = "".join(
