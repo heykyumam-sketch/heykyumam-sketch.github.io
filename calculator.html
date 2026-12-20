@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>돈 계산기 · 취득세·양도세·공모주 증거금·배당·복리·신년운세·토정비결·궁합</title>
-<meta name="description" content="취득세, 양도세, 공모주 증거금, 배당 세후 금액, 복리, 2027년 신년운세와 궁합을 숫자만 넣으면 바로 계산해요.">
+<title>돈 계산기 · 취득세·양도세·대출이자·공모주 증거금·배당·복리·신년운세·토정비결·궁합</title>
+<meta name="description" content="취득세, 양도세, 대출 이자, 공모주 증거금, 배당 세후 금액, 복리, 2027년 신년운세와 궁합을 숫자만 넣으면 바로 계산해요.">
 <link rel="canonical" href="https://heykyumam-sketch.github.io/calculator.html">
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#fff;min-height:100vh}
@@ -25,12 +25,12 @@ body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.
 .more a{color:#1a56db;font-weight:700;text-decoration:none}.more a:hover{text-decoration:underline}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7727632278879933" crossorigin="anonymous"></script>
 </head>
-<body><div class="wrap"><p><a href="./" style="color:#ffe45e;font-weight:700;text-decoration:none">← 오늘의 돈되는 정보</a> <span style="opacity:.5">|</span> <a href="/housing.html" style="color:#ffe45e;font-weight:700;text-decoration:none">🏠 청약 가점·GTX·3기 신도시</a> <span style="opacity:.5">|</span> <a href="/ev-subsidy.html" style="color:#ffe45e;font-weight:700;text-decoration:none">⚡ 전기차 보조금·일정</a></p><h1>💰 내 돈, 얼마까지 불어날까?</h1><p class="sub">숫자만 넣으면 3초 만에 나와요. 취득세 · 양도세 · 공모주 · 배당 · 복리 · 운세 · 궁합</p>
+<body><div class="wrap"><p><a href="./" style="color:#ffe45e;font-weight:700;text-decoration:none">← 오늘의 돈되는 정보</a> <span style="opacity:.5">|</span> <a href="/housing.html" style="color:#ffe45e;font-weight:700;text-decoration:none">🏠 청약 가점·GTX·3기 신도시</a> <span style="opacity:.5">|</span> <a href="/ev-subsidy.html" style="color:#ffe45e;font-weight:700;text-decoration:none">⚡ 전기차 보조금·일정</a></p><h1>💰 내 돈, 얼마까지 불어날까?</h1><p class="sub">숫자만 넣으면 3초 만에 나와요. 취득세 · 양도세 · 대출이자 · 공모주 · 배당 · 복리 · 운세 · 궁합</p>
 
 <div class="guide"><strong>바로 가기</strong>
 <span class="g-line">🏠 부동산: <a href="/housing.html">청약 가점 계산기</a> · <a href="/housing.html#cutoff">2026 실제 커트라인</a> · <a href="/housing.html#gtx">GTX A~F 현황</a> · <a href="/housing.html#newtown">3기 신도시 비교</a></span>
 <span class="g-line">⚡ 전기차: <a href="/ev-subsidy.html">보조금 계산기</a> · <a href="/ev-subsidy.html#region">지자체별 잔여 물량</a> · <a href="/ev-subsidy.html#schedule">2026·2027 공고 일정</a></span>
-<span class="g-line">🧮 계산기: <a href="#ipo">공모주</a> · <a href="#dividend">배당</a> · <a href="#compound">복리</a> · <a href="#acquisition">취득세</a> · <a href="#capital">양도세</a> · <a href="#yearend">연말정산</a> · <a href="#cartax">자동차세</a> · <a href="#gold">금시세</a> · <a href="#stock">주식</a></span>
+<span class="g-line">🧮 계산기: <a href="#ipo">공모주</a> · <a href="#dividend">배당</a> · <a href="#compound">복리</a> · <a href="#acquisition">취득세</a> · <a href="#capital">양도세</a> · <a href="#loan">대출이자</a> · <a href="#yearend">연말정산</a> · <a href="#cartax">자동차세</a> · <a href="#gold">금시세</a> · <a href="#stock">주식</a></span>
 <span class="g-line">🔮 운세·궁합: <a href="#fortune">신년운세</a> · <a href="#compat">궁합</a> · <a href="#tojeong">토정비결</a> · <a href="#zodiac">띠별운세</a> · <a href="#star">별자리</a> · <a href="#today">오늘의 운세</a></span></div>
 <div class="tabs" role="tablist" aria-label="계산기와 운세 전환"><button type="button" id="tabMoney" class="active" role="tab" aria-selected="true" onclick="switchTab('money')">💰 계산기</button><button type="button" id="tabFortune" role="tab" aria-selected="false" onclick="switchTab('fortune')">🔮 운세·궁합</button></div>
 
@@ -104,8 +104,16 @@ body{font-size:17px}.card p{line-height:1.75}.note{font-size:14px;line-height:1.
 <label>총급여 (원)</label><input id="yeSalary" type="number" value="50000000">
 <label>신용카드 사용액 (원)</label><input id="yeCredit" type="number" value="15000000">
 <label>체크카드·현금영수증 사용액 (원)</label><input id="yeDebit" type="number" value="10000000">
-<div class="out" id="yeOut"></div><p class="note">총급여 25%를 넘는 사용분부터 신용 15%, 체크 30% 공제예요. 한도는 총급여 7천만원 이하 300만원, 초과 250만원 기준 참고용이에요.</p>
-<p class="more"><strong>관련 글</strong> <a href="/posts/year-end-tax-credit-3.html">연말정산, 12월 31일 전에 넣어야 세금 줄어드는 세 가지</a> · <a href="/posts/year-end-hidden-refunds-4.html">신청하지 않으면 사라지는 돈 네 가지</a> · <a href="/category/money.html">지원금·환급 글 모아보기</a></p></div>
+<label>기본공제 자녀 수 (20세 이하)</label><select id="yeKids"><option value="0">없음</option><option value="1">1명</option><option value="2">2명 이상</option></select>
+<div class="out" id="yeOut"></div><p class="note">2026년 귀속 기준이에요. 총급여 25%를 넘는 사용분부터 신용 15%, 체크 30% 공제예요. 한도는 총급여 7천만원 이하 300만원(자녀 1명 350만·2명 이상 400만), 7천만원 초과 250만원(자녀 1명 275만·2명 이상 300만)이에요. 전통시장·대중교통·문화체육 추가 한도는 별도예요.</p>
+<p class="more"><strong>관련 글</strong> <a href="/posts/2027-year-end-tax-checklist.html">2027 연말정산, 자녀 2명 이상 카드 공제 한도 400만 원…1월 15일 간소화 서비스 열린다</a> · <a href="/posts/year-end-tax-credit-3.html">연말정산, 12월 31일 전에 넣어야 세금 줄어드는 세 가지</a> · <a href="/posts/year-end-hidden-refunds-4.html">신청하지 않으면 사라지는 돈 네 가지</a> · <a href="/category/money.html">지원금·환급 글 모아보기</a></p></div>
+
+<div class="card" id="loan"><span class="tag">대출이자</span><h2>대출, 한 달에 얼마 갚아요?</h2>
+<label>대출금 (원)</label><input id="loanAmt" type="number" value="300000000">
+<label>연 금리 (%)</label><input id="loanRate" type="number" value="4.5" step="0.1">
+<label>기간 (년)</label><input id="loanYears" type="number" value="30">
+<div class="out" id="loanOut"></div><p class="note">원리금균등분할상환 기준 매달 갚는 금액이에요. 우대금리·상환방식·거치기간에 따라 달라요. 2026년 12월 15일 기준 5대 은행 변동형 주담대 금리는 연 4.47~6.51%, 고정형은 4.27~6.24%였어요.</p>
+<p class="more"><strong>관련 글</strong> <a href="/posts/2027-loan-rules-jeonse-dsr.html">2027년 1월 1일부터 비거주 1주택자 전세대출 막힌다…1주택자 보증비율 80→70%</a> · <a href="/housing.html">청약 가점·GTX·3기 신도시 허브</a> · <a href="#acquisition">취득세 계산기</a></p></div>
 
 <div class="card" id="cartax"><span class="tag">자동차세</span><h2>1월 연납하면 얼마 아껴요?</h2>
 <label>1년 자동차세 (교육세 포함, 원)</label><input id="carTax" type="number" value="519740">
@@ -258,8 +266,12 @@ function calc(){
  const credOver=Math.max(0,cred-threshold); threshold=Math.max(0,threshold-cred);
  const debOver=Math.max(0,deb-threshold);
  let ded=credOver*0.15+debOver*0.30;
- const cap=sal<=70000000?3000000:2500000; ded=Math.min(ded,cap);
- yeOut.innerHTML='소득공제 '+fmt(ded)+'<br><span style="font-size:16px;color:#fff">공제 시작선 '+fmt(sal*0.25)+'</span>';
+ const kids=+((document.getElementById('yeKids')||{}).value||0);
+ const capVal=sal<=70000000?(kids>=2?4000000:kids===1?3500000:3000000):(kids>=2?3000000:kids===1?2750000:2500000);
+ ded=Math.min(ded,capVal);
+ yeOut.innerHTML='소득공제 '+fmt(ded)+'<br><span style="font-size:16px;color:#fff">공제 시작선 '+fmt(sal*0.25)+' · 한도 '+fmt(capVal)+'</span>';
+ const la=+loanAmt.value||0, lr=(+loanRate.value||0)/100/12, ln=(+loanYears.value||0)*12;
+ if(la>0&&ln>0){ if(lr>0){ const pw=Math.pow(1+lr,ln), mp=la*lr*pw/(pw-1), tot=mp*ln; loanOut.innerHTML='월 '+fmt(mp)+'<br><span style="font-size:16px;color:#fff">총 이자 '+fmt(tot-la)+' · 총 상환 '+fmt(tot)+'</span>'; } else { loanOut.textContent='월 '+fmt(la/ln); } } else { loanOut.textContent='대출금과 기간을 넣어 주세요'; }
  const ct=+carTax.value||0, disc=ct*334/365*0.05;
  carOut.innerHTML=fmt(disc)+' 아껴요<br><span style="font-size:16px;color:#fff">낼 금액 '+fmt(ct-disc)+'</span>';
 

@@ -91,7 +91,7 @@ EV_PATH = "ev-subsidy.html"
 CATEGORY_CALC_LINKS = {
     "stock": ("🧮", [("/calculator.html#stock", "주식 수익률"), ("/calculator.html#dividend", "배당 계산기"), ("/calculator.html#gold", "금시세 환산")]),
     "ipo": ("🧮", [("/calculator.html#ipo", "공모주 증거금 계산기")]),
-    "money": ("🧮", [("/calculator.html#yearend", "연말정산 카드공제"), ("/calculator.html#cartax", "자동차세 연납"), ("/calculator.html#acquisition", "취득세"), ("/calculator.html#capital", "양도세"), ("/ev-subsidy.html", "전기차 보조금"), ("/housing.html", "청약 가점")]),
+    "money": ("🧮", [("/calculator.html#yearend", "연말정산 카드공제"), ("/calculator.html#loan", "대출 이자"), ("/calculator.html#cartax", "자동차세 연납"), ("/calculator.html#acquisition", "취득세"), ("/calculator.html#capital", "양도세"), ("/ev-subsidy.html", "전기차 보조금"), ("/housing.html", "청약 가점")]),
     "deal": ("🔮", [("/calculator.html#fortune", "2027 신년운세"), ("/calculator.html#tojeong", "토정비결"), ("/calculator.html#compat", "궁합")]),
 }
 
@@ -115,6 +115,8 @@ POST_CALC_LINKS = {
     "micron-record-q2-guide": [("/calculator.html#stock", "주식 수익률 계산기"), ("/calculator.html#dividend", "배당금 세후 계산기")],
     "2027-january-rule-changes": [("/calculator.html#cartax", "1월 자동차세 연납 계산기"), ("/calculator.html#yearend", "연말정산 카드공제 계산기")],
     "2027-tax-free-accounts-3": [("/calculator.html#compound", "적립식 복리 계산기"), ("/calculator.html#dividend", "배당금 세후 계산기")],
+    "2027-year-end-tax-checklist": [("/calculator.html#yearend", "연말정산 카드공제 계산기")],
+    "2027-loan-rules-jeonse-dsr": [("/calculator.html#loan", "대출 이자 계산기"), ("/housing.html", "청약 가점·GTX·3기 신도시 허브")],
 }
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
