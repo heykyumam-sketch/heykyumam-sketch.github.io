@@ -117,11 +117,20 @@ def head():
 #hx details p{margin:0 0 12px;font-size:14px;line-height:1.75;color:var(--hx-ink2);word-break:keep-all}
 #hx .hx-sources{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.85;color:var(--hx-sub);word-break:keep-all}
 #hx .hx-sources a{color:#0b6fa4;text-decoration:underline}
+@media (max-width:600px){
+ #hx .hx-tablewrap{overflow:visible}
+ #hx .hx-table{min-width:0;font-size:14px}
+ #hx .hx-table thead{display:none}
+ #hx .hx-table tbody{display:block}
+ #hx .hx-table tr{display:block;padding:12px 14px;margin:0 0 8px;background:var(--hx-soft);border-radius:12px}
+ #hx .hx-table tr:last-child{margin-bottom:0}
+ #hx .hx-table td{display:flex;gap:10px;padding:2px 0;border:0;font-size:14px;line-height:1.65}
+ #hx .hx-table td::before{content:attr(data-label);flex:0 0 58px;color:var(--hx-faint);font-size:12px;font-weight:700;padding-top:3px}
+}
 @media (max-width:520px){
  #hx .hx-brow{grid-template-columns:1fr auto;}
  #hx .hx-bstate{grid-column:2;}
  #hx .hx-len{margin-left:0;width:100%}
- #hx .hx-table{min-width:390px}
  #hx .hx-nts{grid-template-columns:1fr}
 }
 </style>"""
@@ -324,13 +333,13 @@ def inner():
         <table class="hx-table">
           <thead><tr><th>단지 (지역)</th><th>발표일</th><th>최저~최고</th></tr></thead>
           <tbody>
-            <tr><td>아크로 드 서초 <small>(서울 서초)</small></td><td>2026.04.09</td><td><b>69~84점</b><br><small>평균 74.7 · 59㎡C는 84점</small></td></tr>
-            <tr><td>오티에르 반포 <small>(서울 서초)</small></td><td>2026.04.21</td><td><b>69~74점</b><br><small>평균 72.3</small></td></tr>
-            <tr><td>이촌 르엘 <small>(서울 용산)</small></td><td>2026.04.20</td><td><b>69점</b><br><small>5개 주택형 모두 69점</small></td></tr>
-            <tr><td>공덕역자이르네 <small>(서울 마포)</small></td><td>2026.05.08</td><td><b>62~73점</b></td></tr>
-            <tr><td>중화역 라온프라이빗 센트로 <small>(서울 중랑)</small></td><td>2026.11.25</td><td><b>44~66점</b><br><small>59㎡ 66점 · 84㎡ 54점</small></td></tr>
-            <tr><td>해링턴 플레이스 문래 <small>(서울 영등포)</small></td><td>2026.12.02</td><td><b>48~56점</b></td></tr>
-            <tr><td>경희궁 에피트 <small>(서울 종로)</small></td><td>2026.12.04</td><td><b>49~64점</b><br><small>39·59㎡ 64점 · 84A 49점</small></td></tr>
+            <tr><td data-label="단지">아크로 드 서초 <small>(서울 서초)</small></td><td data-label="발표일">2026.04.09</td><td data-label="가점"><b>69~84점</b><br><small>평균 74.7 · 59㎡C는 84점</small></td></tr>
+            <tr><td data-label="단지">오티에르 반포 <small>(서울 서초)</small></td><td data-label="발표일">2026.04.21</td><td data-label="가점"><b>69~74점</b><br><small>평균 72.3</small></td></tr>
+            <tr><td data-label="단지">이촌 르엘 <small>(서울 용산)</small></td><td data-label="발표일">2026.04.20</td><td data-label="가점"><b>69점</b><br><small>5개 주택형 모두 69점</small></td></tr>
+            <tr><td data-label="단지">공덕역자이르네 <small>(서울 마포)</small></td><td data-label="발표일">2026.05.08</td><td data-label="가점"><b>62~73점</b></td></tr>
+            <tr><td data-label="단지">중화역 라온프라이빗 센트로 <small>(서울 중랑)</small></td><td data-label="발표일">2026.11.25</td><td data-label="가점"><b>44~66점</b><br><small>59㎡ 66점 · 84㎡ 54점</small></td></tr>
+            <tr><td data-label="단지">해링턴 플레이스 문래 <small>(서울 영등포)</small></td><td data-label="발표일">2026.12.02</td><td data-label="가점"><b>48~56점</b></td></tr>
+            <tr><td data-label="단지">경희궁 에피트 <small>(서울 종로)</small></td><td data-label="발표일">2026.12.04</td><td data-label="가점"><b>49~64점</b><br><small>39·59㎡ 64점 · 84A 49점</small></td></tr>
           </tbody>
         </table>
       </div>
