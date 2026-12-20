@@ -113,6 +113,8 @@ POST_CALC_LINKS = {
     "skhynix-buyback-end-week": [("/calculator.html#stock", "주식 수익률 계산기")],
     "samsung-texas-133b-semi-rally": [("/calculator.html#stock", "주식 수익률 계산기")],
     "micron-record-q2-guide": [("/calculator.html#stock", "주식 수익률 계산기"), ("/calculator.html#dividend", "배당금 세후 계산기")],
+    "2027-january-rule-changes": [("/calculator.html#cartax", "1월 자동차세 연납 계산기"), ("/calculator.html#yearend", "연말정산 카드공제 계산기")],
+    "2027-tax-free-accounts-3": [("/calculator.html#compound", "적립식 복리 계산기"), ("/calculator.html#dividend", "배당금 세후 계산기")],
 }
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^\s)]+)\)")
