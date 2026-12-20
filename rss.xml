@@ -4,7 +4,15 @@
   <link>https://heykyumam-sketch.github.io/</link>
   <description>증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 20 Dec 2026 20:42:16 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 08:06:16 +0900</lastBuildDate>
+    <item>
+      <title>시민안전보험 조회·청구 총정리, 신청 없이 자동 가입…사고 3년 안에 직접 청구합니다</title>
+      <link>https://heykyumam-sketch.github.io/posts/citizen-safety-insurance-claim.html</link>
+      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/citizen-safety-insurance-claim.html</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0900</pubDate>
+      <category>지원금·환급</category>
+      <description>지자체가 보험료를 전액 내는 시민안전보험에 그 지역에 주민등록을 둔 사람은 신청 없이 자동으로 가입됩니다. 보험료는 0원이지만 보험금은 자동으로 나오지 않습니다. 사고 당시 주민등록 주소지의 광역·기초 지자체가 계약한 보험사나 공제회에 직접 청구해야 하고, 사고일 등부터 3년 이내면 보험 기간이 끝났어도 받을 수 있습니다. 서울시 2026년 계약은 화재·폭발·붕괴 사망·후유장해 2,500만 원, 대중교통 사고 2,000만 원, 스쿨존 교통사고 치료비 1,000만 원 한도이고, 은평구 구민안전보험은 한랭·온열질환 진단비와 상해진단위로금을 각 10만 원 줍니다. 내 지역 보장은 행정안전부 재난보험24에서 연도와 시·군·구를 골라 조회합니다. 2026년 12월 21일 기준입니다.</description>
+    </item>
     <item>
       <title>이번 주 공모주 청약은 없고 상장만 4곳, 첫날 유통 물량은 27~39%입니다</title>
       <link>https://heykyumam-sketch.github.io/posts/ipo-dec-fourth-week-listings.html</link>
@@ -156,13 +164,5 @@
       <pubDate>Tue, 15 Dec 2026 08:00:00 +0900</pubDate>
       <category>할인·이벤트</category>
       <description>12월 15일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. 벨크로로 창틀에 붙이는 지퍼형 단열 버블 커튼이 폭 80cm·높이 90cm 기준 5,538원이고, 평점 4.6에 리뷰 90개(별 5개 70, 별 4개 9, 별 3개 8, 별 2개 2, 별 1개 1)입니다. 폭 80~200cm, 높이 80~220cm를 5cm 단위로 골라 값이 5,538원에서 19,214원까지 갈리고, 무료배송에 도착은 12월 20~28일입니다.</description>
-    </item>
-    <item>
-      <title>SK하이닉스 20조 자사주 매입, 이르면 15일 끝납니다</title>
-      <link>https://heykyumam-sketch.github.io/posts/skhynix-buyback-end-week.html</link>
-      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/skhynix-buyback-end-week.html</guid>
-      <pubDate>Mon, 14 Dec 2026 08:00:00 +0900</pubDate>
-      <category>증시</category>
-      <description>금요일 5.36% 빠진 코스피는 오늘 아침 미국 반도체 반등을 받아 오름세로 출발할 가능성이 큽니다. 다만 이번 주에는 지수를 받쳐 온 SK하이닉스 자사주 매입(약 20조 원)이 이르면 15일 끝나고, 오라클과 마이크론 실적이 줄줄이 기다립니다.</description>
     </item>
 </channel></rss>
