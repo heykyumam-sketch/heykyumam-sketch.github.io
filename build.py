@@ -439,6 +439,7 @@ def shell(title, description, inner, canonical, active="", extra_head="", body_c
 <meta name="google-site-verification" content="ip-CpsrQwvfGQnY3Zb2mhHhca0gN0wm1s6WBwv_kbqA" />
 <meta name="google-site-verification" content="g-2Qkk8rpukan2fqZJxBTcLqRxURufSyByqKgUkWTyM" />
 <meta name="naver-site-verification" content="6e72f4d5dd7e429c594a4f5d1f7830b89e046c51" />
+<meta name="naver-site-verification" content="4ff050ea7178a731ca97ad2a50ce0d4e3f3cce98" />
 <title>{html.escape(full_title)}</title>
 <meta name="description" content="{html.escape(description)}">
 <link rel="canonical" href="{canonical}">
