@@ -4,7 +4,15 @@
   <link>https://heykyumam-sketch.github.io/</link>
   <description>증시·반도체, 지원금·환급, 공모주, 할인·이벤트를 매일 짧게 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Tue, 22 Dec 2026 18:15:32 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 08:09:36 +0900</lastBuildDate>
+    <item>
+      <title>코스피 5,173으로 2.21% 급락, 외국인 13거래일 연속 매도…오늘 밤 10시 30분 미국 11월 PCE가 방향 가릅니다</title>
+      <link>https://heykyumam-sketch.github.io/posts/kospi-5173-pce-dec23.html</link>
+      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/kospi-5173-pce-dec23.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 +0900</pubDate>
+      <category>증시</category>
+      <description>2026년 12월 22일 코스피는 전 거래일보다 116.93포인트(2.21%) 내린 5,173.41에 마감했습니다. 외국인은 1조 1,357억 원을 순매도하며 13거래일 연속 팔았고, 개인이 1조 44억 원을 받아냈습니다. 삼성전자는 3.61% 내린 178,900원, SK하이닉스는 5.21% 내린 1,182,000원입니다. 간밤 뉴욕에서는 필라델피아 반도체지수가 4.57% 급락하고 엔비디아가 4.60% 내렸습니다. S&amp;P가 엔비디아 신용등급을 AA에서 AA-로 낮춘 데다 중국의 반격 예고와 중동 불안까지 겹쳤습니다. 오늘(12월 23일) 밤 10시 30분(KST) 미국 11월 개인소비지출(PCE) 물가지수가 나옵니다. 2026-12-23 08:00 KST 기준입니다.</description>
+    </item>
     <item>
       <title>미 하원 반도체 수출통제법 331대 0 통과, 삼성전자·SK하이닉스 중국 공장은 예외입니다</title>
       <link>https://heykyumam-sketch.github.io/posts/us-chip-export-control-house-passed.html</link>
@@ -156,13 +164,5 @@
       <pubDate>Thu, 17 Dec 2026 08:00:00 +0900</pubDate>
       <category>할인·이벤트</category>
       <description>12월 17일 알리익스프레스 상품 페이지에서 직접 확인한 값입니다. 30×60cm 전기 온열 패드는 12,422원(원가 13,785원), 평점 4.7에 리뷰 1,893개(별 1점 37개), 판매 1만 개 이상입니다. 9단계 온도와 최대 2시간 타이머, 소비전력 75W, 무료 배송에 12월 22~28일 도착합니다.</description>
-    </item>
-    <item>
-      <title>소상공인 25만 원 바우처, 18일 마감이 31일로 밀렸습니다</title>
-      <link>https://heykyumam-sketch.github.io/posts/smallbiz-voucher-dec31-extension.html</link>
-      <guid isPermaLink="true">https://heykyumam-sketch.github.io/posts/smallbiz-voucher-dec31-extension.html</guid>
-      <pubDate>Wed, 16 Dec 2026 08:00:00 +0900</pubDate>
-      <category>지원금·환급</category>
-      <description>중소벤처기업부가 소상공인 경영안정 바우처 접수 마감을 12월 18일에서 12월 31일 오후 6시로 늦췄습니다. 사용기한도 2027년 2월 26일까지로 늘었습니다. 2025년 연매출이 1억 400만 원 미만인 사업체에 25만 원이 나가고, 전기·가스·수도요금과 4대 보험료, 차량 연료비에 쓸 수 있습니다.</description>
     </item>
 </channel></rss>
