@@ -14,6 +14,25 @@
     "KC인증",
     "해외직구"
   ],
+  "deal": {
+    "image": "/assets/posts/ali-winter-2-picks/handwarmer-morancano.jpg",
+    "image_alt": "모란카노 듀얼 마그네틱 충전식 손난로 6000mAh를 손에 쥐고 있는 모습",
+    "w": 800,
+    "h": 800,
+    "discount": null,
+    "price": "14,256원",
+    "was": null,
+    "pricenote": "모란카노 충전식 손난로 6000mAh · 12월 8~10일 도착",
+    "hook": "겨울용품 두 개, 합계 18,656원. 손난로 14,256원, 앞유리 눈덮이 4,400원.",
+    "benefits": [
+      "모란카노 손난로 6000mAh 14,256원 · KC 인증 XU101030-23020D",
+      "자석식 앞유리 눈덮이 커버 4,400원 · 자석 9개",
+      "세단 145×110cm · 해외 발송 12월 13~19일 도착"
+    ],
+    "cta_url": "https://s.click.aliexpress.com/e/_c3xpazpx",
+    "cta_label": "알리에서 손난로 14,256원에 보기",
+    "cta_note": "12월 7일 확인 가격 · 한국 발송(12월 8~10일 도착) · 무료 배송"
+  },
   "blocks": [
     {
       "type": "note",

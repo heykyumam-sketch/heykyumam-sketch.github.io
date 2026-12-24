@@ -14,6 +14,25 @@
     "차박 준비물",
     "해외직구"
   ],
+  "deal": {
+    "image": "/assets/posts/ali-car-seat-heater/main.jpg",
+    "image_alt": "검은색 퀼팅 무늬의 12V 차량용 온열 시트 커버와 전원 플러그, 판매 페이지에 적힌 규격",
+    "w": 800,
+    "h": 800,
+    "discount": "52% 할인",
+    "price": "11,850원",
+    "was": "24,684원",
+    "pricenote": "1PCS Front Left · 무료 배송 · 12월 17~23일 도착",
+    "hook": "시동 걸고 10분, 발은 따뜻한데 등은 얼음이었습니다. 12V 시트 커버로 바꿨습니다.",
+    "benefits": [
+      "12V 온열 시트 커버 1PCS 11,850원 · 2PCS 16,450원",
+      "평점 4.9 · 리뷰 243개 · 별 1·2점 0개",
+      "무료 배송 · 12월 17~23일 도착"
+    ],
+    "cta_url": "https://s.click.aliexpress.com/e/_c4eKUcyV",
+    "cta_label": "알리에서 1PCS 11,850원에 보기",
+    "cta_note": "12월 12일 확인 가격 · 무료 배송 · 12월 17~23일 도착"
+  },
   "blocks": [
     {
       "type": "note",

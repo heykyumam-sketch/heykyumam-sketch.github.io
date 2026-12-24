@@ -14,6 +14,25 @@
     "초음파 가습기",
     "해외직구"
   ],
+  "deal": {
+    "image": "/assets/posts/ali-4l-humidifier/main.jpg",
+    "image_alt": "4리터 물통과 분사량 조절 다이얼이 달린 흰색 원통형 초음파 가습기",
+    "w": 800,
+    "h": 800,
+    "discount": null,
+    "price": "22,400원",
+    "was": null,
+    "pricenote": "4L 초음파 가습기 · 국내 발송 · 무료배송",
+    "hook": "보일러 켜고 자면 목이 칼칼. 4L 가습기 22,400원, 국내 발송이라 이틀이면 도착합니다.",
+    "benefits": [
+      "4L 초음파 가습기 22,400원 · 평점 4.8 · 리뷰 439개",
+      "국내에서 발송해 12월 11~13일 도착 · 무료배송",
+      "전파적합성 평가 R-R-YII-YINHU-23-01 · 220V용"
+    ],
+    "cta_url": "https://s.click.aliexpress.com/e/_c3x2X817",
+    "cta_label": "알리에서 4L 가습기 22,400원에 보기",
+    "cta_note": "12월 10일 확인 가격 · 국내 발송 12월 11~13일 도착 · 무료배송"
+  },
   "blocks": [
     {
       "type": "note",

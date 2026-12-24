@@ -475,9 +475,54 @@ def shell(title, description, inner, canonical, active="", extra_head="", body_c
 # --------------------------------------------------------------------------- #
 # 리스트
 # --------------------------------------------------------------------------- #
+def is_deal_post(post):
+    """알리 어필리에이트 글(deal 메타데이터가 있는 ali-* 글)인지 판별합니다."""
+    return bool(post.get("deal")) and str(post.get("slug", "")).startswith("ali-")
+
+
+def deal_item(post, cat, search):
+    """메인·카테고리 목록의 알리 핫딜 카드: 상품 사진 썸네일 + 할인율·가격 배지 + 구매 버튼."""
+    deal = post["deal"]
+    extra = " ".join([deal.get("price", ""), deal.get("discount") or "", deal.get("hook", "")])
+    search = (search + " " + extra).lower()
+    off = (
+        '<span class="deal-off-badge">%s</span>' % html.escape(deal["discount"])
+        if deal.get("discount") else ""
+    )
+    badges = []
+    if deal.get("discount"):
+        badges.append('<span class="deal-badge deal-badge-off">%s</span>' % html.escape(deal["discount"]))
+    if deal.get("price"):
+        badges.append('<span class="deal-badge deal-badge-price">%s</span>' % html.escape(deal["price"]))
+    if deal.get("was"):
+        badges.append('<s class="deal-was">%s</s>' % html.escape(deal["was"]))
+    slug = post["slug"]
+    title_attr = html.escape(post["title"], quote=True)
+    return f"""<article class="item item-deal" data-post data-cat="{post['category']}" data-search="{html.escape(search, quote=True)}">
+  <div class="deal-card">
+    <a class="deal-thumb" href="/posts/{slug}.html" aria-label="{title_attr} 글 보기">
+      <img src="{html.escape(deal['image'], quote=True)}" alt="{html.escape(deal.get('image_alt', ''), quote=True)}" width="{int(deal.get('w', 800))}" height="{int(deal.get('h', 800))}" loading="lazy" decoding="async">
+      {off}
+    </a>
+    <div class="deal-card-body">
+      <div class="item-meta"><span class="cat" style="color:{cat['color']}">{cat['name']}</span><time datetime="{post['date']}">{kdate(post['date'])}</time><span class="deal-ad">AD · 알리익스프레스</span></div>
+      <a class="deal-title" href="/posts/{slug}.html"><h3>{html.escape(post['title'])}</h3></a>
+      <p class="deal-card-price">{''.join(badges)}</p>
+      <p class="deal-card-hook">{html.escape(deal.get('hook', post['summary']))}</p>
+      <div class="deal-card-actions">
+        <a class="deal-buy" href="{html.escape(deal['cta_url'], quote=True)}" target="_blank" rel="noopener noreferrer nofollow sponsored">{html.escape(deal.get('cta_label', '알리익스프레스에서 보기'))} →</a>
+        <a class="deal-more" href="/posts/{slug}.html">리뷰·단점 보기</a>
+      </div>
+    </div>
+  </div>
+</article>"""
+
+
 def item(post):
     cat = CATEGORIES[post["category"]]
     search = " ".join([post["title"], post["summary"], cat["name"]] + post.get("tags", [])).lower()
+    if is_deal_post(post):
+        return deal_item(post, cat, search)
     return f"""<article class="item" data-post data-cat="{post['category']}" data-search="{html.escape(search, quote=True)}">
   <a href="/posts/{post['slug']}.html">
     <div class="item-meta"><span class="cat" style="color:{cat['color']}">{cat['name']}</span><time datetime="{post['date']}">{kdate(post['date'])}</time></div>
@@ -617,9 +662,66 @@ def related_posts(post, posts, limit=3):
     return (same + rest)[:limit]
 
 
+def render_deal_hero(post, deal, disclosure):
+    """알리 글 첫 화면: 후킹 한 줄 → 상품 사진 → 핵심 장점 3가지 → 구매 버튼(CTA) → 제휴 안내."""
+    off = (
+        '<span class="deal-off">%s</span>' % html.escape(deal["discount"])
+        if deal.get("discount") else ""
+    )
+    was = ('<s class="deal-was">%s</s>' % html.escape(deal["was"])) if deal.get("was") else ""
+    badge = (
+        '<span class="deal-off-badge">%s</span>' % html.escape(deal["discount"])
+        if deal.get("discount") else ""
+    )
+    pricenote = (
+        '<p class="deal-hero-pricenote">%s</p>' % html.escape(deal["pricenote"])
+        if deal.get("pricenote") else ""
+    )
+    benefits = "".join(
+        "<li>%s</li>" % html.escape(b) for b in deal.get("benefits", [])[:3]
+    )
+    foot = (
+        '<p class="deal-cta-foot">%s</p>' % html.escape(deal["cta_note"])
+        if deal.get("cta_note") else ""
+    )
+    disc = (
+        '<p class="deal-disclosure"><strong>제휴 안내</strong> · %s</p>' % html.escape(disclosure)
+        if disclosure else ""
+    )
+    return f"""<p class="deal-hook">{html.escape(deal.get("hook", ""))}</p>
+      <div class="deal-hero">
+        <div class="deal-hero-media">
+          <img src="{html.escape(deal['image'], quote=True)}" alt="{html.escape(deal.get('image_alt', ''), quote=True)}" width="{int(deal.get('w', 800))}" height="{int(deal.get('h', 800))}" fetchpriority="high" decoding="async">
+          {badge}
+        </div>
+        <div class="deal-hero-main">
+          <p class="deal-hero-price">{off}<strong class="deal-now">{html.escape(deal.get('price', ''))}</strong>{was}</p>
+          {pricenote}
+          <ul class="deal-benefits">{benefits}</ul>
+        </div>
+        <div class="deal-hero-cta">
+          <a class="deal-cta-btn" href="{html.escape(deal['cta_url'], quote=True)}" target="_blank" rel="noopener noreferrer nofollow sponsored">{html.escape(deal.get('cta_label', '알리익스프레스에서 보기'))} →</a>
+          {foot}
+          {disc}
+        </div>
+      </div>"""
+
+
 def build_post(post, posts):
     cat = CATEGORIES[post["category"]]
-    body = render_blocks(post["blocks"])
+    deal = post.get("deal") if is_deal_post(post) else None
+    body_blocks = post["blocks"]
+    hero = ""
+    if deal:
+        body_blocks = []
+        disclosure = ""
+        for b in post["blocks"]:
+            if b.get("type") == "note" and "제휴" in b.get("label", "") and not disclosure:
+                disclosure = b.get("text", "")
+                continue
+            body_blocks.append(b)
+        hero = render_deal_hero(post, deal, disclosure)
+    body = render_blocks(body_blocks)
 
     sources = ""
     if post.get("sources"):
@@ -683,10 +785,10 @@ def build_post(post, posts):
 
     inner = f"""<article class="post">
   <div class="wrap post-wrap">
-    <header class="post-head">
-      <p class="post-kicker">{cat['name']}</p>
+    <header class="post-head{' post-head-deal' if deal else ''}">
+      <p class="post-kicker">{cat['name']}{' · 알리익스프레스' if deal else ''}</p>
       <h1>{html.escape(post['title'])}</h1>
-      <p class="post-summary">{html.escape(post['summary'])}</p>
+      {hero if deal else '<p class="post-summary">%s</p>' % html.escape(post['summary'])}
       <div class="post-meta">
         <time datetime="{post['date']}">{human_date(post['date'])}</time>
         {updated}
@@ -1024,7 +1126,8 @@ def load_posts():
         data = json.loads(path.read_text(encoding="utf-8"))
         data["reading"] = max(2, round(len(blocks_text(data["blocks"], prose_only=True)) / 550))
         posts.append(data)
-    posts.sort(key=lambda d: (d["date"], d.get("updated", d["date"]), d["slug"]), reverse=True)
+    # 정렬은 발행일·슬러그 기준. 수정일(updated)은 표시와 sitemap lastmod 에만 쓰고 순서는 바꾸지 않는다.
+    posts.sort(key=lambda d: (d["date"], d["slug"]), reverse=True)
     return posts
 
 

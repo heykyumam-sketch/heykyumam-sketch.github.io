@@ -14,6 +14,25 @@
     "겨울 강아지 방석",
     "해외직구"
   ],
+  "deal": {
+    "image": "/assets/posts/ali-round-dog-bed/main.jpg",
+    "image_alt": "회색 플러시 소재의 라운드형 반려동물 침대와 그 안에 누운 강아지",
+    "w": 800,
+    "h": 800,
+    "discount": null,
+    "price": "11,808원",
+    "was": null,
+    "pricenote": "70cm 라운드 플러시 강아지 침대 · 12월 16~22일 도착",
+    "hook": "크게 사면 안 됩니다. 5kg 강아지에 70cm를 고른 이유가 있습니다.",
+    "benefits": [
+      "라운드 플러시 강아지 침대 40cm 6,423원 / 70cm 11,808원",
+      "평점 4.7 · 리뷰 363개 · 70cm 무료배송",
+      "리뷰에 가장 많이 붙은 말은 '너무 작음' 15개"
+    ],
+    "cta_url": "https://s.click.aliexpress.com/e/_c3dF2OhT",
+    "cta_label": "알리에서 70cm 11,808원에 보기",
+    "cta_note": "12월 11일 확인 가격 · 12월 16~22일 도착 · 70cm 무료배송"
+  },
   "blocks": [
     {
       "type": "note",

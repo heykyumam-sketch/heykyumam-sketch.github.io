@@ -15,6 +15,25 @@
     "USB-C허브",
     "해외직구"
   ],
+  "deal": {
+    "image": "/assets/posts/ali-under-30k-3picks/toocki-67w-gan.jpg",
+    "image_alt": "토크이 67W GaN 충전기 블랙·화이트 제품과 USB-A·USB-C 포트, 전력 표시 화면",
+    "w": 800,
+    "h": 800,
+    "discount": "58% 할인",
+    "price": "15,324원",
+    "was": "36,828원",
+    "pricenote": "토크이 67W GaN 충전기 · KR 플러그 · 무료 배송",
+    "hook": "1~3만 원대 인기 3종, 합계 26,124원. 충전기·차량 거치대·USB-C 허브를 한 번에 정리했습니다.",
+    "benefits": [
+      "토크이 67W GaN 충전기 15,324원 · KC 인증 HU101170-24015",
+      "TOPK 마그네틱 차량 거치대 6,740원 · 평점 4.9",
+      "USB-C 7 in 1 허브 4,060원부터 · 셋 다 평점 4.9·판매 1만 개 이상"
+    ],
+    "cta_url": "https://s.click.aliexpress.com/e/_c3gGGrTB",
+    "cta_label": "알리에서 토크이 충전기 15,324원에 보기",
+    "cta_note": "12월 7일 확인 가격 · KR 플러그 · 무료 배송 · KC 인증 HU101170-24015"
+  },
   "blocks": [
     {
       "type": "note",
@@ -82,7 +101,7 @@
       "type": "cta",
       "text": "토크이 67W GaN 충전기 · 15,324원 (KR 플러그 선택)",
       "label": "알리익스프레스에서 보기",
-      "url": "https://s.click.aliexpress.com/_c3gGGrTB",
+      "url": "https://s.click.aliexpress.com/e/_c3gGGrTB",
       "note": "12월 7일 확인 가격 · 무료 배송 · KC 인증 HU101170-24015 · 이 링크로 구매하면 일정액의 수수료를 받을 수 있습니다"
     },
     {

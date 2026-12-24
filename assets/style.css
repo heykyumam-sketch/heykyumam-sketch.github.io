@@ -545,3 +545,143 @@ body{background:#fbfcfb}
 .chip{padding:8px 2px}
 .search input{width:170px;padding:9px 12px;border:1px solid var(--line-2);border-radius:999px;background:#fff}
 @media(max-width:700px){.tools-hub{margin:0 0 14px;border-radius:0}.item a{padding:17px}.item h3{font-size:18px}.item:first-child h3{font-size:20px}.today-cta a{flex:1;justify-content:center;padding:12px 8px;font-size:14px}.search{margin-left:0;width:100%}.search input{width:100%}}
+
+/* 2026-12-25 알리 어필리에이트 개편: 목록 핫딜 카드 + 글 첫 화면 히어로 */
+.item-deal a { padding: 0; }
+.item-deal .deal-card {
+  display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px;
+  padding: 18px; align-items: start;
+}
+.item-deal .deal-thumb {
+  position: relative; display: block; width: 148px; height: 148px;
+  border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--soft);
+}
+.item-deal .deal-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.item-deal .deal-off-badge {
+  position: absolute; left: 0; top: 0; padding: 3px 8px 4px;
+  background: #e11d48; color: #fff; font-size: 12.5px; font-weight: 800;
+  border-radius: 0 0 10px 0; letter-spacing: -0.01em;
+}
+.item-deal .deal-card-body { min-width: 0; }
+.item-deal .item-meta {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--faint); margin: 0 0 4px;
+}
+.item-deal .cat { font-weight: 700; }
+.item-deal .deal-ad {
+  margin-left: auto; padding: 1px 7px; border-radius: 999px;
+  background: #fff4e0; border: 1px solid #f3dcae; color: #b45309;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0;
+}
+.item-deal .deal-title { display: block; }
+.item-deal h3, .item-deal:first-child h3 {
+  margin: 0; font-size: 18px; line-height: 1.42; font-weight: 800;
+  letter-spacing: -0.03em; color: var(--ink);
+}
+.item-deal .deal-title:hover h3 { color: #c2410c; }
+.item-deal p.deal-card-price {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px;
+  margin: 7px 0 0; overflow: visible; -webkit-line-clamp: unset; font-size: 14px;
+  line-height: 1.4; color: var(--ink);
+}
+.item-deal .deal-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 7px;
+  font-size: 13.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em;
+}
+.item-deal .deal-badge-off { background: #e11d48; color: #fff; }
+.item-deal .deal-badge-price { background: #17181c; color: #fff; font-size: 15px; }
+.item-deal .deal-was { color: var(--faint); font-size: 12.5px; }
+.item-deal .deal-card-hook {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2);
+}
+.item-deal .deal-card-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 11px;
+}
+.item-deal .deal-buy {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 10px 16px; border-radius: 10px; background: linear-gradient(135deg, #ff6a00, #e8491d);
+  color: #fff !important; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.35; box-shadow: 0 3px 10px rgba(232, 73, 29, .28); transition: filter .15s ease;
+}
+.item-deal .deal-buy:hover { filter: brightness(1.06); color: #fff !important; }
+.item-deal .deal-more { font-size: 12.5px; color: var(--sub); text-decoration: underline; text-underline-offset: 2px; }
+.item-deal .deal-more:hover { color: var(--ink); }
+
+/* 알리 글 첫 화면 */
+.post-head-deal h1 { margin-bottom: 12px; }
+.deal-hook {
+  margin: 0 0 14px; font-size: 19px; line-height: 1.5; font-weight: 800;
+  letter-spacing: -0.03em; color: var(--ink);
+}
+.deal-hero {
+  display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 14px 18px;
+  padding: 16px; border: 1px solid var(--line-2); border-radius: 18px;
+  background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%);
+  box-shadow: 0 6px 20px rgba(23, 24, 28, .06);
+}
+.deal-hero-media {
+  position: relative; align-self: start; width: 100%; aspect-ratio: 1 / 1;
+  border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff;
+}
+.deal-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.deal-hero-media .deal-off-badge {
+  position: absolute; left: 0; top: 0; padding: 4px 10px 5px;
+  background: #e11d48; color: #fff; font-size: 14px; font-weight: 800;
+  border-radius: 0 0 12px 0; letter-spacing: -0.01em;
+}
+.deal-hero-main { min-width: 0; }
+.deal-hero-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; }
+.deal-hero-price .deal-off {
+  display: inline-block; padding: 1px 8px; border-radius: 7px;
+  background: #e11d48; color: #fff; font-size: 14px; font-weight: 800;
+}
+.deal-hero-price .deal-now {
+  font-size: 29px; line-height: 1.2; font-weight: 900; letter-spacing: -0.04em; color: var(--ink);
+}
+.deal-hero-price .deal-was { color: var(--faint); font-size: 13px; }
+.deal-hero-pricenote { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: var(--sub); }
+.deal-benefits { list-style: none; margin: 11px 0 0; padding: 0; display: grid; gap: 6px; }
+.deal-benefits li {
+  position: relative; padding-left: 21px; font-size: 14px; line-height: 1.5;
+  color: var(--ink-2); font-weight: 600; letter-spacing: -0.01em;
+}
+.deal-benefits li::before {
+  content: "✓"; position: absolute; left: 0; top: 0; color: #e8491d; font-weight: 900;
+}
+.deal-hero-cta { grid-column: 1 / -1; }
+.deal-cta-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+  padding: 15px 18px; border-radius: 13px; background: linear-gradient(135deg, #ff6a00, #e8491d);
+  color: #fff !important; font-size: 17.5px; font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.35; text-align: center; box-shadow: 0 5px 16px rgba(232, 73, 29, .32);
+  transition: filter .15s ease, transform .15s ease;
+}
+.deal-cta-btn:hover { filter: brightness(1.06); transform: translateY(-1px); color: #fff !important; }
+.deal-cta-foot { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+.deal-disclosure { margin: 6px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--faint); }
+.deal-disclosure strong { color: var(--sub); font-weight: 700; }
+
+@media (max-width: 640px) {
+  .item-deal .deal-card { grid-template-columns: 106px minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .item-deal .deal-thumb { width: 106px; height: 106px; border-radius: 12px; }
+  .item-deal h3, .item-deal:first-child h3 { font-size: 15.5px; line-height: 1.42; }
+  .item-deal p.deal-card-price { margin-top: 5px; }
+  .item-deal .deal-badge { font-size: 12.5px; padding: 1px 7px; }
+  .item-deal .deal-badge-price { font-size: 14px; }
+  .item-deal .deal-card-hook { margin-top: 6px; font-size: 12.5px; line-height: 1.5; -webkit-line-clamp: 2; }
+  .item-deal .deal-card-actions { margin-top: 8px; }
+  .item-deal .deal-buy { width: 100%; padding: 9px 10px; font-size: 13.5px; }
+  .item-deal .deal-more { font-size: 12px; }
+  .deal-hook { font-size: 17px; margin-bottom: 12px; }
+  .deal-hero { grid-template-columns: 112px minmax(0, 1fr); gap: 10px 12px; padding: 12px; border-radius: 16px; }
+  .deal-hero-media .deal-off-badge { font-size: 12px; padding: 3px 7px 4px; }
+  .deal-hero-price .deal-now { font-size: 22px; }
+  .deal-hero-price .deal-off { font-size: 12px; padding: 1px 6px; }
+  .deal-hero-pricenote { font-size: 11.5px; }
+  .deal-benefits { margin-top: 7px; gap: 4px; }
+  .deal-benefits li { font-size: 12px; line-height: 1.45; padding-left: 16px; }
+  .deal-cta-btn { padding: 14px 10px; font-size: 16px; }
+  .deal-cta-foot { font-size: 11.5px; }
+  .deal-disclosure { font-size: 11px; }
+}
