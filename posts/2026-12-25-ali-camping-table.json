@@ -77,7 +77,15 @@
         "width": 800,
         "height": 800
       }
-    ]
+    ],
+    "video": {
+      "src": "/assets/posts/ali-camping-table/short.mp4",
+      "poster": "/assets/posts/ali-camping-table/short-cover.jpg",
+      "w": 1080,
+      "h": 1920,
+      "duration": 13,
+      "caption": "13초 영상으로 먼저 보기 · WESTTUNE 미니 캠핑 테이블"
+    }
   },
   "blocks": [
     {

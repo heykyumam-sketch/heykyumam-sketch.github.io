@@ -617,6 +617,19 @@ body{background:#fbfcfb}
   font-size: 12px; line-height: 1.55; letter-spacing: -0.01em;
 }
 .deal-disclosure-top span { color: var(--faint); }
+/* 승인된 짧은 미리보기 영상 (세로형, 공정위 고지 바로 아래) */
+.deal-video {
+  margin: 0 auto 14px; display: flex; flex-direction: column; align-items: center;
+}
+.deal-video video {
+  display: block; width: auto; max-width: min(360px, 100%); max-height: min(560px, 62vh);
+  border-radius: 16px; background: #000;
+  box-shadow: 0 10px 26px rgba(23, 24, 28, .16);
+}
+.deal-video figcaption {
+  margin-top: 7px; font-size: 12px; line-height: 1.5; color: var(--faint);
+  letter-spacing: -0.01em; text-align: center;
+}
 .deal-shop {
   display: grid; grid-template-columns: 272px minmax(0, 1fr);
   border: 1px solid var(--line-2); border-radius: 20px; background: #fff;

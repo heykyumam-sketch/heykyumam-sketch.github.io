@@ -779,8 +779,21 @@ def deal_shop_card(item, main=True):
 </div>"""
 
 
+def deal_video_html(post, deal):
+    """승인된 짧은 미리보기 영상이 있으면 공정위 고지 바로 아래에 세로형 플레이어로 배치합니다."""
+    v = deal.get("video")
+    if not v:
+        return ""
+    cap = v.get("caption") or "짧은 영상으로 먼저 보기"
+    label = html.escape((deal.get("product") or post["title"]) + " 미리보기 영상", quote=True)
+    return f"""<figure class="deal-video">
+  <video src="{html.escape(v['src'], quote=True)}" poster="{html.escape(v.get('poster', ''), quote=True)}" width="{int(v.get('w', 1080))}" height="{int(v.get('h', 1920))}" autoplay muted loop playsinline controls preload="metadata" aria-label="{label}"></video>
+  <figcaption>{html.escape(cap)}</figcaption>
+</figure>"""
+
+
 def render_deal_hero(post, deal):
-    """알리 글 첫 화면(초압축 쇼핑 카드): 공정위 수수료 안내 1줄 → 실제 상품 사진 → 1줄 가격 비교 훅 → 실사용 포인트 2~3줄 → 큰 구매 버튼 → 해시태그."""
+    """알리 글 첫 화면(초압축 쇼핑 카드): 공정위 수수료 안내 1줄 → (영상) → 실제 상품 사진 → 1줄 가격 비교 훅 → 실사용 포인트 2~3줄 → 큰 구매 버튼 → 해시태그."""
     cards = [deal_shop_card(deal, main=True)]
     for item in deal.get("more", []):
         cards.append(deal_shop_card(item, main=False))
@@ -788,7 +801,13 @@ def render_deal_hero(post, deal):
         '<p class="deal-disclosure-top">%s <span>가격은 %s 확인 기준</span></p>'
         % (html.escape(DEAL_DISCLOSURE), html.escape(checked_label(post)))
     )
-    return disclosure + "\n" + "\n".join(cards) + "\n" + deal_tags_html(deal)
+    video = deal_video_html(post, deal)
+    parts = [disclosure]
+    if video:
+        parts.append(video)
+    parts.append("\n".join(cards))
+    parts.append(deal_tags_html(deal))
+    return "\n".join(p for p in parts if p)
 
 
 def build_post(post, posts):
@@ -858,6 +877,26 @@ def build_post(post, posts):
         ensure_ascii=False,
     )
 
+    video_ld = ""
+    if deal and deal.get("video"):
+        v = deal["video"]
+        vo = json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "VideoObject",
+                "name": deal.get("product") or post["title"],
+                "description": plain(deal.get("price_hook", "")) or post["summary"][:120],
+                "thumbnailUrl": SITE_URL + v.get("poster", ""),
+                "uploadDate": post["date"] + "T18:00:00+09:00",
+                "contentUrl": SITE_URL + v["src"],
+                "duration": "PT%dS" % int(v.get("duration", 13)),
+                "width": int(v.get("w", 1080)),
+                "height": int(v.get("h", 1920)),
+            },
+            ensure_ascii=False,
+        )
+        video_ld = '<script type="application/ld+json">%s</script>\n' % vo
+
     calc_links = POST_CALC_LINKS.get(post["slug"], [])
     calc_box = ""
     if calc_links:
@@ -902,7 +941,7 @@ def build_post(post, posts):
         inner,
         f"{SITE_URL}/posts/{post['slug']}.html",
         active=f"category/{post['category']}.html",
-        extra_head=robots + '<script type="application/ld+json">%s</script>\n' % jsonld,
+        extra_head=robots + '<script type="application/ld+json">%s</script>\n' % jsonld + video_ld,
         body_class="page-post",
     )
 
