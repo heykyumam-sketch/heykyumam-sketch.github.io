@@ -55,6 +55,18 @@
     {"@type": "MusicAlbum", "name": "너에게 전해", "datePublished": "2026-07-17"},
     {"@type": "MusicAlbum", "name": "내게 돌아와 (Feat. Biim:L)", "datePublished": "2026-06-26"},
     {"@type": "MusicAlbum", "name": "날 불러 SOS", "datePublished": "2026-06-01"}
+  ],
+  "subjectOf": [
+    {
+      "@type": "VideoObject",
+      "name": "예쁜 여자만 (Feat. HISEPE studio) — Official Lyric Video",
+      "description": "Official full-length lyric video for '예쁜 여자만 (Feat. HISEPE studio)' with Korean lyrics and Chinese subtitles. Artwork: Jeong Ah.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/d6iyT0IMD0Q/maxresdefault.jpg",
+      "uploadDate": "2026-12-25T10:31:00+09:00",
+      "duration": "PT3M22S",
+      "embedUrl": "https://www.youtube.com/embed/d6iyT0IMD0Q",
+      "url": "https://www.youtube.com/watch?v=d6iyT0IMD0Q"
+    }
   ]
 }
 </script>
@@ -186,6 +198,15 @@
   .presscard .date{font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
   .presscard .go{margin-top:auto; padding-top:6px; font-size:13.5px; font-weight:600; color:var(--violet)}
   @media (max-width:600px){ .pressgrid{grid-template-columns:1fr} }
+  .videocard{display:grid; grid-template-columns:minmax(0,320px) 1fr; gap:22px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:22px; background:rgba(255,255,255,.025); text-decoration:none; transition:.18s}
+  .videocard:hover{border-color:rgba(167,139,250,.5); background:rgba(167,139,250,.08)}
+  .videocard .thumb{display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:10px; border:1px solid var(--line)}
+  .videocard .vbody{display:flex; flex-direction:column; gap:8px}
+  .videocard .src{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--amber)}
+  .videocard h3{font-size:20px; font-weight:700; letter-spacing:-.01em; line-height:1.4; margin:0}
+  .videocard .meta{font-size:13.5px; color:var(--dim)}
+  .videocard .go{margin-top:4px; font-size:13.5px; font-weight:600; color:var(--violet)}
+  @media (max-width:640px){ .videocard{grid-template-columns:1fr; gap:16px} }
   .kbadge{display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:22px; background:rgba(255,255,255,.025); margin-top:18px}
   .kbadge-media{width:320px; max-width:100%}
   .kbadge-media a{display:block; line-height:0}
@@ -221,6 +242,7 @@
         <a href="#tracks">Tracks</a>
         <a href="#about">About</a>
         <a href="#interviews">Interviews</a>
+        <a href="#videos">Videos</a>
         <a href="#press">Press</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -314,7 +336,7 @@
           <td class="no">04</td>
           <td class="tt">예쁜 여자만 (Feat. HISEPE studio)<small>“Only pretty girls” · Single</small><small class="cred">Artist: Shiny (시니) (Feat. HISEPE studio) · Lyrics: Shiny, HISEPE studio · Composed: Shiny, HISEPE studio, Puzz · Arranged: Puzz · Mixed &amp; Mastered: Dally @dally studio · Artwork: Jeong Ah</small></td>
           <td class="date">2026.08.27</td>
-          <td class="lk"><a href="https://music.apple.com/kr/album/%EC%98%88%EC%81%9C-%EC%97%AC%EC%9E%90%EB%A7%8C-feat-hisepe-studio/6805058998?i=6805058999" target="_blank" rel="noopener">Apple</a><a href="https://open.spotify.com/album/3CBtzUgjU9crSxDWynKeze" target="_blank" rel="noopener">Spotify</a><a href="https://music.bugs.co.kr/album/20835757" target="_blank" rel="noopener">Bugs</a><a href="https://music.amazon.com/albums/B0HGGZFNTN" target="_blank" rel="noopener">Amazon</a></td>
+          <td class="lk"><a href="https://www.youtube.com/watch?v=d6iyT0IMD0Q" target="_blank" rel="noopener">Lyric video</a><a href="https://music.apple.com/kr/album/%EC%98%88%EC%81%9C-%EC%97%AC%EC%9E%90%EB%A7%8C-feat-hisepe-studio/6805058998?i=6805058999" target="_blank" rel="noopener">Apple</a><a href="https://open.spotify.com/album/3CBtzUgjU9crSxDWynKeze" target="_blank" rel="noopener">Spotify</a><a href="https://music.bugs.co.kr/album/20835757" target="_blank" rel="noopener">Bugs</a><a href="https://music.amazon.com/albums/B0HGGZFNTN" target="_blank" rel="noopener">Amazon</a></td>
         </tr>
         <tr>
           <td class="no">05</td>
@@ -372,6 +394,18 @@
     <h2 class="h2">Press &amp; Interviews</h2>
     <p class="h2sub">Published features · 게재된 인터뷰와 기사</p>
     <div class="pressgrid">
+      <a class="presscard" href="https://www.musicpress.kr/news/articleView.html?idxno=2399" target="_blank" rel="noopener">
+        <span class="src">뮤직프레스 · 뮤직</span>
+        <h3>시니(Shiny), 새 싱글 [Love or pain] 발매…데뷔 반년 만에 일곱 번째 곡</h3>
+        <span class="date">2026.12.26</span>
+        <span class="go">기사 읽기 →</span>
+      </a>
+      <a class="presscard" href="https://www.artinsight.co.kr/news/view2.php?no=83924" target="_blank" rel="noopener">
+        <span class="src">아트인사이트 · 문화현장 등록</span>
+        <h3>시니(Shiny), 싱글 〈Love or pain〉 발매</h3>
+        <span class="date">2026.12.25</span>
+        <span class="go">등록 글 보기 →</span>
+      </a>
       <a class="presscard" href="https://www.ternencemusic.com/articles/shiny-love-or-pain-2026" target="_blank" rel="noopener">
         <span class="src">Ternence Music · Feature</span>
         <h3>「還愛著所以等待，還是太痛所以放不下」SHINY〈Love or pain〉唱深夜盯著手機的人，半年六張單曲七首歌</h3>
@@ -408,6 +442,22 @@
         <p class="plink"><a class="profile" href="https://www.kpopangel.com/independent-musicians/shiny" target="_blank" rel="noopener">View Shiny (시니) on KPopAngel →</a></p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="videos">
+  <div class="wrap">
+    <h2 class="h2">Official Videos</h2>
+    <p class="h2sub">Full-length official lyric video · 공식 풀곡 가사 영상</p>
+    <a class="videocard" href="https://www.youtube.com/watch?v=d6iyT0IMD0Q" target="_blank" rel="noopener">
+      <img class="thumb" src="https://i.ytimg.com/vi/d6iyT0IMD0Q/hqdefault.jpg" alt="Thumbnail for the official lyric video of 예쁜 여자만 (Feat. HISEPE studio)" width="480" height="360" loading="lazy" decoding="async">
+      <div class="vbody">
+        <span class="src">YouTube · Official Lyric Video</span>
+        <h3>예쁜 여자만 (Feat. HISEPE studio) — Official Lyric Video</h3>
+        <span class="meta">2026.12.25 · 3:22 · Full song, 1920×1080 · Korean lyrics with Chinese subtitles · Artwork: Jeong Ah</span>
+        <span class="go">Watch on YouTube →</span>
+      </div>
+    </a>
   </div>
 </section>
 
