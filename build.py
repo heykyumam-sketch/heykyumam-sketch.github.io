@@ -319,7 +319,36 @@ def render_blocks(blocks):
                     '<figcaption>%s</figcaption>' % inline(caption) if caption else "",
                 )
             )
+        elif kind == "gallery":
+            cells = []
+            for it in block.get("items", []):
+                src = html.escape(it["src"], quote=True)
+                cells.append(
+                    '<li><a href="%s" target="_blank" rel="noopener noreferrer">'
+                    '<img src="%s" alt="%s" loading="lazy" decoding="async" width="%d" height="%d">'
+                    '<span>%s</span></a></li>'
+                    % (
+                        src, src, html.escape(it.get("alt", ""), quote=True),
+                        int(it.get("width", 800)), int(it.get("height", 800)),
+                        inline(it.get("caption", "")),
+                    )
+                )
+            parts.append(
+                '<section class="deal-gallery" aria-label="실제 상품 사진 더 보기">\n'
+                '  <p class="deal-gallery-title">실제 상품 사진 더 보기 <span>사진을 누르면 크게 볼 수 있어요</span></p>\n'
+                '  <ul class="deal-gallery-grid">%s</ul>\n'
+                '</section>' % "".join(cells)
+            )
         elif kind == "cta":
+            if block.get("style") == "deal":
+                text_html = ('<p class="deal-bottom-text">%s</p>' % inline(block["text"])) if block.get("text") else ""
+                note_html = ('<p class="deal-cta-foot">%s</p>' % inline(block["note"])) if block.get("note") else ""
+                parts.append(
+                    '<div class="deal-bottom">\n  %s\n  <a class="deal-cta-btn" href="%s" target="_blank" '
+                    'rel="noopener noreferrer nofollow sponsored">%s</a>\n  %s\n</div>'
+                    % (text_html, html.escape(block["url"], quote=True), inline(block.get("label", "알리익스프레스에서 보기")) + " →", note_html)
+                )
+                continue
             text_html = (                '<p class="cta-text">%s</p>' % inline(block["text"]) if block.get("text") else ""
             )
             note_html = (
@@ -481,21 +510,31 @@ def is_deal_post(post):
 
 
 def deal_item(post, cat, search):
-    """메인·카테고리 목록의 알리 핫딜 카드: 상품 사진 썸네일 + 할인율·가격 배지 + 구매 버튼."""
+    """메인·카테고리 목록의 알리 쇼핑 카드: 실제 상품 사진 + 1줄 가격 비교 훅 + 큰 구매 버튼."""
     deal = post["deal"]
-    extra = " ".join([deal.get("price", ""), deal.get("discount") or "", deal.get("hook", "")])
+    extra = " ".join(
+        [deal.get("price", ""), deal.get("discount") or "", deal.get("product", ""), deal.get("hook", "")]
+        + [plain(deal.get("price_hook", ""))]
+        + [plain(x) for x in deal.get("points", [])]
+    )
     search = (search + " " + extra).lower()
     off = (
         '<span class="deal-off-badge">%s</span>' % html.escape(deal["discount"])
         if deal.get("discount") else ""
     )
-    badges = []
-    if deal.get("discount"):
-        badges.append('<span class="deal-badge deal-badge-off">%s</span>' % html.escape(deal["discount"]))
-    if deal.get("price"):
-        badges.append('<span class="deal-badge deal-badge-price">%s</span>' % html.escape(deal["price"]))
-    if deal.get("was"):
-        badges.append('<s class="deal-was">%s</s>' % html.escape(deal["was"]))
+    badge = (
+        '<span class="deal-badge deal-badge-off">%s</span>' % html.escape(deal["discount"])
+        if deal.get("discount") else ""
+    )
+    name = (
+        '<p class="deal-card-name">%s</p>' % html.escape(deal["product"])
+        if deal.get("product") else ""
+    )
+    hook = (
+        inline(deal["price_hook"]) if deal.get("price_hook")
+        else '<s class="deal-was">%s</s>' % html.escape(deal.get("was", ""))
+        if deal.get("was") else html.escape(deal.get("price", ""))
+    )
     slug = post["slug"]
     title_attr = html.escape(post["title"], quote=True)
     return f"""<article class="item item-deal" data-post data-cat="{post['category']}" data-search="{html.escape(search, quote=True)}">
@@ -507,11 +546,11 @@ def deal_item(post, cat, search):
     <div class="deal-card-body">
       <div class="item-meta"><span class="cat" style="color:{cat['color']}">{cat['name']}</span><time datetime="{post['date']}">{kdate(post['date'])}</time><span class="deal-ad">AD · 알리익스프레스</span></div>
       <a class="deal-title" href="/posts/{slug}.html"><h3>{html.escape(post['title'])}</h3></a>
-      <p class="deal-card-price">{''.join(badges)}</p>
-      <p class="deal-card-hook">{html.escape(deal.get('hook', post['summary']))}</p>
+      {name}
+      <p class="deal-card-price">{badge}{hook}</p>
       <div class="deal-card-actions">
         <a class="deal-buy" href="{html.escape(deal['cta_url'], quote=True)}" target="_blank" rel="noopener noreferrer nofollow sponsored">{html.escape(deal.get('cta_label', '알리익스프레스에서 보기'))} →</a>
-        <a class="deal-more" href="/posts/{slug}.html">리뷰·단점 보기</a>
+        <a class="deal-more" href="/posts/{slug}.html">상세 보기</a>
       </div>
     </div>
   </div>
@@ -662,49 +701,94 @@ def related_posts(post, posts, limit=3):
     return (same + rest)[:limit]
 
 
-def render_deal_hero(post, deal, disclosure):
-    """알리 글 첫 화면: 후킹 한 줄 → 상품 사진 → 핵심 장점 3가지 → 구매 버튼(CTA) → 제휴 안내."""
-    off = (
-        '<span class="deal-off">%s</span>' % html.escape(deal["discount"])
-        if deal.get("discount") else ""
+DEAL_DISCLOSURE = (
+    "이 글은 알리익스프레스 어필리에이트 활동의 일환으로, "
+    "구매 시 일정액의 수수료를 제공받을 수 있습니다."
+)
+
+
+def checked_label(post):
+    """확인 시점 표기: '2026년 12월 25일 18:15 KST' 형태."""
+    ca = post.get("checked_at")
+    if ca:
+        m = re.match(r"(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2}))?\s*(KST)?", ca)
+        if m:
+            y, mo, d, hm, kst = m.groups()
+            out = "%d년 %d월 %d일" % (int(y), int(mo), int(d))
+            if hm:
+                out += " " + hm
+            if kst:
+                out += " KST"
+            return out
+    d = datetime.strptime(post.get("checked") or post["date"], "%Y-%m-%d")
+    return "%d년 %d월 %d일" % (d.year, d.month, d.day)
+
+
+def deal_tags_html(deal):
+    tags = [t if str(t).startswith("#") else "#" + str(t) for t in deal.get("hashtags", [])][:4]
+    if not tags:
+        return ""
+    return '<ul class="deal-tags" aria-label="관련 해시태그">%s</ul>' % "".join(
+        "<li>%s</li>" % html.escape(t) for t in tags
     )
-    was = ('<s class="deal-was">%s</s>' % html.escape(deal["was"])) if deal.get("was") else ""
+
+
+def deal_shop_card(item, main=True):
+    """초압축 쇼핑 카드 한 장: 실제 상품 사진 → 1줄 가격 비교 훅 → 실사용 포인트 2~3줄 → 큰 구매 버튼."""
     badge = (
-        '<span class="deal-off-badge">%s</span>' % html.escape(deal["discount"])
-        if deal.get("discount") else ""
+        '<span class="deal-off-badge">%s</span>' % html.escape(item["discount"])
+        if item.get("discount") else ""
+    )
+    name = (
+        '<p class="deal-shop-name">%s</p>' % html.escape(item["product"])
+        if item.get("product") else ""
+    )
+    hook = (
+        '<p class="deal-price-hook">%s</p>' % inline(item["price_hook"])
+        if item.get("price_hook") else ""
     )
     pricenote = (
-        '<p class="deal-hero-pricenote">%s</p>' % html.escape(deal["pricenote"])
-        if deal.get("pricenote") else ""
+        '<p class="deal-pricenote">%s</p>' % html.escape(item["pricenote"])
+        if item.get("pricenote") else ""
     )
-    benefits = "".join(
-        "<li>%s</li>" % html.escape(b) for b in deal.get("benefits", [])[:3]
-    )
+    points = "".join("<li>%s</li>" % inline(p) for p in item.get("points", [])[:3])
+    points_html = '<ul class="deal-points">%s</ul>' % points if points else ""
     foot = (
-        '<p class="deal-cta-foot">%s</p>' % html.escape(deal["cta_note"])
-        if deal.get("cta_note") else ""
+        '<p class="deal-cta-foot">%s</p>' % html.escape(item["cta_note"])
+        if item.get("cta_note") else ""
     )
-    disc = (
-        '<p class="deal-disclosure"><strong>제휴 안내</strong> · %s</p>' % html.escape(disclosure)
-        if disclosure else ""
+    if main:
+        load_attr = 'fetchpriority="high" decoding="async"'
+        cls = "deal-shop"
+    else:
+        load_attr = 'loading="lazy" decoding="async"'
+        cls = "deal-shop deal-shop-sub"
+    return f"""<div class="{cls}">
+  <div class="deal-shop-media">
+    <img src="{html.escape(item['image'], quote=True)}" alt="{html.escape(item.get('image_alt', ''), quote=True)}" width="{int(item.get('w', 800))}" height="{int(item.get('h', 800))}" {load_attr}>
+    {badge}
+  </div>
+  <div class="deal-shop-body">
+    {name}
+    {hook}
+    {pricenote}
+    {points_html}
+    <a class="deal-cta-btn" href="{html.escape(item['cta_url'], quote=True)}" target="_blank" rel="noopener noreferrer nofollow sponsored">{html.escape(item.get('cta_label', '알리익스프레스에서 보기'))} →</a>
+    {foot}
+  </div>
+</div>"""
+
+
+def render_deal_hero(post, deal):
+    """알리 글 첫 화면(초압축 쇼핑 카드): 공정위 수수료 안내 1줄 → 실제 상품 사진 → 1줄 가격 비교 훅 → 실사용 포인트 2~3줄 → 큰 구매 버튼 → 해시태그."""
+    cards = [deal_shop_card(deal, main=True)]
+    for item in deal.get("more", []):
+        cards.append(deal_shop_card(item, main=False))
+    disclosure = (
+        '<p class="deal-disclosure-top">%s <span>가격은 %s 확인 기준</span></p>'
+        % (html.escape(DEAL_DISCLOSURE), html.escape(checked_label(post)))
     )
-    return f"""<p class="deal-hook">{html.escape(deal.get("hook", ""))}</p>
-      <div class="deal-hero">
-        <div class="deal-hero-media">
-          <img src="{html.escape(deal['image'], quote=True)}" alt="{html.escape(deal.get('image_alt', ''), quote=True)}" width="{int(deal.get('w', 800))}" height="{int(deal.get('h', 800))}" fetchpriority="high" decoding="async">
-          {badge}
-        </div>
-        <div class="deal-hero-main">
-          <p class="deal-hero-price">{off}<strong class="deal-now">{html.escape(deal.get('price', ''))}</strong>{was}</p>
-          {pricenote}
-          <ul class="deal-benefits">{benefits}</ul>
-        </div>
-        <div class="deal-hero-cta">
-          <a class="deal-cta-btn" href="{html.escape(deal['cta_url'], quote=True)}" target="_blank" rel="noopener noreferrer nofollow sponsored">{html.escape(deal.get('cta_label', '알리익스프레스에서 보기'))} →</a>
-          {foot}
-          {disc}
-        </div>
-      </div>"""
+    return disclosure + "\n" + "\n".join(cards) + "\n" + deal_tags_html(deal)
 
 
 def build_post(post, posts):
@@ -713,14 +797,11 @@ def build_post(post, posts):
     body_blocks = post["blocks"]
     hero = ""
     if deal:
-        body_blocks = []
-        disclosure = ""
-        for b in post["blocks"]:
-            if b.get("type") == "note" and "제휴" in b.get("label", "") and not disclosure:
-                disclosure = b.get("text", "")
-                continue
-            body_blocks.append(b)
-        hero = render_deal_hero(post, deal, disclosure)
+        body_blocks = [
+            b for b in post["blocks"]
+            if not (b.get("type") == "note" and "제휴" in b.get("label", ""))
+        ]
+        hero = render_deal_hero(post, deal)
     body = render_blocks(body_blocks)
 
     sources = ""
@@ -741,12 +822,17 @@ def build_post(post, posts):
   <p class="sources-note">{checked_note} 수치는 위 공식 페이지에서 확인한 값이며, 이후 변경될 수 있습니다.</p>
 </section>"""
 
+    def rel_summary(p):
+        if is_deal_post(p) and p.get("deal", {}).get("price_hook"):
+            return "%s · %s" % (p["deal"].get("product", ""), plain(p["deal"]["price_hook"]))
+        return p["summary"]
+
     rel_items = "".join(
         f"""<div class="related-item">
   <a href="/posts/{p['slug']}.html">
     <div class="r-meta">{CATEGORIES[p['category']]['name']}</div>
     <div class="r-title">{html.escape(p['title'])}</div>
-    <p class="r-sum">{html.escape(p['summary'])}</p>
+    <p class="r-sum">{html.escape(rel_summary(p))}</p>
   </a>
 </div>"""
         for p in related_posts(post, posts)
