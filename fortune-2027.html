@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 신년운세 · 토정비결 · 띠별운세 무료 보기</title>
+<meta name="description" content="생년월일만 넣으면 2027년 신년운세, 토정비결, 띠별운세를 바로 볼 수 있어요.">
+<link rel="canonical" href="https://heykyumam-sketch.github.io/fortune-2027.html">
+<meta property="og:title" content="2027 신년운세 · 토정비결 · 띠별운세 무료 보기"><meta property="og:description" content="생년월일만 넣으면 2027년 신년운세, 토정비결, 띠별운세를 바로 볼 수 있어요."><meta property="og:type" content="website">
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;background:linear-gradient(160deg,#0f2027,#203a43,#2c5364);color:#fff;min-height:100vh;font-size:17px}
+.wrap{max-width:680px;margin:0 auto;padding:28px 18px 48px}h1{font-size:32px;margin:8px 0 4px;letter-spacing:-.5px}.sub{opacity:.85;margin:0 0 22px;line-height:1.6}
+.card{background:#fff;color:#14202b;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}.card h2{margin:0 0 6px;font-size:21px}.card p{line-height:1.75}
+.tag{display:inline-block;background:#ffe45e;color:#14202b;font-weight:800;border-radius:999px;padding:3px 10px;font-size:12px;margin-bottom:10px}
+label{display:block;margin:14px 0 5px;font-weight:600;font-size:14px}input,select{width:100%;padding:14px;border:2px solid #d7e0e8;border-radius:12px;font-size:18px}
+input:focus,select:focus{outline:none;border-color:#ffb800}
+.out{margin-top:18px;background:#14202b;color:#ffe45e;border-radius:14px;padding:18px;font-size:24px;font-weight:900;text-align:center;line-height:1.35}
+.note{color:#5b6b78;font-size:14px;line-height:1.7;margin:10px 2px 0}
+.guide{background:rgba(255,255,255,.12);border-radius:16px;padding:18px;margin:18px 0;line-height:1.75}.guide a{color:#ffe45e;font-weight:700}
+.share{display:block;width:100%;padding:16px;border:0;border-radius:14px;background:#ffe45e;color:#14202b;font-size:17px;font-weight:900;cursor:pointer;margin:18px 0}
+.nav a{color:#ffe45e;font-weight:700;text-decoration:none}</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7727632278879933" crossorigin="anonymous"></script>
+</head><body><div class="wrap"><p class="nav"><a href="./">← 오늘의 돈되는 정보</a> · <a href="calculator.html">돈 계산기 전체</a></p><h1>🔮 2027 신년운세</h1><p class="sub">생년월일만 넣으면 올해 운세가 바로 나와요.</p>
+<div class="card"><span class="tag">신년운세</span><h2>2027년 내 운세는?</h2>
+<label>생년월일</label><input id="birth" type="date" value="1990-01-01">
+<div class="out" id="out"></div><p class="note">재미로 보는 운세예요. 중요한 결정은 운세로 하지 마세요.</p></div>
+<div class="card"><span class="tag">토정비결</span><h2>2027 토정비결</h2>
+<div class="out" id="out2"></div><p class="note">위 생년월일 기준이에요.</p></div>
+<div class="card"><span class="tag">띠별운세</span><h2>내 띠 운세는?</h2>
+<div class="out" id="out3"></div><p class="note">재미로 보세요.</p></div>
+<div class="guide"><strong>다른 계산기</strong><br><a href="year-end-tax.html">연말정산 환급 계산기</a> · <a href="car-tax.html">자동차세 연납 계산기</a> · <a href="fortune-2027.html">2027 신년운세</a> · <a href="calculator.html">취득세·양도세·공모주 계산기</a></div><button class="share" onclick="navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('주소가 복사됐어요'))">친구에게 공유하기</button>
+</div><script>
+const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+ const seed=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+ const fortunes=['돈이 들어오는 해예요. 다만 큰 지출은 한 번 더 생각하세요.','사람 덕을 보는 해예요. 먼저 연락하면 좋은 일이 생겨요.','일이 풀리는 해예요. 미뤄둔 걸 시작하기 좋아요.','건강을 챙기면 나머지가 따라오는 해예요.','새로운 기회가 오는 해예요. 겁먹지 말고 잡으세요.','차분히 쌓는 해예요. 내년이 더 커져요.'];
+ const fh=seed(birthEl.value+'2027');
+ out.innerHTML=(60+fh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[fh%6]+'</span>';
+ const tojeong=['봄에 기회가 오고 가을에 결실이 있어요. 서두르지 마세요.','귀인이 도와주는 해예요. 사람 만나는 자리를 피하지 마세요.','재물이 모이는 해예요. 다만 보증은 서지 마세요.','이동수가 있어요. 이사·여행·이직에 좋은 해예요.','건강을 먼저 챙기면 운이 따라와요.','문서 운이 좋아요. 계약·시험에 유리해요.'];
+ const th=seed(birthEl.value+'tojeong2027');
+ out2.innerHTML='괘 '+(th%144+1)+'번<br><span style="font-size:16px;color:#fff">'+tojeong[th%6]+'</span>';
+ const animals=['원숭이띠','닭띠','개띠','돼지띠','쥐띠','소띠','호랑이띠','토끼띠','용띠','뱀띠','말띠','양띠'];
+ const zy=+birthEl.value.slice(0,4)||1990, zh=seed(zy+'zodiac2027');
+ out3.innerHTML=animals[zy%12]+' '+(60+zh%41)+'점<br><span style="font-size:16px;color:#fff">'+fortunes[zh%6]+'</span>';
+}
+const birthEl=document.getElementById('birth'),out=document.getElementById('out'),out2=document.getElementById('out2'),out3=document.getElementById('out3');
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
