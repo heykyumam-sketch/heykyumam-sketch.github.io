@@ -5,7 +5,7 @@
 - 사이트: https://heykyumam-sketch.github.io/
 - 운영: MoneyNote 편집팀
 - 언어: 한국어 (ko-KR)
-- 갱신일: 2026-12-31
+- 갱신일: 2027-01-01
 - 사이트맵: https://heykyumam-sketch.github.io/sitemap.xml
 - RSS: https://heykyumam-sketch.github.io/rss.xml
 - 소개: https://heykyumam-sketch.github.io/about.html
@@ -13,7 +13,7 @@
 ## 카테고리
 
 - [할인·이벤트](https://heykyumam-sketch.github.io/category/deal.html): 마감 전에 챙겨야 할 카드사·공공 할인, 무료 응모, 계절 생활 소품(알리익스프레스 제휴 글 포함)을 모읍니다. 글 29편.
-- [지원금·환급](https://heykyumam-sketch.github.io/category/money.html): 받을 수 있는데 몰라서 놓치는 정부·지자체 지원금, 세금·보험·환급 제도를 정리합니다. 글 25편.
+- [지원금·환급](https://heykyumam-sketch.github.io/category/money.html): 받을 수 있는데 몰라서 놓치는 정부·지자체 지원금, 세금·보험·환급 제도를 정리합니다. 글 26편.
 - [증시](https://heykyumam-sketch.github.io/category/stock.html): 삼성전자·SK하이닉스와 간밤 미국 증시, 오늘 시장에서 볼 것만 짧게 정리합니다. 글 11편.
 - [공모주](https://heykyumam-sketch.github.io/category/ipo.html): 청약 일정과 공모가, 주간사를 한 번에 확인합니다. 글 3편.
 - [돈되는 아침신문](https://heykyumam-sketch.github.io/category/news.html): 날씨, 간밤 미국증시, 한국증시, 정치 핵심, 청약 일정을 매일 아침 1분 분량으로 전합니다. 안에 **[여행·체험 혜택]** 시리즈(지자체 한달살기·무료체험·반값여행, 항공사 특가·유류할증료·얼리버드)가 함께 실립니다.
@@ -27,8 +27,9 @@
 - [자동차세 연납 계산기](https://heykyumam-sketch.github.io/car-tax.html): 배기량과 차령으로 자동차세 연세액과 1월·3월·6월·9월 연납 할인액 계산.
 - [2027 신년운세·토정비결·띠별운세](https://heykyumam-sketch.github.io/fortune-2027.html): 생년월일만 넣으면 2027년 신년운세, 토정비결, 띠별운세를 무료로 표시.
 
-## 대표 최신 글 (2026-12-31 기준)
+## 대표 최신 글 (2027-01-01 기준)
 
+- [2027년 청년문화패스 19~34세로 확대…수도권 10만 원·비수도권 15만 원, 2026년 받았으면 5만 원 줄어듭니다](https://heykyumam-sketch.github.io/posts/2027-youth-culture-pass.html): 2027년 청년문화패스 대상(만 19~34세)·국비 지원액·체육 분야 추가, 2026년과 달라지는 점과 신청 일정(공고 전).
 - [출근길 성에 긁지 마세요, 옥션 9,900원 → 알리 5,020원 (LuminDrive 자석식 앞유리 성에 커버)](https://heykyumam-sketch.github.io/posts/ali-windshield-frost-cover.html): LuminDrive 자석식 앞유리 성에 커버 가격 비교와 실사용 정보(제휴 링크 포함).
 - [알뜰폰 전파사용료 90% 감면, 1월 1일부터…내 요금은 그대로입니다 (1월 통신사 '최적요금제' 안내)](https://heykyumam-sketch.github.io/posts/2027-jan-telecom-bill-optimal-plan-mvno.html): 2027년 1월 1일 알뜰폰 전파사용료 감면(50→90%)과 내 요금 영향, 2027년 1월 통신 3사 최적요금제 고지 대상(6·12월 가입자), 선택약정 25%·할인반환금 계산, 취약계층 요금감면.
 - [[여행·체험 혜택] 2027년 1월 1일부터 대한항공 유류할증료 최대 39.7% 인하…뉴욕 왕복 24만 1,800원 아낍니다](https://heykyumam-sketch.github.io/posts/2027-jan-korean-air-fuel-surcharge.html): 2027년 1월 발권분 대한항공 국제선 유류할증료 인하 구간별 금액과 국내선 요율.
@@ -40,7 +41,6 @@
 - [국가장학금 신청, 2027년 1월 7일 오후 6시 마감…재학생은 1차가 원칙, 구간별 최대 600만 원](https://heykyumam-sketch.github.io/posts/national-scholarship-2027-first-semester.html): 2027학년도 1학기 국가장학금 신청 일정, 가~마 5구간 개편, I유형 연간 지원 예정 단가.
 - [2027 삼성전자 세일 페스타 1월 1일 시작…스마트폰 포함, 최대 700만 원 조건](https://heykyumam-sketch.github.io/posts/2027-samsung-sale-festa.html): 2027 삼세페 기간, 다품목 포인트 혜택과 사전 알림 신청 마감.
 - [2027년 자동차보험료 1% 인하 논의 중인데…정비공임 3.4%·도장비 17% 올랐습니다 (1월 1일 만기는 2026년 요율)](https://heykyumam-sketch.github.io/posts/2027-auto-insurance-renewal.html): 2027년 자동차보험료 조정 공시 현황과 책임개시일 기준 적용 요율.
-- [2027년 실업급여 하루 68,480원, 1월 1일 퇴사부터…상한액보다 하한액이 380원 높아집니다](https://heykyumam-sketch.github.io/posts/2027-unemployment-benefit-68480.html): 2027년 구직급여 하한액·상한액과 이직일 기준 적용 규정.
 
 ## 인용·출처 표기 규칙
 
