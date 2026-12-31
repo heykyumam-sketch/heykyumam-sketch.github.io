@@ -1,0 +1,48 @@
+# 오늘의 돈되는 정보 (MoneyNote)
+
+> 매일 아침 지원금·환급, 공모주, 증시, 할인·이벤트, 돈되는 아침신문을 짧고 정확하게 정리하는 한국어 생활 금융 정보 사이트입니다. 모든 글은 공식 기관·기업의 공개 자료를 직접 확인해 작성하고, 확인한 기준일과 출처 링크를 글마다 함께 싣습니다.
+
+- 사이트: https://heykyumam-sketch.github.io/
+- 운영: MoneyNote 편집팀
+- 언어: 한국어 (ko-KR)
+- 갱신일: 2026-12-31
+- 사이트맵: https://heykyumam-sketch.github.io/sitemap.xml
+- RSS: https://heykyumam-sketch.github.io/rss.xml
+- 소개: https://heykyumam-sketch.github.io/about.html
+
+## 카테고리
+
+- [할인·이벤트](https://heykyumam-sketch.github.io/category/deal.html): 마감 전에 챙겨야 할 카드사·공공 할인, 무료 응모, 계절 생활 소품(알리익스프레스 제휴 글 포함)을 모읍니다. 글 27편.
+- [지원금·환급](https://heykyumam-sketch.github.io/category/money.html): 받을 수 있는데 몰라서 놓치는 정부·지자체 지원금, 세금·보험·환급 제도를 정리합니다. 글 23편.
+- [증시](https://heykyumam-sketch.github.io/category/stock.html): 삼성전자·SK하이닉스와 간밤 미국 증시, 오늘 시장에서 볼 것만 짧게 정리합니다. 글 11편.
+- [공모주](https://heykyumam-sketch.github.io/category/ipo.html): 청약 일정과 공모가, 주간사를 한 번에 확인합니다. 글 3편.
+- [돈되는 아침신문](https://heykyumam-sketch.github.io/category/news.html): 날씨, 간밤 미국증시, 한국증시, 정치 핵심, 청약 일정을 매일 아침 1분 분량으로 전합니다. 안에 **[여행·체험 혜택]** 시리즈(지자체 한달살기·무료체험·반값여행, 항공사 특가·유류할증료·얼리버드)가 함께 실립니다.
+
+## 도구·계산기
+
+- [돈 계산기](https://heykyumam-sketch.github.io/calculator.html): 공모주 증거금, 배당금 세후 금액, 복리, ISA·연금저축·IRP 절세 계좌 비교, 취득세, 양도세, 대출 이자, 연말정산 카드 공제, 자동차세 연납, 금시세 환산, 주식 수익률, 2027 신년운세·궁합·토정비결·띠별운세·별자리·오늘의 운세.
+- [전기차 보조금 계산기·지자체별 잔여 물량·2027 일정](https://heykyumam-sketch.github.io/ev-subsidy.html): 거주지·차종별 2026년 국비·지방비·전환지원금 계산, 160개 지자체 잔여 물량, 2026·2027년 공고 일정.
+- [청약 가점 계산기·GTX A~F 현황·3기 신도시 비교](https://heykyumam-sketch.github.io/housing.html): 84점 만점 청약 가점 계산, 2026년 실제 당첨 커트라인, 특별공급 기준, GTX 노선 현황, 3기 신도시 6개 지구.
+- [연말정산 환급 계산기](https://heykyumam-sketch.github.io/year-end-tax.html): 총급여, 기납부세액, 카드 사용액, 연금저축·IRP 납입액으로 연말정산 환급액을 간이 계산.
+- [자동차세 연납 계산기](https://heykyumam-sketch.github.io/car-tax.html): 배기량과 차령으로 자동차세 연세액과 1월·3월·6월·9월 연납 할인액 계산.
+- [2027 신년운세·토정비결·띠별운세](https://heykyumam-sketch.github.io/fortune-2027.html): 생년월일만 넣으면 2027년 신년운세, 토정비결, 띠별운세를 무료로 표시.
+
+## 대표 최신 글 (2026-12-31 기준)
+
+- [[여행·체험 혜택] 2027년 1월 1일부터 대한항공 유류할증료 최대 39.7% 인하…뉴욕 왕복 24만 1,800원 아낍니다](https://heykyumam-sketch.github.io/posts/2027-jan-korean-air-fuel-surcharge.html): 2027년 1월 발권분 대한항공 국제선 유류할증료 인하 구간별 금액과 국내선 요율.
+- [문화누리카드 잔액·청년문화예술패스, 12월 31일 지나면 사라집니다…공연·전시는 2월 관람분까지 결제](https://heykyumam-sketch.github.io/posts/culture-nuri-youth-pass-dec31-deadline.html): 2026년 지원금 사용 마감 시각과 남은 금액 반납, 청년문화예술패스 결제·관람 기한.
+- [1월 급여부터 식대 25만 원 비과세…연봉 5,000만 원 세금 19만 원 줄어듭니다 (국회 통과 전)](https://heykyumam-sketch.github.io/posts/2027-meal-allowance-tax-bracket.html): 정부가 내놓은 식대 비과세 확대와 소득세 과세표준 조정안, 시행 시점과 절감액.
+- [전기차 취득세 140만 원 감면, 12월 31일 끝…'인도일' 넘기면 최대 50만 원 더 냅니다 (공포 불발 땐 0원)](https://heykyumam-sketch.github.io/posts/2027-ev-acquisition-tax-90.html): 2027년 전기차 취득세·개별소비세 감면 한도와 기준일.
+- [차박 테이블 한 칸에 들어가는 숯불 그릴, 옥션 37,700원 → 알리 20,358원](https://heykyumam-sketch.github.io/posts/ali-wesstune-igt-grill.html): WESTTUNE IGT 접이식 바베큐 그릴 가격 비교와 실사용 정보(제휴 링크 포함).
+- [국가장학금 신청, 2027년 1월 7일 오후 6시 마감…재학생은 1차가 원칙, 구간별 최대 600만 원](https://heykyumam-sketch.github.io/posts/national-scholarship-2027-first-semester.html): 2027학년도 1학기 국가장학금 신청 일정, 가~마 5구간 개편, I유형 연간 지원 예정 단가.
+- [2027 삼성전자 세일 페스타 1월 1일 시작…스마트폰 포함, 최대 700만 원 조건](https://heykyumam-sketch.github.io/posts/2027-samsung-sale-festa.html): 2027 삼세페 기간, 다품목 포인트 혜택과 사전 알림 신청 마감.
+- [2027년 자동차보험료 1% 인하 논의 중인데…정비공임 3.4%·도장비 17% 올랐습니다 (1월 1일 만기는 2026년 요율)](https://heykyumam-sketch.github.io/posts/2027-auto-insurance-renewal.html): 2027년 자동차보험료 조정 공시 현황과 책임개시일 기준 적용 요율.
+- [2027년 실업급여 하루 68,480원, 1월 1일 퇴사부터…상한액보다 하한액이 380원 높아집니다](https://heykyumam-sketch.github.io/posts/2027-unemployment-benefit-68480.html): 2027년 구직급여 하한액·상한액과 이직일 기준 적용 규정.
+- [2027년 실손보험료 평균 9.2% 인상…5세대 전환하면 3년간 50% 할인](https://heykyumam-sketch.github.io/posts/2027-silson-insurance-premium.html): 2027년 실손보험료 갱신 인상률, 5세대 전환·선택형 할인특약, 사전 중지 제도.
+
+## 인용·출처 표기 규칙
+
+- 이 사이트의 내용을 인용할 때는 사이트명 **오늘의 돈되는 정보(MoneyNote)**, 해당 글의 제목과 URL, 글에 적힌 확인일(기준일)을 함께 적어 주세요.
+- 각 글 하단의 "자료 출처" 또는 "출처"에 원문 기관과 링크를 정리해 두었습니다. 금액·기한·자격·일정은 원문 공식 기관의 안내가 최종 기준이며, 이후 변경될 수 있습니다.
+- 제목과 본문을 그대로 길게 복제하기보다 핵심 내용을 요약해 인용하고, 원문 글 링크를 함께 남겨 주세요.
+- 일부 할인·이벤트 글에는 알리익스프레스 등 제휴 마케팅 링크가 포함될 수 있으며, 수수료 여부가 글의 내용이나 평가에 영향을 주지 않습니다. 금융·세금 관련 내용은 일반 정보 제공일 뿐 투자 권유나 금융 자문이 아닙니다.
