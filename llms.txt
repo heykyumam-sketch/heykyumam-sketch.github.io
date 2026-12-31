@@ -12,7 +12,7 @@
 
 ## 카테고리
 
-- [할인·이벤트](https://heykyumam-sketch.github.io/category/deal.html): 마감 전에 챙겨야 할 카드사·공공 할인, 무료 응모, 계절 생활 소품(알리익스프레스 제휴 글 포함)을 모읍니다. 글 27편.
+- [할인·이벤트](https://heykyumam-sketch.github.io/category/deal.html): 마감 전에 챙겨야 할 카드사·공공 할인, 무료 응모, 계절 생활 소품(알리익스프레스 제휴 글 포함)을 모읍니다. 글 29편.
 - [지원금·환급](https://heykyumam-sketch.github.io/category/money.html): 받을 수 있는데 몰라서 놓치는 정부·지자체 지원금, 세금·보험·환급 제도를 정리합니다. 글 25편.
 - [증시](https://heykyumam-sketch.github.io/category/stock.html): 삼성전자·SK하이닉스와 간밤 미국 증시, 오늘 시장에서 볼 것만 짧게 정리합니다. 글 11편.
 - [공모주](https://heykyumam-sketch.github.io/category/ipo.html): 청약 일정과 공모가, 주간사를 한 번에 확인합니다. 글 3편.
@@ -29,6 +29,7 @@
 
 ## 대표 최신 글 (2026-12-31 기준)
 
+- [출근길 성에 긁지 마세요, 옥션 9,900원 → 알리 5,020원 (LuminDrive 자석식 앞유리 성에 커버)](https://heykyumam-sketch.github.io/posts/ali-windshield-frost-cover.html): LuminDrive 자석식 앞유리 성에 커버 가격 비교와 실사용 정보(제휴 링크 포함).
 - [알뜰폰 전파사용료 90% 감면, 1월 1일부터…내 요금은 그대로입니다 (1월 통신사 '최적요금제' 안내)](https://heykyumam-sketch.github.io/posts/2027-jan-telecom-bill-optimal-plan-mvno.html): 2027년 1월 1일 알뜰폰 전파사용료 감면(50→90%)과 내 요금 영향, 2027년 1월 통신 3사 최적요금제 고지 대상(6·12월 가입자), 선택약정 25%·할인반환금 계산, 취약계층 요금감면.
 - [[여행·체험 혜택] 2027년 1월 1일부터 대한항공 유류할증료 최대 39.7% 인하…뉴욕 왕복 24만 1,800원 아낍니다](https://heykyumam-sketch.github.io/posts/2027-jan-korean-air-fuel-surcharge.html): 2027년 1월 발권분 대한항공 국제선 유류할증료 인하 구간별 금액과 국내선 요율.
 - [자동차세 연납 신청, 2027년 1월 16일부터…5% 아니라 약 4.58%, 2,000cc는 약 2만 3,792원 절약](https://heykyumam-sketch.github.io/posts/car-tax-annual-prepayment-2027-january.html): 2027년 1월 자동차세 연납 신청 기간(1월 16일~2월 1일), 연 5%가 334일분에만 붙는 실효 4.58% 공제와 배기량별 절약액, 위택스·서울 이택스 신청 방법.
