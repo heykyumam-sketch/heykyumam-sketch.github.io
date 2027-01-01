@@ -13,7 +13,7 @@
 ## 카테고리
 
 - [할인·이벤트](https://heykyumam-sketch.github.io/category/deal.html): 마감 전에 챙겨야 할 카드사·공공 할인, 무료 응모, 계절 생활 소품(알리익스프레스 제휴 글 포함)을 모읍니다. 글 29편.
-- [지원금·환급](https://heykyumam-sketch.github.io/category/money.html): 받을 수 있는데 몰라서 놓치는 정부·지자체 지원금, 세금·보험·환급 제도를 정리합니다. 글 27편.
+- [지원금·환급](https://heykyumam-sketch.github.io/category/money.html): 받을 수 있는데 몰라서 놓치는 정부·지자체 지원금, 세금·보험·환급 제도를 정리합니다. 글 28편.
 - [증시](https://heykyumam-sketch.github.io/category/stock.html): 삼성전자·SK하이닉스와 간밤 미국 증시, 오늘 시장에서 볼 것만 짧게 정리합니다. 글 11편.
 - [공모주](https://heykyumam-sketch.github.io/category/ipo.html): 청약 일정과 공모가, 주간사를 한 번에 확인합니다. 글 3편.
 - [돈되는 아침신문](https://heykyumam-sketch.github.io/category/news.html): 날씨, 간밤 미국증시, 한국증시, 정치 핵심, 청약 일정을 매일 아침 1분 분량으로 전합니다. 안에 **[여행·체험 혜택]** 시리즈(지자체 한달살기·무료체험·반값여행, 항공사 특가·유류할증료·얼리버드)가 함께 실립니다.
@@ -29,6 +29,7 @@
 
 ## 대표 최신 글 (2027-01-01 기준)
 
+- [월세 세액공제 1,400만 원, 1월 1일부터…지금 연말정산엔 1,000만 원만 돌려받습니다 (청년 17%면 최대 238만 원)](https://heykyumam-sketch.github.io/posts/2027-monthly-rent-tax-credit-1400.html): 2027년 1월 1일부터 월세 세액공제 한도 1,400만 원(청년 17% 최대 238만 원), 2026년 귀속 연말정산은 1,000만 원 한도, 월세 116만 7,000원 상한·요건·서류 3종.
 - [청년미래적금 신청, 소득요건 폐지…지방 중소기업 25%는 1월 8일 오후 6시 마감, 월 50만 원이면 기여금 450만 원](https://heykyumam-sketch.github.io/posts/youth-future-savings-2027-jan8.html): 2027년 청년미래적금 일반형 소득요건 폐지, 정부기여금 일반형 6%·우대형 15%·지방 중소기업 25%, 비수도권 중소기업 우대형 기존 가입자 1월 8일 오후 6시까지 소급 신청.
 - [2027년 청년문화패스 19~34세로 확대…수도권 10만 원·비수도권 15만 원, 2026년 받았으면 5만 원 줄어듭니다](https://heykyumam-sketch.github.io/posts/2027-youth-culture-pass.html): 2027년 청년문화패스 대상(만 19~34세)·국비 지원액·체육 분야 추가, 2026년과 달라지는 점과 신청 일정(공고 전).
 - [출근길 성에 긁지 마세요, 옥션 9,900원 → 알리 5,020원 (LuminDrive 자석식 앞유리 성에 커버)](https://heykyumam-sketch.github.io/posts/ali-windshield-frost-cover.html): LuminDrive 자석식 앞유리 성에 커버 가격 비교와 실사용 정보(제휴 링크 포함).
