@@ -12,7 +12,7 @@
 
 ## 카테고리
 
-- [할인·이벤트](https://heykyumam-sketch.github.io/category/deal.html): 마감 전에 챙겨야 할 카드사·공공 할인, 무료 응모, 계절 생활 소품(알리익스프레스 제휴 글 포함)을 모읍니다. 글 30편.
+- [할인·이벤트](https://heykyumam-sketch.github.io/category/deal.html): 마감 전에 챙겨야 할 카드사·공공 할인, 무료 응모, 계절 생활 소품(알리익스프레스 제휴 글 포함)을 모읍니다. 글 31편.
 - [지원금·환급](https://heykyumam-sketch.github.io/category/money.html): 받을 수 있는데 몰라서 놓치는 정부·지자체 지원금, 세금·보험·환급 제도를 정리합니다. 글 30편.
 - [증시](https://heykyumam-sketch.github.io/category/stock.html): 삼성전자·SK하이닉스와 간밤 미국 증시, 오늘 시장에서 볼 것만 짧게 정리합니다. 글 11편.
 - [공모주](https://heykyumam-sketch.github.io/category/ipo.html): 청약 일정과 공모가, 주간사를 한 번에 확인합니다. 글 3편.
@@ -29,6 +29,7 @@
 
 ## 대표 최신 글 (2027-01-02 기준)
 
+- [장거리 운전하고 내리면 목부터 뻐근, 오늘의집 9,900원 → 알리 3,140원 (Nioteyk 메모리폼 목쿠션)](https://heykyumam-sketch.github.io/posts/ali-neck-pillow.html): Nioteyk 메모리폼 차량용 목쿠션 가격 비교와 실사용 정보(제휴 링크 포함).
 - [부가세 신고 1월 25일 마감…기한 넘기면 20% 가산세, 2월 1일까지 내면 5%로 줄어듭니다](https://heykyumam-sketch.github.io/posts/2027-vat-return-jan25-late-penalty.html): 2026년 2기 부가가치세 확정신고 기한(2027년 1월 25일), 무신고가산세 20%와 2027년부터 1주일 내 기한 후 신고 75% 감면, 납부지연가산세 하루 0.022%, 카드·현금영수증 매출 세액공제 1.3%·연 1,000만 원 연장.
 - [카드가 멈추면 기름도 못 넣습니다…'현금' 검색 5만 건, 2~3일 치 비상금 4만~9만 원 준비법](https://heykyumam-sketch.github.io/posts/emergency-cash-ai-cyberattack-3days.html): AI 해킹 공포로 '현금' 검색량 5만 건, 비상금 2~3일 치 식비·교통비 4만~9만 원, 1만·5천·1천 원권·종이 기록·피싱 주의.
 - [장거리 운전 뒷좌석 간식·태블릿, 에누리 7,200원 → 알리 3,160원 (HOMEFISH 차량용 시트백 정리함)](https://heykyumam-sketch.github.io/posts/ali-seatback-organizer.html): HOMEFISH 차량용 시트백 정리함 가격 비교와 실사용 정보(제휴 링크 포함).
